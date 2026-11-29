@@ -66,3 +66,42 @@ test('fare tables and surcharges match the pre-batch fixture; seats add no charg
  assert.equal(f.evaluate("calculatePrice({service:'cdg-paris',passengers:7,children:1,time:'12:00',baby_seats:1,child_seats:2}).total"),130);
  assert.equal(f.evaluate("calculatePrice({service:'cdg-paris',passengers:8,trip_type:'round_trip',time:'23:00',return_time:'05:00'}).total"),280);
 });
+test('CDG to Paris page: displayed fares equal the pricing engine, both directions, 1-8 passengers',()=>{
+ const page=fs.readFileSync(path.join(root,'cdg-to-paris.html'),'utf8');
+ const f=fixture({script:'js/pricing.js'});
+ const shown=new Map();
+ const table=page.match(/cdg-paris-price-table[\s\S]*?<\/table>/)[0];
+ for(const m of table.matchAll(/<th scope="row">([\d–]+)<\/th>[\s\S]*?cdg-paris-price">€(\d+)</g)){
+  const [lo,hi]=m[1].split('–').map(Number);for(let n=lo;n<=(hi||lo);n++)shown.set(n,Number(m[2]));
+ }
+ assert.deepEqual([...shown.keys()],[1,2,3,4,5,6,7,8]);
+ for(const [n,price] of shown){
+  assert.equal(f.evaluate(`calculatePrice({service:'cdg-paris',passengers:${n},children:0,time:'12:00'}).total`),price,'pax '+n);
+ }
+ const compare=page.match(/cdg-paris-compare-table[\s\S]*?<\/table>/)[0];
+ for(const n of ['7','8'])assert.match(compare,new RegExp('<th scope="row">'+n+'</th>'));
+ for(const [n,price] of shown)assert.ok(compare.includes('€'+price),'comparison lacks €'+price);
+ assert.match(page,/\+€10 for pickups from 22:00 to 05:59/);
+ assert.match(page,/\+€5 for 1–2 passengers travelling with 4 to 8 suitcases/);
+ assert.match(page,/The same fares and supplements apply from Paris to CDG/);
+ assert.equal(f.evaluate("calculatePrice({service:'cdg-paris',passengers:2,children:0,time:'23:00'}).total"),90);
+});
+test('CDG to Paris page: only verified commercial claims',()=>{
+ const page=fs.readFileSync(path.join(root,'cdg-to-paris.html'),'utf8');
+ assert.doesNotMatch(page,/flight[\s-]*(track|monitor)|tracking|monitoring/i);
+ assert.doesNotMatch(page,/Luxury Van|Premium Sedan|assists with your luggage|Terminals? [123]/);
+ assert.match(page,/Please provide your flight number when booking so we can prepare your pickup\./);
+ assert.match(page,/Meet &amp; Greet is included in your fare/);
+ assert.match(page,/Mercedes V-Class/);
+ assert.match(page,/24\/7 Service/);
+ assert.match(page,/up to 8 passengers, excluding the chauffeur, and 8 large suitcases, excluding hand luggage/);
+ assert.match(page,/You pay your chauffeur by cash or card/);
+ assert.match(page,/Your booking request is not final until you confirm it/);
+ assert.doesNotMatch(page,/cancel|refund|AggregateRating|"Review"/i);
+ assert.equal((page.match(/href="\/reservation\?route=cdg-paris"/g)||[]).length,4);
+ const h1=page.match(/<h1>(.*?)<\/h1>/)[1];assert.equal(h1,'Private Transfer from CDG Airport to Paris');
+ assert.match(page,/rel="canonical"\s+href="https:\/\/www\.parisprivateairporttransfer\.com\/cdg-to-paris"/);
+ const cgv=fs.readFileSync(path.join(root,'pages/cgv.html'),'utf8');
+ assert.match(cgv,/Meet &amp; Greet is included in the fare and is not charged separately/);
+ assert.doesNotMatch(cgv,/meet-and-greet, etc\./);
+});

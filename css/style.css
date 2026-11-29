@@ -7869,3 +7869,147 @@ textarea {
         text-align: center;
     }
 }
+
+/* CDG to Paris: prices, comparison and confirmation (added Nov 2026) */
+.cdg-paris-hero .cdg-paris-hero-price {
+    max-width: 810px;
+    margin: 0 0 1.5rem;
+    padding: 0.9rem 1.1rem;
+    border-left: 3px solid var(--secondary);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    font-size: 1.02rem;
+    line-height: 1.6;
+}
+
+.cdg-paris-hero-note {
+    max-width: 810px;
+    margin: 1rem 0 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.cdg-paris-prices-section,
+.cdg-paris-compare-section {
+    padding: 4.5rem 0;
+}
+
+.cdg-paris-prices-section {
+    background: var(--white);
+}
+
+.cdg-paris-compare-section {
+    background: var(--cdg-paris-mist);
+}
+
+.cdg-paris-table-wrap {
+    max-width: 960px;
+    margin: 0 auto 1.5rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.cdg-paris-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border: 1px solid rgba(22, 38, 51, 0.12);
+    font-size: 0.98rem;
+}
+
+.cdg-paris-table caption {
+    padding: 0 0 0.6rem;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.cdg-paris-table th,
+.cdg-paris-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid rgba(22, 38, 51, 0.1);
+    color: var(--text-dark);
+    text-align: left;
+    vertical-align: top;
+}
+
+.cdg-paris-table thead th {
+    background: var(--cdg-paris-navy);
+    color: var(--white);
+    font-weight: 600;
+}
+
+.cdg-paris-table tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cdg-paris-table td span {
+    color: var(--text-light);
+    font-size: 0.82rem;
+}
+
+.cdg-paris-price {
+    color: var(--accent);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.cdg-paris-compare-table {
+    min-width: 640px;
+}
+
+.cdg-paris-price-notes,
+.cdg-paris-compare-notes {
+    max-width: 860px;
+    margin: 0 auto 1.75rem;
+    padding-left: 1.25rem;
+    color: var(--text-dark);
+    line-height: 1.7;
+}
+
+.cdg-paris-price-notes li,
+.cdg-paris-compare-notes li {
+    margin-bottom: 0.4rem;
+}
+
+.cdg-paris-compare-sources {
+    max-width: 860px;
+    margin: 0 auto;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.cdg-paris-compare-sources a {
+    color: var(--accent);
+}
+
+.cdg-paris-confirm-note {
+    max-width: 760px;
+    margin: 1rem auto 0;
+    padding: 0.9rem 1.1rem;
+    border-left: 3px solid var(--secondary);
+    background: var(--bg-light);
+    color: var(--text-dark);
+    text-align: left;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .cdg-paris-prices-section,
+    .cdg-paris-compare-section {
+        padding: 3rem 0;
+    }
+
+    .cdg-paris-table th,
+    .cdg-paris-table td {
+        padding: 0.65rem 0.7rem;
+        font-size: 0.9rem;
+    }
+
+    .cdg-paris-hero .cdg-paris-hero-price {
+        font-size: 0.95rem;
+    }
+}
