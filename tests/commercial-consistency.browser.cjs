@@ -59,7 +59,7 @@ test('commercial capacity, form payloads, prefills and all public pages at six w
   assert.equal(await p.locator('#passengerContactHint').isVisible(),true);
   assert.equal(await p.locator('#passengerContactHint a').getAttribute('href'),'/contact');
  }
- await prepare(3,0);await p.locator('#vehicle-type').evaluate(e=>{e.value='Premium Sedan';});const before=posts.length;
+ await prepare(3,0,0);await p.locator('#vehicle-type').evaluate(e=>{e.value='Premium Sedan';});const before=posts.length;
  await p.locator('#submitBtn').click();assert.equal(posts.length,before);assert.match(await p.locator('#fg-vehicle .field-error').innerText(),/up to 2/);
  // Exact suitcase counts, contact-only sentinel and manual vehicle override safety.
  for(let bags=0;bags<=8;bags++){
