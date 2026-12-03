@@ -75,7 +75,11 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!navLinks.id) navLinks.id = 'navLinks';
         mobileMenuBtn.setAttribute('aria-controls', navLinks.id);
         mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        mobileMenuBtn.setAttribute('aria-label', 'Open navigation menu');
+        const isSpanishPage = /^es\b/i.test(document.documentElement.lang || '');
+        const menuLabels = isSpanishPage
+            ? { open: 'Abrir el menú de navegación', close: 'Cerrar el menú de navegación' }
+            : { open: 'Open navigation menu', close: 'Close navigation menu' };
+        mobileMenuBtn.setAttribute('aria-label', menuLabels.open);
 
         function closeNavigationDropdowns() {
             navLinks.querySelectorAll('.nav-dropdown.open').forEach(function(dropdown) {
@@ -94,7 +98,7 @@ document.addEventListener('DOMContentLoaded', function() {
             navLinks.classList.toggle('active', open);
             mobileMenuBtn.textContent = open ? '✕' : '☰';
             mobileMenuBtn.setAttribute('aria-expanded', String(open));
-            mobileMenuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+            mobileMenuBtn.setAttribute('aria-label', open ? menuLabels.close : menuLabels.open);
             if (!open) closeNavigationDropdowns();
             if (returnFocus) mobileMenuBtn.focus();
         }
@@ -193,6 +197,58 @@ document.addEventListener('DOMContentLoaded', function() {
                 const button = subdropdown.querySelector('.nav-subdropdown-btn');
                 if (button) button.setAttribute('aria-expanded', 'false');
             }
+        });
+    });
+
+    // Language switcher (globe + current language). Hover opens it on desktop through CSS;
+    // the button toggles it for touch and keyboard users, Escape closes it.
+    document.querySelectorAll('.lang-menu').forEach(function(menu) {
+        const button = menu.querySelector('.lang-menu-btn');
+        if (!button) return;
+        const links = Array.prototype.slice.call(menu.querySelectorAll('.lang-menu-list a'));
+
+        function setLangMenu(open, returnFocus) {
+            menu.classList.toggle('open', open);
+            button.setAttribute('aria-expanded', String(open));
+            if (!open && returnFocus) button.focus();
+        }
+
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            setLangMenu(!menu.classList.contains('open'));
+        });
+
+        button.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowDown' && links.length) {
+                e.preventDefault();
+                setLangMenu(true);
+                window.requestAnimationFrame(function() { links[0].focus(); });
+            }
+        });
+
+        menu.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && menu.classList.contains('open')) {
+                e.preventDefault();
+                e.stopPropagation();
+                setLangMenu(false, true);
+                return;
+            }
+            const index = links.indexOf(document.activeElement);
+            if (index === -1) return;
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                const step = e.key === 'ArrowDown' ? 1 : links.length - 1;
+                links[(index + step) % links.length].focus();
+            }
+        });
+
+        menu.addEventListener('focusout', function(e) {
+            if (!menu.contains(e.relatedTarget)) setLangMenu(false);
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!menu.contains(e.target)) setLangMenu(false);
         });
     });
 
