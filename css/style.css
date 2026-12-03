@@ -8239,3 +8239,12 @@ textarea {
   text-decoration-color: var(--secondary);
   text-underline-offset: 4px;
 }
+
+/* Spanish pages: longer CTA labels may wrap instead of overflowing on narrow phones */
+@media (max-width: 380px) {
+  html[lang="es"] .normandy-actions .btn-primary,
+  html[lang="es"] .normandy-actions .btn-secondary {
+    white-space: normal;
+    line-height: 1.35;
+  }
+}

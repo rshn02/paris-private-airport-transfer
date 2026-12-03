@@ -68,20 +68,43 @@
     dialog.querySelector('[data-action="reject"]').focus();
   }
   function close() { dialog.close(); (previousFocus?.isConnected ? previousFocus : manage)?.focus(); }
+  const TEXT = {
+    en: {
+      manage: 'Cookie settings', title: 'Your privacy choices',
+      description: 'You can book without optional tracking. Accept or refuse with the same ease, and change your choice anytime using Cookie settings.',
+      details: 'Audience consent enables Google Analytics to measure public page visits and booking form interactions. Google Ads tracking remains disabled. Advertising consent permits storing campaign information locally and attaching it to your booking or contact request.',
+      remember: 'Your choice is remembered for up to 180 days.', policy: 'Privacy policy',
+      reject: 'Reject all', accept: 'Accept all', customize: 'Customize',
+      audience: 'Audience measurement (Google Analytics)', advertising: 'Advertising measurement and campaign attribution',
+      essential: 'Essential storage supports your privacy choices and the booking process. It cannot be disabled here.',
+      save: 'Save my choices', close: 'Close without changing my choice'
+    },
+    es: {
+      manage: 'Configuración de cookies', title: 'Sus opciones de privacidad',
+      description: 'Puede reservar sin seguimiento opcional. Acepte o rechace con la misma facilidad y cambie su elección en cualquier momento desde Configuración de cookies.',
+      details: 'El consentimiento de audiencia permite que Google Analytics mida las visitas a las páginas públicas y las interacciones con el formulario de reserva. El seguimiento de Google Ads permanece desactivado. El consentimiento publicitario permite guardar localmente la información de campaña y asociarla a su solicitud de reserva o de contacto.',
+      remember: 'Su elección se recuerda durante un máximo de 180 días.', policy: 'Política de privacidad',
+      reject: 'Rechazar todo', accept: 'Aceptar todo', customize: 'Personalizar',
+      audience: 'Medición de audiencia (Google Analytics)', advertising: 'Medición publicitaria y atribución de campañas',
+      essential: 'El almacenamiento esencial permite guardar sus opciones de privacidad y gestionar la reserva. No se puede desactivar aquí.',
+      save: 'Guardar mis opciones', close: 'Cerrar sin cambiar mi elección'
+    }
+  };
   function init() {
+    const t = TEXT[/^es\b/i.test(document.documentElement?.lang || '') ? 'es' : 'en'];
     manage = document.createElement('button');
-    manage.type = 'button'; manage.className = 'ppat-consent-manage'; manage.textContent = 'Cookie settings';
+    manage.type = 'button'; manage.className = 'ppat-consent-manage'; manage.textContent = t.manage;
     manage.setAttribute('aria-haspopup', 'dialog'); manage.addEventListener('click', open);
     document.body.append(manage);
     dialog = document.createElement('dialog'); dialog.className = 'ppat-consent';
     dialog.setAttribute('aria-labelledby', 'consent-title'); dialog.setAttribute('aria-describedby', 'consent-description');
-    dialog.innerHTML = `<h2 id="consent-title">Your privacy choices</h2>
-      <p id="consent-description">You can book without optional tracking. Accept or refuse with the same ease, and change your choice anytime using Cookie settings.</p>
-      <p>Audience consent enables Google Analytics to measure public page visits and booking form interactions. Google Ads tracking remains disabled. Advertising consent permits storing campaign information locally and attaching it to your booking or contact request.</p>
-      <p>Your choice is remembered for up to 180 days. <a href="/pages/confidentialite">Privacy policy</a></p>
-      <div class="ppat-consent-actions"><button type="button" data-action="reject">Reject all</button><button type="button" data-action="accept">Accept all</button><button type="button" data-action="customize" aria-expanded="false" aria-controls="consent-options">Customize</button></div>
-      <div id="consent-options" hidden><label><input id="consent-audience" type="checkbox"> Audience measurement (Google Analytics)</label><label><input id="consent-advertising" type="checkbox"> Advertising measurement and campaign attribution</label><p>Essential storage supports your privacy choices and the booking process. It cannot be disabled here.</p><button type="button" data-action="save">Save my choices</button></div>
-      <button type="button" data-action="close" class="ppat-consent-close">Close without changing my choice</button>`;
+    dialog.innerHTML = `<h2 id="consent-title">${t.title}</h2>
+      <p id="consent-description">${t.description}</p>
+      <p>${t.details}</p>
+      <p>${t.remember} <a href="/pages/confidentialite">${t.policy}</a></p>
+      <div class="ppat-consent-actions"><button type="button" data-action="reject">${t.reject}</button><button type="button" data-action="accept">${t.accept}</button><button type="button" data-action="customize" aria-expanded="false" aria-controls="consent-options">${t.customize}</button></div>
+      <div id="consent-options" hidden><label><input id="consent-audience" type="checkbox"> ${t.audience}</label><label><input id="consent-advertising" type="checkbox"> ${t.advertising}</label><p>${t.essential}</p><button type="button" data-action="save">${t.save}</button></div>
+      <button type="button" data-action="close" class="ppat-consent-close">${t.close}</button>`;
     dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
     dialog.addEventListener('click', event => {
       const action = event.target.closest('[data-action]')?.dataset.action;

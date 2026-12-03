@@ -17,7 +17,7 @@ function buildPublicSite(root = path.resolve(__dirname, '..')) {
     if (typeof file !== 'string' || file.includes('\\') || file.split('/').some(p => !p || p.startsWith('.'))) {
       throw new Error('Invalid public path');
     }
-    const allowed = /^(?:[a-z0-9-]+\.html|pages\/(?:cgv|confidentialite)\.html|robots\.txt|sitemap\.xml|css\/[a-z0-9.-]+\.css|js\/[a-z0-9.-]+\.js|(?:images|assets)\/[A-Za-z0-9_./-]+\.(?:png|jpe?g|webp|svg|ico|woff2?))$/;
+    const allowed = /^(?:[a-z0-9-]+\.html|es\/[a-z0-9-]+\.html|pages\/(?:cgv|confidentialite)\.html|robots\.txt|sitemap\.xml|css\/[a-z0-9.-]+\.css|js\/[a-z0-9.-]+\.js|(?:images|assets)\/[A-Za-z0-9_./-]+\.(?:png|jpe?g|webp|svg|ico|woff2?))$/;
     if (!allowed.test(file) || ['preview.html', 'signature.html'].includes(file) || seen.has(file)) {
       throw new Error(`Disallowed or duplicate public file: ${file}`);
     }

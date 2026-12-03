@@ -5,7 +5,7 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const base='https://www.parisprivateairporttransfer.com';
 const aliases={'/':'index.html','/airport':'airport-transfer.html','/disneyland':'disneyland-transfer.html','/long-distance':'long-distance-transfer.html','/hourly':'hourly-service.html'};
-const files=[...fs.readdirSync(root).filter(f=>f.endsWith('.html')),...fs.readdirSync(path.join(root,'pages')).filter(f=>f.endsWith('.html')).map(f=>'pages/'+f)];
+const files=[...fs.readdirSync(root).filter(f=>f.endsWith('.html')),...fs.readdirSync(path.join(root,'pages')).filter(f=>f.endsWith('.html')).map(f=>'pages/'+f),...fs.readdirSync(path.join(root,'es')).filter(f=>f.endsWith('.html')).map(f=>'es/'+f)];
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const attrs=tag=>Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*["']([^"']*)["']/g)].map(m=>[m[1],m[2]]));
 const meta=(html,key)=>[...html.matchAll(/<meta\b[^>]*>/g)].map(m=>attrs(m[0])).find(a=>a.name===key||a.property===key)?.content;
@@ -13,9 +13,9 @@ const canonical=html=>[...html.matchAll(/<link\b[^>]*>/g)].map(m=>attrs(m[0])).f
 const sitemap=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const resolve=url=>{const p=new URL(url,base).pathname;return aliases[p]||(p.endsWith('.html')?p.slice(1):p.slice(1)+'.html');};
 const plain=html=>html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
-test('sitemap has 22 unique, canonical, indexable English pages with complete unique metadata',()=>{
- assert.equal(sitemap.length,22);assert.equal(new Set(sitemap).size,22);const titles=new Set(),descriptions=new Set();
- for(const url of sitemap){assert.ok(url.startsWith(base+'/'));assert.ok(!url.endsWith('.html'));const html=read(resolve(url));assert.deepEqual(canonical(html),[url]);assert.ok(!/noindex/i.test(meta(html,'robots')||''));assert.match(html,/<html lang="en">/);assert.equal((html.match(/<h1\b/g)||[]).length,1);
+test('sitemap has 29 unique, canonical, indexable English and Spanish pages with complete unique metadata',()=>{
+ assert.equal(sitemap.length,29);assert.equal(new Set(sitemap).size,29);assert.equal(sitemap.filter(u=>u.includes('/es/')).length,7);const titles=new Set(),descriptions=new Set();
+ for(const url of sitemap){assert.ok(url.startsWith(base+'/'));assert.ok(!url.endsWith('.html'));const html=read(resolve(url));assert.deepEqual(canonical(html),[url]);assert.ok(!/noindex/i.test(meta(html,'robots')||''));assert.match(html,url.includes('/es/')?/<html lang="es">/:/<html lang="en">/);assert.equal((html.match(/<h1\b/g)||[]).length,1);
  const title=plain(html.match(/<title>([\s\S]*?)<\/title>/)[1]);const desc=meta(html,'description');assert.ok(title.length>=20&&title.length<=70,title);assert.ok(desc?.length>=80&&desc.length<=175,desc);assert.ok(!titles.has(title));assert.ok(!descriptions.has(desc));titles.add(title);descriptions.add(desc);
  assert.equal(meta(html,'og:url'),url);for(const field of ['og:title','og:description','og:image','og:type','twitter:card','twitter:title','twitter:description','twitter:image'])assert.ok(meta(html,field),url+' '+field);
  }
@@ -37,7 +37,7 @@ test('JSON-LD parses, FAQ text is visible, business IDs agree and no ratings are
  if(x['@type']==='Question'){questions++;assert.ok(compact(visible).includes(compact(x.name)),file+' question');assert.ok(compact(visible).includes(compact(x.acceptedAnswer.text)),file+' answer');}
  Object.values(x).forEach(walk);}
  for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))walk(JSON.parse(match[1]));
- }assert.equal(questions,144);
+ }assert.equal(questions,242);
 });
 test('home targets airport transfers and links contextually to every main route',()=>{
  const html=read('index.html');const main=html.split('<main>')[1].split('</main>')[0];assert.match(plain(main.match(/<h1>([\s\S]*?)<\/h1>/)[1]),/Paris Airport Transfer/);
@@ -54,5 +54,12 @@ test('existing alias redirects remain permanent and terminate at their canonical
  for(const r of config.rewrites){assert.ok(!r.destination.endsWith('.html'));assert.ok(fs.existsSync(path.join(root,r.destination.slice(1)+'.html')));}
 });
 test('commercial navigation includes airport route links in source HTML',()=>{
- for(const url of sitemap){if(url.endsWith('/reservation'))continue;const html=read(resolve(url));const nav=html.match(/<nav\b[\s\S]*?<\/nav>/)?.[0];assert.ok(nav,url);for(const route of ['cdg-to-paris','orly-to-paris','beauvais-to-paris'])assert.ok(nav.includes('href="/'+route+'"'),url+' '+route);}
+ for(const url of sitemap){if(url.endsWith('/reservation'))continue;const html=read(resolve(url));const nav=html.match(/<nav\b[\s\S]*?<\/nav>/)?.[0];assert.ok(nav,url);const routes=url.includes('/es/')?['es/traslado-aeropuerto-cdg-paris','es/traslado-aeropuerto-orly-paris','es/traslado-aeropuerto-beauvais-paris']:['cdg-to-paris','orly-to-paris','beauvais-to-paris'];for(const route of routes)assert.ok(nav.includes('href="/'+route+'"'),url+' '+route);}
+});
+test('hreflang alternates are reciprocal between English and Spanish pages',()=>{
+ const alts=html=>Object.fromEntries([...html.matchAll(/<link\b[^>]*>/g)].map(m=>attrs(m[0])).filter(a=>a.rel==='alternate'&&a.hreflang).map(a=>[a.hreflang,a.href]));
+ const spanish=sitemap.filter(u=>u.includes('/es/'));assert.equal(spanish.length,7);
+ for(const es of spanish){const a=alts(read(resolve(es)));assert.equal(a.es,es);assert.ok(a.en&&sitemap.includes(a.en),es);assert.equal(a['x-default'],a.en);
+  const b=alts(read(resolve(a.en)));assert.equal(b.es,es);assert.equal(b.en,a.en);assert.equal(b['x-default'],a.en);
+  assert.ok(read(resolve(es)).includes('href="'+new URL(a.en).pathname+'" hreflang="en"'),es+' language switch');assert.ok(read(resolve(a.en)).includes('href="'+new URL(es).pathname+'" hreflang="es"'),a.en+' language switch');}
 });
