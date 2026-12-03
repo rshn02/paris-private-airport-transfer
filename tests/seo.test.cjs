@@ -13,8 +13,8 @@ const canonical=html=>[...html.matchAll(/<link\b[^>]*>/g)].map(m=>attrs(m[0])).f
 const sitemap=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const resolve=url=>{const p=new URL(url,base).pathname;return aliases[p]||(p.endsWith('.html')?p.slice(1):p.slice(1)+'.html');};
 const plain=html=>html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
-test('sitemap has 19 unique, canonical, indexable English pages with complete unique metadata',()=>{
- assert.equal(sitemap.length,19);assert.equal(new Set(sitemap).size,19);const titles=new Set(),descriptions=new Set();
+test('sitemap has 22 unique, canonical, indexable English pages with complete unique metadata',()=>{
+ assert.equal(sitemap.length,22);assert.equal(new Set(sitemap).size,22);const titles=new Set(),descriptions=new Set();
  for(const url of sitemap){assert.ok(url.startsWith(base+'/'));assert.ok(!url.endsWith('.html'));const html=read(resolve(url));assert.deepEqual(canonical(html),[url]);assert.ok(!/noindex/i.test(meta(html,'robots')||''));assert.match(html,/<html lang="en">/);assert.equal((html.match(/<h1\b/g)||[]).length,1);
  const title=plain(html.match(/<title>([\s\S]*?)<\/title>/)[1]);const desc=meta(html,'description');assert.ok(title.length>=20&&title.length<=70,title);assert.ok(desc?.length>=80&&desc.length<=175,desc);assert.ok(!titles.has(title));assert.ok(!descriptions.has(desc));titles.add(title);descriptions.add(desc);
  assert.equal(meta(html,'og:url'),url);for(const field of ['og:title','og:description','og:image','og:type','twitter:card','twitter:title','twitter:description','twitter:image'])assert.ok(meta(html,field),url+' '+field);
@@ -37,7 +37,7 @@ test('JSON-LD parses, FAQ text is visible, business IDs agree and no ratings are
  if(x['@type']==='Question'){questions++;assert.ok(compact(visible).includes(compact(x.name)),file+' question');assert.ok(compact(visible).includes(compact(x.acceptedAnswer.text)),file+' answer');}
  Object.values(x).forEach(walk);}
  for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))walk(JSON.parse(match[1]));
- }assert.equal(questions,123);
+ }assert.equal(questions,144);
 });
 test('home targets airport transfers and links contextually to every main route',()=>{
  const html=read('index.html');const main=html.split('<main>')[1].split('</main>')[0];assert.match(plain(main.match(/<h1>([\s\S]*?)<\/h1>/)[1]),/Paris Airport Transfer/);

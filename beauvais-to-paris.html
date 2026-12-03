@@ -31,56 +31,187 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
     <link rel="stylesheet" href="/css/style.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Service",
-            "name": "Private Transfer from Beauvais Airport to Paris",
-            "serviceType": "Private airport chauffeur transfer",
-            "url": "https://www.parisprivateairporttransfer.com/beauvais-to-paris",
-            "description": "Private door-to-door chauffeur transfer from Paris Beauvais Airport to a Paris hotel, apartment or agreed address.",
-            "provider": {
-              "@type": "LocalBusiness",
-          "@id": "https://www.parisprivateairporttransfer.com/#business",
-              "name": "Paris Private Airport Transfer",
-              "url": "https://www.parisprivateairporttransfer.com/",
-              "telephone": "+33 7 67 73 73 09",
-              "email": "parisprivateairporttransfer@gmail.com"
-            },
-            "areaServed": [
-              { "@type": "Airport", "name": "Paris Beauvais Airport" },
-              { "@type": "City", "name": "Paris" }
-            ]
-          },
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.parisprivateairporttransfer.com/" },
-              { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.parisprivateairporttransfer.com/services" },
-              { "@type": "ListItem", "position": 3, "name": "Airport", "item": "https://www.parisprivateairporttransfer.com/airport" },
-              { "@type": "ListItem", "position": 4, "name": "Beauvais to Paris", "item": "https://www.parisprivateairporttransfer.com/beauvais-to-paris" }
-            ]
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              { "@type": "Question", "name": "How far is Beauvais Airport from Paris?", "acceptedAnswer": { "@type": "Answer", "text": "Beauvais-Tillé Airport is approximately 85 km from central Paris by road. The distance varies with your exact Paris address and the route taken." } },
-              { "@type": "Question", "name": "How long does a private transfer from Beauvais Airport to Paris take?", "acceptedAnswer": { "@type": "Answer", "text": "The estimated driving time is around 1h15–1h45, depending on traffic and your exact destination in Paris. Heavy traffic can make the journey longer. Allow additional time after landing for arrival formalities and luggage collection." } },
-              { "@type": "Question", "name": "Is Paris Beauvais Airport located in Paris?", "acceptedAnswer": { "@type": "Answer", "text": "No. Paris Beauvais Airport (BVA) is in Tillé, near Beauvais, north of Paris. It is a separate airport from Charles de Gaulle and Orly, so check the airport code on your flight details before choosing your transfer." } },
-              { "@type": "Question", "name": "Where will my chauffeur meet me at Beauvais Airport?", "acceptedAnswer": { "@type": "Answer", "text": "After collecting your luggage, follow the meeting instructions for your booking and arrival terminal. Meet your chauffeur at the agreed pickup point. Contact the team using your booking details or our contact page if you cannot find your chauffeur." } },
-              { "@type": "Question", "name": "What happens if my flight is delayed?", "acceptedAnswer": { "@type": "Answer", "text": "Provide your flight number when booking so flight monitoring can help the team follow updated arrival information. Contact the team if your flight number or travel plans change." } },
-              { "@type": "Question", "name": "Can you take me directly to my Paris hotel?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Enter the hotel name and full street address as your destination when booking for a direct private transfer." } },
-              { "@type": "Question", "name": "Can you take me to an apartment or private address in Paris?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The transfer can end at the Paris apartment or private address entered in your booking." } },
-              { "@type": "Question", "name": "Is the transfer private?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The vehicle is reserved for you and the passengers included in your booking." } },
-              { "@type": "Question", "name": "Which vehicle should I choose for my passengers and luggage?", "acceptedAnswer": { "@type": "Answer", "text": "The booking form offers a Premium Sedan and a Luxury Van. Enter your passenger and suitcase counts, then review the vehicle selection. Mention large luggage or a stroller in the special requests field and contact the team if you need help checking vehicle space. Our private van can accommodate up to 8 passengers, excluding the chauffeur, and 8 large suitcases, excluding hand luggage. Capacity depends on the combination of passengers, child seats and luggage. Please contact us to arrange two vehicles for more than 8 passengers, or a suitable transportation solution for more than 8 large suitcases." } },
-              { "@type": "Question", "name": "Can I travel with children?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Baby seats and child seats are available free of charge upon request. Please specify the children's ages and required seats when booking. Include all adults and children and mention a stroller or bulky luggage in Special Requests so vehicle requirements can be checked." } },
-              { "@type": "Question", "name": "Can I book Paris to Beauvais Airport for my return journey?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select Paris to Beauvais in the reservation form, then enter your Paris pickup address, date and pickup time. Allow for the road journey and the check-in time recommended by your airline." } },
-              { "@type": "Question", "name": "Can you take me from Beauvais Airport to a Paris train station?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Enter the Paris train station as your exact destination when booking. For an onward train, allow time for arrival formalities, luggage collection, traffic and finding your departure platform." } }
-            ]
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Private Transfer from Beauvais Airport to Paris",
+      "serviceType": "Private airport chauffeur transfer",
+      "url": "https://www.parisprivateairporttransfer.com/beauvais-to-paris",
+      "description": "Private door-to-door chauffeur transfer from Paris Beauvais Airport to a Paris hotel, apartment or agreed address.",
+      "provider": {
+        "@type": "LocalBusiness",
+        "@id": "https://www.parisprivateairporttransfer.com/#business",
+        "name": "Paris Private Airport Transfer",
+        "url": "https://www.parisprivateairporttransfer.com/",
+        "telephone": "+33 7 67 73 73 09",
+        "email": "parisprivateairporttransfer@gmail.com"
+      },
+      "areaServed": [
+        {
+          "@type": "Airport",
+          "name": "Paris Beauvais Airport"
+        },
+        {
+          "@type": "City",
+          "name": "Paris"
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.parisprivateairporttransfer.com/reservation?route=beauvais-paris",
+        "priceCurrency": "EUR",
+        "price": "160",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 160,
+          "maxPrice": 180,
+          "priceCurrency": "EUR"
+        },
+        "availability": "https://schema.org/InStock"
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.parisprivateairporttransfer.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://www.parisprivateairporttransfer.com/services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Airport",
+          "item": "https://www.parisprivateairporttransfer.com/airport"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Beauvais to Paris",
+          "item": "https://www.parisprivateairporttransfer.com/beauvais-to-paris"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does a private transfer from Beauvais Airport to Paris cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A private transfer from Beauvais Airport to Paris costs 160€ per vehicle for 1–2 passengers in a premium sedan, and from 160€ to 180€ for 3–8 passengers in a private van. Pickups between 22:00 and 06:00 add 10€, and 1–2 passengers travelling with 4 or more large suitcases add 5€ for the larger vehicle. Tolls and fuel are included, and baby seats and child seats are free. The exact fixed price is displayed in the booking form before you confirm."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How far is Beauvais Airport from Paris?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Beauvais-Tillé Airport is approximately 85 km from central Paris by road. The distance varies with your exact Paris address and the route taken."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a private transfer from Beauvais Airport to Paris take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The estimated driving time is around 1h15–1h45, depending on traffic and your exact destination in Paris. Heavy traffic can make the journey longer. Allow additional time after landing for arrival formalities and luggage collection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Paris Beauvais Airport located in Paris?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Paris Beauvais Airport (BVA) is in Tillé, near Beauvais, north of Paris. It is a separate airport from Charles de Gaulle and Orly, so check the airport code on your flight details before choosing your transfer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where will my chauffeur meet me at Beauvais Airport?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After collecting your luggage, follow the meeting instructions for your booking and arrival terminal. Meet your chauffeur at the agreed pickup point. Contact the team using your booking details or our contact page if you cannot find your chauffeur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if my flight is delayed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Provide your flight number when booking so flight monitoring can help the team follow updated arrival information. Contact the team if your flight number or travel plans change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you take me directly to my Paris hotel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Enter the hotel name and full street address as your destination when booking for a direct private transfer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you take me to an apartment or private address in Paris?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The transfer can end at the Paris apartment or private address entered in your booking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the transfer private?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The vehicle is reserved for you and the passengers included in your booking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which vehicle should I choose for my passengers and luggage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The booking form offers a Premium Sedan and a Luxury Van. Enter your passenger and suitcase counts, then review the vehicle selection. Mention large luggage or a stroller in the special requests field and contact the team if you need help checking vehicle space. Our private van can accommodate up to 8 passengers, excluding the chauffeur, and 8 large suitcases, excluding hand luggage. Capacity depends on the combination of passengers, child seats and luggage. Please contact us to arrange two vehicles for more than 8 passengers, or a suitable transportation solution for more than 8 large suitcases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I travel with children?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Baby seats and child seats are available free of charge upon request. Please specify the children's ages and required seats when booking. Include all adults and children and mention a stroller or bulky luggage in Special Requests so vehicle requirements can be checked."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I book Paris to Beauvais Airport for my return journey?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Select Paris to Beauvais in the reservation form, then enter your Paris pickup address, date and pickup time. Allow for the road journey and the check-in time recommended by your airline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you take me from Beauvais Airport to a Paris train station?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Enter the Paris train station as your exact destination when booking. For an onward train, allow time for arrival formalities, luggage collection, traffic and finding your departure platform."
+          }
+        }
+      ]
+    }
+  ]
+}
     </script>
     <link rel="stylesheet" href="/css/header-logo.css" />
     <link rel="stylesheet" href="/css/consent.css" />
@@ -135,6 +266,10 @@
           <p class="normandy-eyebrow">Beauvais Airport · Private Chauffeur · Paris</p>
           <h1>Private Transfer from Beauvais Airport to Paris</h1>
           <p>Book your private transfer from Beauvais Airport (BVA) to your Paris hotel, apartment or address. Meet your chauffeur at the agreed airport pickup point and continue to Paris in a vehicle reserved for your party, with your luggage travelling with you.</p>
+          <p class="route-price-strip">
+            <strong>From 160€ per vehicle</strong> · Premium sedan, 1–2 passengers ·
+            Private van, 3–8 passengers: 160€–180€ · Tolls and fuel included · Fixed price shown before you book
+          </p>
           <div class="normandy-actions normandy-hero-actions">
             <a href="/reservation?route=beauvais-paris" class="btn-primary no-pulse">Book Your Transfer</a><a href="https://wa.me/33767737309?text=Hello%2C%20I%20would%20like%20to%20book%20a%20private%20transfer%20from%20Beauvais%20Airport%20to%20Paris." class="btn-secondary" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
           </div>
@@ -221,6 +356,23 @@
         <div class="container">
           <div class="section-header"><h2>Beauvais to Paris Transfer FAQ</h2><p>Practical information for your private BVA to Paris journey.</p></div>
           <div class="normandy-faq">
+            <article class="normandy-faq-item">
+              <h3>
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="beauvais-paris-faq-price"
+                >
+                  <span>How much does a private transfer from Beauvais Airport to Paris cost?</span
+                  ><i class="fa-solid fa-plus" aria-hidden="true"></i>
+                </button>
+              </h3>
+              <div class="normandy-faq-answer" id="beauvais-paris-faq-price">
+                <p>
+                  A private transfer from Beauvais Airport to Paris costs 160€ per vehicle for 1–2 passengers in a premium sedan, and from 160€ to 180€ for 3–8 passengers in a private van. Pickups between 22:00 and 06:00 add 10€, and 1–2 passengers travelling with 4 or more large suitcases add 5€ for the larger vehicle. Tolls and fuel are included, and baby seats and child seats are free. The exact fixed price is displayed in the booking form before you confirm.
+                </p>
+              </div>
+            </article>
             <article class="normandy-faq-item"><h3><button type="button" aria-expanded="false" aria-controls="beauvais-paris-faq-1"><span>How far is Beauvais Airport from Paris?</span><i class="fa-solid fa-plus" aria-hidden="true"></i></button></h3><div class="normandy-faq-answer" id="beauvais-paris-faq-1"><p>Beauvais-Tillé Airport is approximately 85 km from central Paris by road. The distance varies with your exact Paris address and the route taken.</p></div></article>
             <article class="normandy-faq-item"><h3><button type="button" aria-expanded="false" aria-controls="beauvais-paris-faq-2"><span>How long does a private transfer from Beauvais Airport to Paris take?</span><i class="fa-solid fa-plus" aria-hidden="true"></i></button></h3><div class="normandy-faq-answer" id="beauvais-paris-faq-2"><p>The estimated driving time is around 1h15–1h45, depending on traffic and your exact destination in Paris. Heavy traffic can make the journey longer. Allow additional time after landing for arrival formalities and luggage collection.</p></div></article>
             <article class="normandy-faq-item"><h3><button type="button" aria-expanded="false" aria-controls="beauvais-paris-faq-3"><span>Is Paris Beauvais Airport located in Paris?</span><i class="fa-solid fa-plus" aria-hidden="true"></i></button></h3><div class="normandy-faq-answer" id="beauvais-paris-faq-3"><p>No. Paris Beauvais Airport (BVA) is in Tillé, near Beauvais, north of Paris. It is a separate airport from Charles de Gaulle and Orly, so check the airport code on your flight details before choosing your transfer.</p></div></article>
