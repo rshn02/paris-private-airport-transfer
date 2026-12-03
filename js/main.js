@@ -164,6 +164,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const isOpen = subdropdown.classList.contains('open');
             navSubdropdowns.forEach(function(item) {
+                // Keep parent groups open when toggling a nested group (e.g. Long Distance > Bayeux).
+                if (item !== subdropdown && item.contains(subdropdown)) return;
                 item.classList.remove('open');
                 const button = item.querySelector('.nav-subdropdown-btn');
                 if (button) button.setAttribute('aria-expanded', 'false');
