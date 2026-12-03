@@ -4447,6 +4447,189 @@ textarea {
 }
 
 /* ====================================
+   NORMANDY ROUTE PAGES (Bayeux, CDG to Bayeux, Le Havre)
+   Same hero as .normandy-page-header; each modifier only swaps the
+   photo and its focal point, in the same media queries, so the
+   Normandy photo never shows at any width.
+   ==================================== */
+.normandy-page-header.bayeux-page-header {
+    background-image:
+        linear-gradient(90deg, rgba(10, 10, 10, 0.76) 0%, rgba(10, 10, 10, 0.55) 48%, rgba(10, 10, 10, 0.28) 100%),
+        url('../images/services/paris-to-bayeux/paris-bayeux-private-van-normandy-road-1376.webp');
+    background-position: center;
+}
+
+.normandy-page-header.cdg-bayeux-page-header {
+    background-image:
+        linear-gradient(90deg, rgba(10, 10, 10, 0.76) 0%, rgba(10, 10, 10, 0.55) 48%, rgba(10, 10, 10, 0.28) 100%),
+        url('../images/services/cdg-to-bayeux/cdg-airport-private-van-pickup-1376.webp');
+    background-position: center;
+}
+
+.normandy-page-header.le-havre-page-header {
+    background-image:
+        linear-gradient(90deg, rgba(10, 10, 10, 0.76) 0%, rgba(10, 10, 10, 0.55) 48%, rgba(10, 10, 10, 0.28) 100%),
+        url('../images/services/paris-to-le-havre/le-havre-cruise-port-private-van-1376.webp');
+    background-position: center;
+}
+
+@media (max-width: 1024px) {
+    .normandy-page-header.bayeux-page-header {
+        background-position: 62% center;
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.58) 52%, rgba(10, 10, 10, 0.3) 100%),
+            url('../images/services/paris-to-bayeux/paris-bayeux-private-van-normandy-road-1376.webp');
+    }
+
+    .normandy-page-header.cdg-bayeux-page-header {
+        background-position: 70% center;
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.58) 52%, rgba(10, 10, 10, 0.3) 100%),
+            url('../images/services/cdg-to-bayeux/cdg-airport-private-van-pickup-1376.webp');
+    }
+
+    .normandy-page-header.le-havre-page-header {
+        background-position: 62% center;
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.58) 52%, rgba(10, 10, 10, 0.3) 100%),
+            url('../images/services/paris-to-le-havre/le-havre-cruise-port-private-van-1376.webp');
+    }
+}
+
+@media (min-width: 481px) and (max-width: 1024px) and (min-resolution: 2dppx) {
+    .normandy-page-header.bayeux-page-header {
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.58) 52%, rgba(10, 10, 10, 0.3) 100%),
+            url('../images/services/paris-to-bayeux/paris-bayeux-private-van-normandy-road-1376.webp');
+    }
+
+    .normandy-page-header.cdg-bayeux-page-header {
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.58) 52%, rgba(10, 10, 10, 0.3) 100%),
+            url('../images/services/cdg-to-bayeux/cdg-airport-private-van-pickup-1376.webp');
+    }
+
+    .normandy-page-header.le-havre-page-header {
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.58) 52%, rgba(10, 10, 10, 0.3) 100%),
+            url('../images/services/paris-to-le-havre/le-havre-cruise-port-private-van-1376.webp');
+    }
+}
+
+@media (max-width: 768px) {
+    .normandy-page-header.bayeux-page-header {
+        background-position: 66% center;
+    }
+
+    .normandy-page-header.cdg-bayeux-page-header {
+        background-position: 74% center;
+    }
+
+    .normandy-page-header.le-havre-page-header {
+        background-position: 66% center;
+    }
+}
+
+@media (max-width: 480px) {
+    .normandy-page-header.bayeux-page-header {
+        background-position: 70% center;
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.84) 0%, rgba(10, 10, 10, 0.63) 68%, rgba(10, 10, 10, 0.38) 100%),
+            url('../images/services/paris-to-bayeux/paris-bayeux-private-van-normandy-road-1376.webp');
+    }
+
+    .normandy-page-header.cdg-bayeux-page-header {
+        background-position: 78% center;
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.84) 0%, rgba(10, 10, 10, 0.63) 68%, rgba(10, 10, 10, 0.38) 100%),
+            url('../images/services/cdg-to-bayeux/cdg-airport-private-van-pickup-1376.webp');
+    }
+
+    .normandy-page-header.le-havre-page-header {
+        background-position: 70% center;
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.84) 0%, rgba(10, 10, 10, 0.63) 68%, rgba(10, 10, 10, 0.38) 100%),
+            url('../images/services/paris-to-le-havre/le-havre-cruise-port-private-van-1376.webp');
+    }
+}
+
+@media (min-width: 481px) and (max-width: 599px) {
+    .normandy-page-header.bayeux-page-header { background-position: 66% center; }
+
+    .normandy-page-header.cdg-bayeux-page-header { background-position: 74% center; }
+
+    .normandy-page-header.le-havre-page-header { background-position: 66% center; }
+}
+
+@media (min-width: 600px) and (max-width: 699px) {
+    .normandy-page-header.bayeux-page-header { background-position: 66% center; }
+
+    .normandy-page-header.cdg-bayeux-page-header { background-position: 74% center; }
+
+    .normandy-page-header.le-havre-page-header { background-position: 66% center; }
+}
+
+@media (min-width: 769px) and (max-width: 819px) {
+    .normandy-page-header.bayeux-page-header { background-position: 62% center; }
+
+    .normandy-page-header.cdg-bayeux-page-header { background-position: 70% center; }
+
+    .normandy-page-header.le-havre-page-header { background-position: 62% center; }
+}
+
+@media (min-width: 820px) and (max-width: 899px) {
+    .normandy-page-header.bayeux-page-header { background-position: 62% center; }
+
+    .normandy-page-header.cdg-bayeux-page-header { background-position: 70% center; }
+
+    .normandy-page-header.le-havre-page-header { background-position: 62% center; }
+}
+
+@media (min-width: 900px) and (max-width: 1024px) {
+    .normandy-page-header.bayeux-page-header { background-position: 62% center; }
+
+    .normandy-page-header.cdg-bayeux-page-header { background-position: 70% center; }
+
+    .normandy-page-header.le-havre-page-header { background-position: 62% center; }
+}
+
+@media (min-width: 1025px) and (max-width: 1159px) {
+    .normandy-page-header.bayeux-page-header { background-position: 62% center; }
+
+    .normandy-page-header.cdg-bayeux-page-header { background-position: 70% center; }
+
+    .normandy-page-header.le-havre-page-header { background-position: 62% center; }
+}
+
+@media (min-width: 1160px) and (max-width: 1279px) {
+    .normandy-page-header.bayeux-page-header { background-position: 62% center; }
+
+    .normandy-page-header.cdg-bayeux-page-header { background-position: 70% center; }
+
+    .normandy-page-header.le-havre-page-header { background-position: 62% center; }
+}
+
+@media (max-width: 480px) and (min-resolution: 2dppx) {
+    .normandy-page-header.bayeux-page-header {
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.84) 0%, rgba(10, 10, 10, 0.63) 68%, rgba(10, 10, 10, 0.38) 100%),
+            url('../images/services/paris-to-bayeux/paris-bayeux-private-van-normandy-road-1376.webp');
+    }
+
+    .normandy-page-header.cdg-bayeux-page-header {
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.84) 0%, rgba(10, 10, 10, 0.63) 68%, rgba(10, 10, 10, 0.38) 100%),
+            url('../images/services/cdg-to-bayeux/cdg-airport-private-van-pickup-1376.webp');
+    }
+
+    .normandy-page-header.le-havre-page-header {
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.84) 0%, rgba(10, 10, 10, 0.63) 68%, rgba(10, 10, 10, 0.38) 100%),
+            url('../images/services/paris-to-le-havre/le-havre-cruise-port-private-van-1376.webp');
+    }
+}
+
+/* ====================================
    PARIS TO CHAMPAGNE LANDING PAGE
    ==================================== */
 .champagne-page-header {
@@ -8012,11 +8195,12 @@ textarea {
     .cdg-paris-hero .cdg-paris-hero-price {
         font-size: 0.95rem;
     }
+}
 
 /* Visible starting fares on route pages (values mirror js/pricing.js) */
 .route-price-strip {
   display: inline-block;
-  margin: 0 0 1.25rem;
+  margin: 1rem 0 1.25rem;
   padding: 0.6rem 1rem;
   border: 1px solid var(--secondary);
   border-radius: 8px;
@@ -8026,6 +8210,14 @@ textarea {
 }
 .route-price-strip strong {
   color: var(--secondary);
+}
+/* Inside the Normandy-style hero: keep the strip compact and spaced from the intro */
+.normandy-page-header > .container > p.route-price-strip {
+  max-width: 820px;
+  margin: 1.5rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 1;
 }
 
 .route-links-list {
@@ -8046,35 +8238,4 @@ textarea {
   text-decoration: underline;
   text-decoration-color: var(--secondary);
   text-underline-offset: 4px;
-}
-
-/* Route landing pages with their own hero photo */
-.normandy-page-header.route-hero {
-  position: relative;
-  overflow: hidden;
-  background: #101820;
-}
-.route-hero-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: var(--hero-pos, center);
-}
-.normandy-page-header.route-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(90deg, rgba(10, 10, 10, 0.82) 0%, rgba(10, 10, 10, 0.6) 50%, rgba(10, 10, 10, 0.2) 100%);
-}
-.normandy-page-header.route-hero .normandy-hero-content {
-  position: relative;
-  z-index: 2;
-}
-@media (max-width: 768px) {
-  .normandy-page-header.route-hero::before {
-    background: linear-gradient(90deg, rgba(10, 10, 10, 0.85) 0%, rgba(10, 10, 10, 0.7) 100%);
-  }
 }
