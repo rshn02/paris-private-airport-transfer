@@ -88,10 +88,21 @@
       audience: 'Medición de audiencia (Google Analytics)', advertising: 'Medición publicitaria y atribución de campañas',
       essential: 'El almacenamiento esencial permite guardar sus opciones de privacidad y gestionar la reserva. No se puede desactivar aquí.',
       save: 'Guardar mis opciones', close: 'Cerrar sin cambiar mi elección'
+    },
+    it: {
+      manage: 'Impostazioni cookie', title: 'Le Sue scelte sulla privacy',
+      description: 'Può prenotare senza alcun tracciamento facoltativo. Accetti o rifiuti con la stessa facilità e modifichi la Sua scelta in qualsiasi momento da Impostazioni cookie.',
+      details: 'Il consenso alla misurazione del pubblico permette a Google Analytics di misurare le visite alle pagine pubbliche e le interazioni con il modulo di prenotazione. Il tracciamento di Google Ads resta disattivato. Il consenso pubblicitario permette di salvare localmente le informazioni sulla campagna e di associarle alla Sua richiesta di prenotazione o di contatto.',
+      remember: 'La Sua scelta viene ricordata per un massimo di 180 giorni.', policy: 'Informativa sulla privacy',
+      reject: 'Rifiuta tutto', accept: 'Accetta tutto', customize: 'Personalizza',
+      audience: 'Misurazione del pubblico (Google Analytics)', advertising: 'Misurazione pubblicitaria e attribuzione delle campagne',
+      essential: 'La memorizzazione essenziale serve a conservare le Sue scelte sulla privacy e a gestire la prenotazione. Non può essere disattivata qui.',
+      save: 'Salva le mie scelte', close: 'Chiudi senza modificare la mia scelta'
     }
   };
   function init() {
-    const t = TEXT[/^es\b/i.test(document.documentElement?.lang || '') ? 'es' : 'en'];
+    const pageLang = (document.documentElement?.lang || '').toLowerCase().split('-')[0];
+    const t = TEXT[Object.prototype.hasOwnProperty.call(TEXT, pageLang) ? pageLang : 'en'];
     manage = document.createElement('button');
     manage.type = 'button'; manage.className = 'ppat-consent-manage'; manage.textContent = t.manage;
     manage.setAttribute('aria-haspopup', 'dialog'); manage.addEventListener('click', open);

@@ -75,10 +75,13 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!navLinks.id) navLinks.id = 'navLinks';
         mobileMenuBtn.setAttribute('aria-controls', navLinks.id);
         mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        const isSpanishPage = /^es\b/i.test(document.documentElement.lang || '');
-        const menuLabels = isSpanishPage
-            ? { open: 'Abrir el menú de navegación', close: 'Cerrar el menú de navegación' }
-            : { open: 'Open navigation menu', close: 'Close navigation menu' };
+        const pageLang = (document.documentElement.lang || '').toLowerCase().split('-')[0];
+        const menuLabelsByLang = {
+            es: { open: 'Abrir el menú de navegación', close: 'Cerrar el menú de navegación' },
+            it: { open: 'Apri il menu di navigazione', close: 'Chiudi il menu di navigazione' },
+            en: { open: 'Open navigation menu', close: 'Close navigation menu' }
+        };
+        const menuLabels = menuLabelsByLang[pageLang] || menuLabelsByLang.en;
         mobileMenuBtn.setAttribute('aria-label', menuLabels.open);
 
         function closeNavigationDropdowns() {

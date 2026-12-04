@@ -5,7 +5,7 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const base='https://www.parisprivateairporttransfer.com';
 const aliases={'/':'index.html','/airport':'airport-transfer.html','/disneyland':'disneyland-transfer.html','/long-distance':'long-distance-transfer.html','/hourly':'hourly-service.html'};
-const files=[...fs.readdirSync(root).filter(f=>f.endsWith('.html')),...fs.readdirSync(path.join(root,'pages')).filter(f=>f.endsWith('.html')).map(f=>'pages/'+f),...fs.readdirSync(path.join(root,'es')).filter(f=>f.endsWith('.html')).map(f=>'es/'+f)];
+const files=[...fs.readdirSync(root).filter(f=>f.endsWith('.html')),...fs.readdirSync(path.join(root,'pages')).filter(f=>f.endsWith('.html')).map(f=>'pages/'+f),...fs.readdirSync(path.join(root,'es')).filter(f=>f.endsWith('.html')).map(f=>'es/'+f),...fs.readdirSync(path.join(root,'it')).filter(f=>f.endsWith('.html')).map(f=>'it/'+f)];
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const attrs=tag=>Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*["']([^"']*)["']/g)].map(m=>[m[1],m[2]]));
 const meta=(html,key)=>[...html.matchAll(/<meta\b[^>]*>/g)].map(m=>attrs(m[0])).find(a=>a.name===key||a.property===key)?.content;
@@ -13,10 +13,12 @@ const canonical=html=>[...html.matchAll(/<link\b[^>]*>/g)].map(m=>attrs(m[0])).f
 const sitemap=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const resolve=url=>{const p=new URL(url,base).pathname;return aliases[p]||(p.endsWith('.html')?p.slice(1):p.slice(1)+'.html');};
 const isEs=url=>url===base+'/es'||url.includes('/es/');
+const isIt=url=>url===base+'/it'||url.includes('/it/');
+const langOf=url=>isEs(url)?'es':isIt(url)?'it':'en';
 const plain=html=>html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
-test('sitemap has 34 unique, canonical, indexable English and Spanish pages with complete unique metadata',()=>{
- assert.equal(sitemap.length,34);assert.equal(new Set(sitemap).size,34);assert.equal(sitemap.filter(isEs).length,12);const titles=new Set(),descriptions=new Set();
- for(const url of sitemap){assert.ok(url.startsWith(base+'/'));assert.ok(!url.endsWith('.html'));const html=read(resolve(url));assert.deepEqual(canonical(html),[url]);assert.ok(!/noindex/i.test(meta(html,'robots')||''));assert.match(html,isEs(url)?/<html lang="es">/:/<html lang="en">/);assert.equal((html.match(/<h1\b/g)||[]).length,1);
+test('sitemap has 46 unique, canonical, indexable English, Spanish and Italian pages with complete unique metadata',()=>{
+ assert.equal(sitemap.length,46);assert.equal(new Set(sitemap).size,46);assert.equal(sitemap.filter(isEs).length,12);assert.equal(sitemap.filter(isIt).length,12);const titles=new Set(),descriptions=new Set();
+ for(const url of sitemap){assert.ok(url.startsWith(base+'/'));assert.ok(!url.endsWith('.html'));const html=read(resolve(url));assert.deepEqual(canonical(html),[url]);assert.ok(!/noindex/i.test(meta(html,'robots')||''));assert.match(html,new RegExp('<html lang="'+langOf(url)+'">'));if(isIt(url))assert.equal(meta(html,'og:locale'),'it_IT',url+' og:locale');assert.equal((html.match(/<h1\b/g)||[]).length,1);
  const title=plain(html.match(/<title>([\s\S]*?)<\/title>/)[1]);const desc=meta(html,'description');assert.ok(title.length>=20&&title.length<=70,title);assert.ok(desc?.length>=80&&desc.length<=175,desc);assert.ok(!titles.has(title));assert.ok(!descriptions.has(desc));titles.add(title);descriptions.add(desc);
  assert.equal(meta(html,'og:url'),url);for(const field of ['og:title','og:description','og:image','og:type','twitter:card','twitter:title','twitter:description','twitter:image'])assert.ok(meta(html,field),url+' '+field);
  }
@@ -38,7 +40,7 @@ test('JSON-LD parses, FAQ text is visible, business IDs agree and no ratings are
  if(x['@type']==='Question'){questions++;assert.ok(compact(visible).includes(compact(x.name)),file+' question');assert.ok(compact(visible).includes(compact(x.acceptedAnswer.text)),file+' answer');}
  Object.values(x).forEach(walk);}
  for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))walk(JSON.parse(match[1]));
- }assert.equal(questions,264);
+ }assert.equal(questions,384);
 });
 test('home targets airport transfers and links contextually to every main route',()=>{
  const html=read('index.html');const main=html.split('<main>')[1].split('</main>')[0];assert.match(plain(main.match(/<h1>([\s\S]*?)<\/h1>/)[1]),/Paris Airport Transfer/);
@@ -55,28 +57,34 @@ test('existing alias redirects remain permanent and terminate at their canonical
  for(const r of config.rewrites){assert.ok(!r.destination.endsWith('.html'));assert.ok(fs.existsSync(path.join(root,r.destination.slice(1)+'.html')));}
 });
 test('commercial navigation includes airport route links in source HTML',()=>{
- for(const url of sitemap){if(url.endsWith('/reservation'))continue;const html=read(resolve(url));const nav=html.match(/<nav\b[\s\S]*?<\/nav>/)?.[0];assert.ok(nav,url);const routes=isEs(url)?['es/traslado-aeropuerto-cdg-paris','es/traslado-aeropuerto-orly-paris','es/traslado-aeropuerto-beauvais-paris']:['cdg-to-paris','orly-to-paris','beauvais-to-paris'];for(const route of routes)assert.ok(nav.includes('href="/'+route+'"'),url+' '+route);}
+ for(const url of sitemap){if(url.endsWith('/reservation'))continue;const html=read(resolve(url));const nav=html.match(/<nav\b[\s\S]*?<\/nav>/)?.[0];assert.ok(nav,url);const routes=isEs(url)?['es/traslado-aeropuerto-cdg-paris','es/traslado-aeropuerto-orly-paris','es/traslado-aeropuerto-beauvais-paris']:isIt(url)?['it/transfer-aeroporto-cdg-parigi','it/transfer-aeroporto-orly-parigi','it/transfer-aeroporto-beauvais-parigi']:['cdg-to-paris','orly-to-paris','beauvais-to-paris'];for(const route of routes)assert.ok(nav.includes('href="/'+route+'"'),url+' '+route);}
 });
-test('hreflang alternates are reciprocal between English and Spanish pages',()=>{
+test('hreflang alternates are reciprocal between English, Spanish and Italian pages',()=>{
  const alts=html=>Object.fromEntries([...html.matchAll(/<link\b[^>]*>/g)].map(m=>attrs(m[0])).filter(a=>a.rel==='alternate'&&a.hreflang).map(a=>[a.hreflang,a.href]));
- const spanish=sitemap.filter(isEs);assert.equal(spanish.length,12);
- for(const es of spanish){const a=alts(read(resolve(es)));assert.equal(a.es,es);assert.ok(a.en&&sitemap.includes(a.en),es);assert.equal(a['x-default'],a.en);
-  const b=alts(read(resolve(a.en)));assert.equal(b.es,es);assert.equal(b.en,a.en);assert.equal(b['x-default'],a.en);
-  assert.ok(read(resolve(es)).includes('href="'+new URL(a.en).pathname+'" hreflang="en"'),es+' language switch');assert.ok(read(resolve(a.en)).includes('href="'+new URL(es).pathname+'" hreflang="es"'),a.en+' language switch');}
+ const spanish=sitemap.filter(isEs),italian=sitemap.filter(isIt);assert.equal(spanish.length,12);assert.equal(italian.length,12);
+ const groups=new Set();
+ for(const url of [...spanish,...italian]){const a=alts(read(resolve(url)));const lang=langOf(url);
+  assert.deepEqual(Object.keys(a).sort(),['en','es','it','x-default'],url);assert.equal(a[lang],url);assert.ok(sitemap.includes(a.en)&&sitemap.includes(a.es)&&sitemap.includes(a.it),url);assert.equal(a['x-default'],a.en);
+  groups.add(JSON.stringify(a));
+  for(const other of ['en','es','it']){const b=alts(read(resolve(a[other])));assert.deepEqual(b,a,url+' <-> '+a[other]);}
+  for(const other of ['en','es','it'])for(const target of ['en','es','it'])assert.ok(read(resolve(a[other])).includes('href="'+new URL(a[target]).pathname+'" hreflang="'+target+'"'),a[other]+' language switch to '+target);}
+ assert.equal(groups.size,12);
 });
-test('every public page has an accessible language switcher with valid, reciprocal links',()=>{
+const LABELS={en:'Change language',es:'Cambiar idioma',it:'Cambia lingua'};
+test('every public page has an accessible three-language switcher with valid, reciprocal links',()=>{
  const alts=html=>Object.fromEntries([...html.matchAll(/<link\b[^>]*>/g)].map(m=>attrs(m[0])).filter(a=>a.rel==='alternate'&&a.hreflang).map(a=>[a.hreflang,new URL(a.href).pathname]));
  for(const url of sitemap){const html=read(resolve(url));const nav=html.match(/<nav\b[\s\S]*?<\/nav>/)?.[0];assert.ok(nav,url);
   const menus=nav.match(/<li class="lang-menu">[\s\S]*?<\/ul><\/li>/g)||[];assert.equal(menus.length,1,url+' switcher');const menu=menus[0];assert.ok(!nav.includes('class="lang-switch"'),url+' old switch');
-  const es=isEs(url);const button=attrs(menu.match(/<button\b[^>]*>/)[0]);
-  assert.equal(button['aria-label'],es?'Cambiar idioma':'Change language');assert.equal(button['aria-expanded'],'false');assert.equal(button['aria-controls'],'langMenuList');
-  assert.ok(menu.includes('fa-globe'),url+' globe');assert.match(menu,new RegExp('<span class="lang-menu-code">'+(es?'ES':'EN')+'</span>'));
-  const links=[...menu.matchAll(/<a\b[^>]*>/g)].map(m=>attrs(m[0]));assert.deepEqual(links.map(a=>a.hreflang),['en','es'],url);assert.deepEqual(links.map(a=>a.lang),['en','es'],url);
-  const current=links.filter(a=>a['aria-current']==='page');assert.equal(current.length,1,url+' current');assert.equal(current[0].hreflang,es?'es':'en');
+  const lang=langOf(url);const button=attrs(menu.match(/<button\b[^>]*>/)[0]);
+  assert.equal(button['aria-label'],LABELS[lang]);assert.equal(button['aria-expanded'],'false');assert.equal(button['aria-controls'],'langMenuList');
+  assert.ok(menu.includes('fa-globe'),url+' globe');assert.match(menu,new RegExp('<span class="lang-menu-code">'+lang.toUpperCase()+'</span>'));
+  const links=[...menu.matchAll(/<a\b[^>]*>/g)].map(m=>attrs(m[0]));assert.deepEqual(links.map(a=>a.hreflang),['en','es','it'],url);assert.deepEqual(links.map(a=>a.lang),['en','es','it'],url);
+  assert.deepEqual([...menu.matchAll(/<a\b[^>]*>([^<]*)/g)].map(m=>m[1]),['English','Español','Italiano'],url);
+  const current=links.filter(a=>a['aria-current']==='page');assert.equal(current.length,1,url+' current');assert.equal(current[0].hreflang,lang);
   for(const a of links)assert.ok(fs.existsSync(path.join(root,resolve(base+a.href))),url+' -> '+a.href);
-  const own=new URL(url).pathname;const alt=alts(html);const [enLink,esLink]=links.map(a=>a.href);
-  if(es){assert.equal(esLink,own);assert.equal(enLink,alt.en,url+' English target');}
-  else{assert.equal(enLink,own);assert.equal(esLink,alt.es||'/es',url+' Spanish target');}
+  const own=new URL(url).pathname;const alt=alts(html);const target=Object.fromEntries(links.map(a=>[a.hreflang,a.href]));
+  assert.equal(target[lang],own,url+' current target');
+  for(const other of ['en','es','it'])if(other!==lang)assert.equal(target[other],alt[other]||{en:'/',es:'/es',it:'/it'}[other],url+' '+other+' target');
  }
  for(const file of ['admin.html','manage-booking.html','confirm.html','links.html','preview.html','signature.html','pages/cgv.html','pages/confidentialite.html'])assert.ok(!read(file).includes('class="lang-menu"'),file+' must not get the switcher');
 });
