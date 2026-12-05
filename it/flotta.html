@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Scopra la nostra flotta con autista a Parigi: berline business, van Mercedes Classe V e berline di lusso. Scelga il veicolo per passeggeri e bagagli."
+    />
+    <meta name="robots" content="index, follow" />
+    <title>Flotta di autisti privati a Parigi | Berline e van di lusso</title>
+
+    <link
+      rel="canonical"
+      href="https://www.parisprivateairporttransfer.com/it/flotta"
+    />
+    <link rel="alternate" hreflang="en" href="https://www.parisprivateairporttransfer.com/flotte" />
+    <link rel="alternate" hreflang="es" href="https://www.parisprivateairporttransfer.com/es/flota" />
+    <link rel="alternate" hreflang="it" href="https://www.parisprivateairporttransfer.com/it/flotta" />
+    <link rel="alternate" hreflang="x-default" href="https://www.parisprivateairporttransfer.com/flotte" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/images/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/images/favicon-16x16.png"
+    />
+    <link rel="shortcut icon" href="/images/favicon.ico" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Paris Private Airport Transfer" />
+    <meta property="og:locale" content="it_IT" />
+    <meta
+      property="og:title"
+      content="Flotta di autisti privati a Parigi | Berline e van di lusso"
+    />
+    <meta
+      property="og:description"
+      content="Scopra la nostra flotta con autista a Parigi: berline business, van Mercedes Classe V e berline di lusso. Scelga il veicolo per passeggeri e bagagli."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://www.parisprivateairporttransfer.com/it/flotta"
+    />
+    <meta
+      property="og:image"
+      content="https://www.parisprivateairporttransfer.com/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Paris Private Airport Transfer, servizio con autista privato a Parigi"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Flotta di autisti privati a Parigi | Berline e van di lusso"
+    />
+    <meta
+      name="twitter:description"
+      content="Scopra la nostra flotta con autista a Parigi: berline business, van Mercedes Classe V e berline di lusso. Scelga il veicolo per passeggeri e bagagli."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.parisprivateairporttransfer.com/images/og-image.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Paris Private Airport Transfer, servizio con autista privato a Parigi"
+    />
+
+    <link
+      rel="preload"
+      as="image"
+      href="/images/bg/chambord_bg.webp"
+      fetchpriority="high"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <link
+      rel="preload"
+      as="style"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      onload="
+        this.onload = null;
+        this.rel = 'stylesheet';
+      "
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      />
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      />
+    </noscript>
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <style>
+      .vehicle-carousel {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      }
+      .carousel-container {
+        position: relative;
+        width: 100%;
+        height: 400px;
+        background: #f0f0f0;
+      }
+      .carousel-slides {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+        height: 100%;
+      }
+      .carousel-slide {
+        min-width: 100%;
+        height: 100%;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+      }
+      .carousel-slide img,
+      .carousel-slide svg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+      }
+      .vehicle-name {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: rgba(26, 26, 26, 0.9);
+        color: white;
+        padding: 0.45rem 0.9rem;
+        border-radius: 16px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        white-space: nowrap;
+      }
+      .carousel-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(201, 169, 97, 0.9);
+        color: white;
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .carousel-btn:hover {
+        background: rgba(139, 115, 85, 1);
+        transform: translateY(-50%) scale(1.1);
+      }
+      .carousel-btn.prev {
+        left: 15px;
+      }
+      .carousel-btn.next {
+        right: 15px;
+      }
+      .carousel-dots {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #ddd;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .dot.active {
+        background: var(--secondary);
+        width: 30px;
+        border-radius: 6px;
+      }
+      .dot:hover {
+        background: var(--accent);
+      }
+      @media (max-width: 768px) {
+        .carousel-container {
+          height: 280px;
+        }
+        .carousel-btn {
+          width: 40px;
+          height: 40px;
+          font-size: 1.2rem;
+        }
+        .vehicle-name {
+          top: 12px;
+          right: 12px;
+          font-size: 0.75rem;
+          padding: 0.4rem 0.75rem;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="/css/header-logo.css" />
+    <link rel="stylesheet" href="/css/consent.css" />
+    <script src="/js/consent.js"></script>
+  </head>
+  <body class="fleet-page">
+    <!-- Navigation -->
+    <nav id="navbar">
+      <div class="nav-container">
+        <a href="/it" class="logo">
+          <img
+            src="/images/paris-private-airport-transfer-logo-cropped.png"
+            alt="Paris Private Airport Transfer"
+            width="1075"
+            height="465"
+          />
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          ☰
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/it">Home</a></li>
+          <li class="nav-dropdown">
+            <div class="nav-dropdown-toggle">
+              <a href="/it/servizi">Servizi</a>
+              <button
+                type="button"
+                class="nav-dropdown-btn"
+                aria-label="Apri le pagine dei servizi"
+                aria-expanded="false"
+              >
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+            </div>
+            <ul class="nav-dropdown-menu">
+              <li><a href="/it/servizi">Tutti i servizi</a></li>
+              <li class="nav-subdropdown">
+                <div class="nav-subdropdown-toggle">
+                  <a href="/it/transfer-aeroporto">Transfer aeroporto</a>
+                  <button type="button" class="nav-subdropdown-btn" aria-label="Apri le pagine dei transfer aeroportuali" aria-expanded="false">
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                </div>
+                <ul class="nav-subdropdown-menu">
+                  <li><a href="/it/transfer-aeroporto-cdg-parigi">CDG – Parigi</a></li>
+                  <li><a href="/it/transfer-aeroporto-orly-parigi">Orly – Parigi</a></li>
+                  <li><a href="/it/transfer-aeroporto-beauvais-parigi">Beauvais – Parigi</a></li>
+                </ul>
+              </li>
+              <li class="nav-subdropdown">
+                <div class="nav-subdropdown-toggle">
+                  <a href="/it/transfer-disneyland">Esperienza Disneyland</a>
+                  <button
+                    type="button"
+                    class="nav-subdropdown-btn"
+                    aria-label="Apri le pagine Disneyland"
+                    aria-expanded="false"
+                  >
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                </div>
+                <ul class="nav-subdropdown-menu">
+                  <li>
+                    <a href="/it/transfer-cdg-disneyland">CDG – Disneyland</a>
+                  </li>
+                  <li>
+                    <a href="/it/transfer-orly-disneyland">Orly – Disneyland</a>
+                  </li>
+                  <li>
+                    <a href="/it/transfer-beauvais-disneyland"
+                      >Beauvais – Disneyland</a
+                    >
+                  </li><li><a href="/it/transfer-parigi-disneyland">Parigi – Disneyland</a></li>
+                </ul>
+              </li>
+              <li class="nav-subdropdown">
+                <div class="nav-subdropdown-toggle">
+                  <a href="/it/transfer-lunga-distanza">Lunga distanza</a>
+                  <button
+                    type="button"
+                    class="nav-subdropdown-btn"
+                    aria-label="Apri le pagine dei viaggi a lunga distanza"
+                    aria-expanded="false"
+                  >
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                </div>
+                <ul class="nav-subdropdown-menu">
+                  <li><a href="/it/transfer-parigi-normandia">Normandia</a></li>
+                  <li class="nav-subdropdown">
+                    <div class="nav-subdropdown-toggle">
+                      <a href="/it/transfer-parigi-bayeux">Bayeux</a>
+                      <button type="button" class="nav-subdropdown-btn" aria-label="Apri le pagine Bayeux" aria-expanded="false">
+                        <i class="fa-solid fa-chevron-right"></i>
+                      </button>
+                    </div>
+                    <ul class="nav-subdropdown-menu">
+                      <li><a href="/it/transfer-parigi-bayeux">Parigi – Bayeux</a></li>
+                      <li><a href="/it/transfer-cdg-bayeux">CDG – Bayeux</a></li>
+                    </ul>
+                  </li>
+                  <li class="nav-subdropdown">
+                    <div class="nav-subdropdown-toggle">
+                      <a href="/it/transfer-parigi-le-havre">Le Havre</a>
+                      <button type="button" class="nav-subdropdown-btn" aria-label="Apri le pagine Le Havre" aria-expanded="false">
+                        <i class="fa-solid fa-chevron-right"></i>
+                      </button>
+                    </div>
+                    <ul class="nav-subdropdown-menu">
+                      <li><a href="/it/transfer-parigi-le-havre">Parigi – Le Havre</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="/it/transfer-parigi-champagne">Champagne</a></li>
+                  <li><a href="/it/transfer-parigi-valle-della-loira">Valle della Loira</a></li>
+                </ul>
+              </li>
+              <li><a href="/it/autista-a-ore">Servizio a ore</a></li>
+            </ul>
+          </li>
+          <li><a href="/it/flotta" class="active">La nostra flotta</a></li>
+          <li><a href="/it/gestisci-prenotazione">Gestisci prenotazione</a></li>
+          <li><a href="/it/contatti">Contatti</a></li>
+          <li class="lang-menu"><button type="button" class="lang-menu-btn" aria-label="Cambia lingua" aria-expanded="false" aria-controls="langMenuList"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="lang-menu-code">IT</span><i class="fa-solid fa-chevron-down lang-menu-caret" aria-hidden="true"></i></button><ul class="lang-menu-list" id="langMenuList"><li><a href="/flotte" hreflang="en" lang="en">English</a></li><li><a href="/es/flota" hreflang="es" lang="es">Español</a></li><li><a href="/it/flotta" hreflang="it" lang="it" class="is-current" aria-current="page">Italiano<i class="fa-solid fa-check" aria-hidden="true"></i></a></li></ul></li>
+          <li><a href="/it/prenotazione" class="cta-button">Prenota</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Page Header -->
+      <section class="page-header fleet-page-header">
+        <div class="container">
+          <h1>La nostra flotta con autista privato a Parigi</h1>
+          <p>Veicoli di alta gamma selezionati con cura per il Suo comfort</p>
+        </div>
+      </section>
+
+      <!-- Fleet Section -->
+      <section class="fleet-section">
+        <div class="container">
+          <!-- BERLINE CLASSE AFFAIRES -->
+          <article class="fleet-detail" id="berline-affaires">
+            <div class="fleet-header">
+              <div class="fleet-icon">
+                <i
+                  class="fa-solid fa-car"
+                  style="color: var(--secondary); font-size: 3rem"
+                ></i>
+              </div>
+              <div class="fleet-title">
+                <h2>Berlina Business Class</h2>
+              </div>
+            </div>
+
+            <div class="fleet-content">
+              <div class="vehicle-carousel">
+                <div class="carousel-container">
+                  <div class="carousel-slides" id="carousel1">
+                    <div class="carousel-slide">
+                      <img
+                        src="/images/fleet/mercedes-classe-e.webp"
+                        alt="Mercedes Classe E – Berlina nera premium per servizio NCC"
+                        loading="lazy"
+                        width="1408"
+                        height="768"
+                      />
+                      <div class="vehicle-name">Mercedes Classe E</div>
+                    </div>
+                    <div class="carousel-slide">
+                      <img
+                        src="/images/fleet/bmw-serie-5.webp"
+                        alt="BMW Serie 5 – Berlina di alta gamma con autista privato"
+                        loading="lazy"
+                        width="1408"
+                        height="768"
+                      />
+                      <div class="vehicle-name">BMW Serie 5</div>
+                    </div>
+                    <div class="carousel-slide">
+                      <img
+                        src="/images/fleet/tesla-model-y.webp"
+                        alt="Tesla Model Y – Berlina elettrica premium"
+                        loading="lazy"
+                        width="1408"
+                        height="768"
+                      />
+                      <div class="vehicle-name">Tesla Model Y</div>
+                    </div>
+                  </div>
+                  <button
+                    class="carousel-btn prev"
+                    onclick="moveSlide('carousel1', -1)"
+                    aria-label="Precedente"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    class="carousel-btn next"
+                    onclick="moveSlide('carousel1', 1)"
+                    aria-label="Successiva"
+                  >
+                    ›
+                  </button>
+                </div>
+                <div class="carousel-dots" id="dots1"></div>
+              </div>
+
+              <div class="fleet-info">
+                <p class="fleet-description">
+                  <strong>La scelta dell’eleganza.</strong> Le nostre berline business class offrono un comfort eccezionale per i Suoi viaggi di lavoro o personali. Interni in pelle, aria condizionata.
+                </p>
+
+                <div class="fleet-specs">
+                  <div class="spec-item">
+                    <i class="fa-solid fa-users"></i>
+                    <p>2 passeggeri</p>
+                  </div>
+                  <div class="spec-item">
+                    <i class="fa-solid fa-suitcase"></i>
+                    <p>3 valigie grandi</p>
+                  </div>
+                </div>
+
+                <h3>Dotazioni incluse</h3>
+                <ul class="fleet-features">
+                  <li>✓ Sedili in pelle</li>
+                  <li>✓ Climatizzatore automatico</li>
+                  <li>✓ Caricatore universale per telefono</li>
+                </ul>
+
+                <div class="fleet-pricing">
+                  <p class="price-label">Tariffa del transfer CDG - Parigi</p>
+                  <p class="price-value">80€</p>
+                  <a href="/it/prenotazione" class="btn-primary no-pulse"
+                    >Prenota questa berlina</a
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- VAN LUXE -->
+          <article class="fleet-detail" id="van-luxe">
+            <div class="fleet-header">
+              <div class="fleet-icon">
+                <i
+                  class="fa-solid fa-van-shuttle"
+                  style="color: var(--secondary); font-size: 3rem"
+                ></i>
+              </div>
+              <div class="fleet-title">
+                <h2>Van di lusso – La nostra specialità</h2>
+                <p class="fleet-subtitle">Mercedes</p>
+              </div>
+            </div>
+
+            <div class="fleet-content">
+              <div class="vehicle-carousel">
+                <div class="carousel-container">
+                  <div class="carousel-slides" id="carousel2">
+                    <div class="carousel-slide">
+                      <img
+                        src="/images/fleet/mercedes-classe-v.webp"
+                        alt="Mercedes Classe V – Van di lusso a 6 posti per gruppi"
+                        loading="lazy"
+                        width="1408"
+                        height="768"
+                      />
+                      <div class="vehicle-name">Mercedes Classe V</div>
+                    </div>
+                    <div class="carousel-slide">
+                      <img
+                        src="/images/fleet/mercedes-vito.webp"
+                        alt="Mercedes Vito – Van di lusso per transfer di gruppo"
+                        loading="lazy"
+                        width="1376"
+                        height="768"
+                      />
+                    </div>
+                  </div>
+                  <button
+                    class="carousel-btn prev"
+                    onclick="moveSlide('carousel2', -1)"
+                    aria-label="Precedente"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    class="carousel-btn next"
+                    onclick="moveSlide('carousel2', 1)"
+                    aria-label="Successiva"
+                  >
+                    ›
+                  </button>
+                </div>
+                <div class="carousel-dots" id="dots2"></div>
+              </div>
+
+              <div class="fleet-info">
+                <p class="fleet-description">
+                  <strong>La nostra specialità.</strong> Il van di lusso per eccellenza, con sedili individuali in pelle tipo captain. Configurazione modulare per famiglie, gruppi o bagagli XXL. Ideale per i viaggi lunghi.
+                </p>
+
+                <div class="fleet-specs">
+                  <div class="spec-item">
+                    <i class="fa-solid fa-users"></i>
+                    <p>1–8 passeggeri, autista escluso</p>
+                  </div>
+                  <div class="spec-item">
+                    <i class="fa-solid fa-suitcase"></i>
+                    <p>8 valigie grandi, bagaglio a mano escluso</p>
+                    <p>Lo spazio per i bagagli dipende dal numero di passeggeri e dalla configurazione dei seggiolini per bambini; non si garantiscono otto passeggeri con otto valigie grandi.</p>
+                  </div>
+                </div>
+
+                <h3>La nostra specialità</h3>
+                <ul class="fleet-features">
+                  <li>✓ Porte scorrevoli elettriche</li>
+                  <li>✓ Climatizzatore bizona</li>
+                  <li>✓ Seggiolini per bambini e ovetti disponibili gratuitamente su richiesta. Indichi l’età dei bambini e i seggiolini necessari al momento della prenotazione.</li>
+                  <li>✓ Bagagliaio XXL modulare</li>
+                  <li>✓ Intrattenimento a bordo</li>
+                </ul>
+
+                <div class="fleet-pricing">
+                  <p class="price-label">Tariffa del transfer CDG - Parigi</p>
+                  <p class="price-value">90€</p>
+                  <a href="/it/prenotazione" class="btn-primary no-pulse"
+                    >Prenota il nostro van</a
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="fleet-detail" id="berline-luxe">
+            <div class="fleet-header">
+              <div class="fleet-icon">
+                <i
+                  class="fa-solid fa-car"
+                  style="color: var(--secondary); font-size: 3rem"
+                ></i>
+              </div>
+              <div class="fleet-title">
+                <h2>Berlina di lusso</h2>
+                <p class="fleet-subtitle">Mercedes Classe S</p>
+              </div>
+            </div>
+
+            <div class="fleet-content">
+              <div class="vehicle-carousel">
+                <div class="carousel-container">
+                  <div class="carousel-slides" id="carousel3">
+                    <div class="carousel-slide">
+                      <img
+                        src="/images/fleet/mercedes-classe-s.webp"
+                        alt="Mercedes Classe S – Berlina di lusso"
+                        loading="lazy"
+                        width="1408"
+                        height="768"
+                      />
+                      <div class="vehicle-name">Mercedes Classe S</div>
+                    </div>
+                  </div>
+                  <button
+                    class="carousel-btn prev"
+                    onclick="moveSlide('carousel3', -1)"
+                    aria-label="Precedente"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    class="carousel-btn next"
+                    onclick="moveSlide('carousel3', 1)"
+                    aria-label="Successiva"
+                  >
+                    ›
+                  </button>
+                </div>
+                <div class="carousel-dots" id="dots3"></div>
+              </div>
+
+              <div class="fleet-info">
+                <p class="fleet-description">
+                  La berlina di lusso per eccellenza, con sedili in pelle comfort premium. Ideale per i viaggi lunghi e per i Suoi spostamenti di lavoro o personali.
+                </p>
+
+                <div class="fleet-specs">
+                  <div class="spec-item">
+                    <i class="fa-solid fa-users"></i>
+                    <p>2 passeggeri VIP</p>
+                  </div>
+                  <div class="spec-item">
+                    <i class="fa-solid fa-suitcase"></i>
+                    <p>2 valigie grandi</p>
+                  </div>
+                </div>
+
+                <h3>Dotazioni premium</h3>
+                <ul class="fleet-features">
+                  <li>✓ Sedile comfort premium</li>
+                  <li>✓ Climatizzatore bizona</li>
+                </ul>
+
+                <div class="fleet-pricing">
+                  <a href="/it/contatti" class="btn-primary no-pulse"
+                    >Richieda un preventivo</a
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="cta-section">
+        <div class="container">
+          <div class="cta-content">
+            <h2>Pronto a viaggiare comodamente?</h2>
+            <p>Il nostro van privato può ospitare fino a 8 passeggeri, autista escluso, e 8 valigie grandi, bagaglio a mano escluso. La capienza dipende dalla combinazione di passeggeri, seggiolini e bagagli. La preghiamo di <a href="/it/contatti">contattarci</a> per organizzare due veicoli oltre gli 8 passeggeri, o una soluzione di trasporto adeguata oltre le 8 valigie grandi.</p>
+
+            <p>Scelga il Suo veicolo e prenoti in pochi clic</p>
+            <a href="/it/prenotazione" class="btn-primary btn-large no-pulse"
+              >Prenota</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <!-- Footer Brand -->
+          <div class="footer-section">
+            <h3>Paris Private Airport Transfer</h3>
+
+            <p>
+              Servizi premium con autista da Parigi verso aeroporti, Disneyland, Normandia e oltre.
+            </p>
+
+            <p style="margin-top: 1rem">Servizio disponibile 24/7</p>
+          </div>
+
+          <!-- Footer Services -->
+          <div class="footer-section">
+            <h3>Servizi</h3>
+
+            <a href="/it/transfer-aeroporto"> Transfer aeroportuali </a> <a href="/it/transfer-disneyland"> Esperienza Disneyland </a> <a href="/it/servizi#longue-distance"> Lunga distanza </a> <a href="/it/autista-a-ore"> Servizio a ore </a> <a href="/it/flotta"> I nostri veicoli </a>
+          </div>
+
+          <!-- Footer Infos -->
+          <div class="footer-section">
+            <h3>Informazioni</h3>
+
+            <a href="/it/contatti">Contatti</a> <a href="/it/condizioni-generali"> Condizioni generali </a> <a href="/it/privacy"> Privacy </a>
+          </div>
+
+          <div class="footer-section payment-footer-section">
+            <h3>Metodi di pagamento</h3>
+
+            <div class="payment-options-footer">
+              <span class="payment-option-item">
+                <img
+                  src="/assets/payment/visa.svg"
+                  alt="Visa"
+                  width="1000"
+                  height="324"
+                />
+              </span>
+              <span class="payment-option-item">
+                <img
+                  src="/assets/payment/mastercard.svg"
+                  alt="Mastercard"
+                  width="96"
+                  height="32"
+                />
+              </span>
+              <span class="payment-option-item cash">
+                <img
+                  src="/assets/payment/cash.svg"
+                  alt="Pagamento in contanti"
+                  width="32"
+                  height="32"
+                />
+              </span>
+            </div>
+
+            <p class="payment-footer-note">Pagamento con carta o in contanti</p>
+          </div>
+
+          <!-- Footer Contact -->
+          <div class="footer-section footer-contact-section">
+            <h3>Contatti</h3>
+
+            <div class="footer-contact-items">
+              <p>
+                <i class="fa-solid fa-phone"></i>
+                <a href="tel:+33767737309"> +33 7 67 73 73 09 </a>
+              </p>
+
+              <p>
+                <i class="fa-solid fa-envelope"></i>
+
+                <a href="mailto:parisprivateairporttransfer@gmail.com">
+                  parisprivateairporttransfer@gmail.com
+                </a>
+              </p>
+
+              <p>
+                <i class="fa-brands fa-whatsapp"></i>
+                <a
+                  href="https://wa.me/message/PLPEMCJHSZ6CD1"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  WhatsApp
+                </a>
+              </p>
+
+              <p>
+                <i class="fa-brands fa-instagram"></i>
+                <a
+                  href="https://www.instagram.com/parisprivateairporttransfer?igsh=MXA4bnpkbXlnNDVpaA%3D%3D&utm_source=qr"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Instagram
+                </a>
+              </p>
+
+              <p>
+                <i class="fa-brands fa-facebook-f"></i>
+                <a
+                  href="https://www.facebook.com/share/1BnehF98e9/?mibextid=wwXIfr"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Facebook
+                </a>
+              </p>
+
+              <p>
+                <i class="fa-brands fa-tiktok"></i>
+                <a
+                  href="http://www.tiktok.com/@parisprivatetransfer"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  TikTok
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 Paris Private Airport Transfer. Tutti i diritti riservati.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/js/main.js?v=20261204-1"></script>
+    <script>
+      class Carousel {
+        constructor(carouselId, dotsId, autoPlayInterval = 4000) {
+          this.carousel = document.getElementById(carouselId);
+          this.dotsContainer = document.getElementById(dotsId);
+          this.slides = this.carousel.querySelectorAll(".carousel-slide");
+          this.currentIndex = 0;
+          this.autoPlayTimer = null;
+          this.interval = autoPlayInterval;
+          this.init();
+        }
+        init() {
+          this.createDots();
+          this.updateDots();
+          this.startAutoPlay();
+          const wrapper = this.carousel.parentElement.parentElement;
+          wrapper.addEventListener("mouseenter", () => this.stopAutoPlay());
+          wrapper.addEventListener("mouseleave", () => this.startAutoPlay());
+        }
+        createDots() {
+          this.slides.forEach((_, i) => {
+            const dot = document.createElement("div");
+            dot.className = "dot";
+            dot.addEventListener("click", () => this.goToSlide(i));
+            this.dotsContainer.appendChild(dot);
+          });
+        }
+        updateDots() {
+          this.dotsContainer.querySelectorAll(".dot").forEach((d, i) => {
+            d.classList.toggle("active", i === this.currentIndex);
+          });
+        }
+        goToSlide(index) {
+          this.currentIndex = index;
+          this.carousel.style.transform = `translateX(${-this.currentIndex * 100}%)`;
+          this.updateDots();
+        }
+        next() {
+          this.goToSlide((this.currentIndex + 1) % this.slides.length);
+        }
+        prev() {
+          this.goToSlide(
+            (this.currentIndex - 1 + this.slides.length) % this.slides.length,
+          );
+        }
+        startAutoPlay() {
+          this.stopAutoPlay();
+          this.autoPlayTimer = setInterval(() => this.next(), this.interval);
+        }
+        stopAutoPlay() {
+          if (this.autoPlayTimer) {
+            clearInterval(this.autoPlayTimer);
+            this.autoPlayTimer = null;
+          }
+        }
+      }
+
+      const carousels = {};
+      document.addEventListener("DOMContentLoaded", function () {
+        carousels.carousel1 = new Carousel("carousel1", "dots1", 4000);
+        carousels.carousel2 = new Carousel("carousel2", "dots2", 4500);
+        carousels.carousel3 = new Carousel("carousel3", "dots3", 5000);
+      });
+      function moveSlide(id, dir) {
+        const c = carousels[id];
+        dir > 0 ? c.next() : c.prev();
+        c.startAutoPlay();
+      }
+    </script>
+    <script src="/js/marketing-attribution.js"></script>
+  </body>
+</html>

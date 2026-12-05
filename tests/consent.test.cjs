@@ -31,7 +31,7 @@ test('separate purposes gate attribution; unsupported conversions stay disabled'
  }
 });
 test('sensitive route variants never read campaign attribution or authorize measurement',()=>{
- for(const name of ['confirm','manage-booking','admin'])for(const suffix of ['','.html','/']) {
+ for(const name of ['confirm','manage-booking','admin','es/gestionar-reserva','it/gestisci-prenotazione'])for(const suffix of ['','.html','/']) {
   const f=fixture(choice(true,true),'/'+name+suffix);
   vm.runInContext(fs.readFileSync('js/marketing-attribution.js','utf8'),f.ctx);
   assert.equal(f.window.PPATConsent.allows('audience'),false);
@@ -57,5 +57,5 @@ test('confirmation retains only business flow and suppresses referrers',()=>{
  const html=fs.readFileSync('confirm.html','utf8');
  assert.match(html,/api\/confirm/);assert.match(html,/JSON.stringify\(\{ token \}\)/);
  assert.doesNotMatch(html,/trackBookingConfirmed|trackGoogleAdsConversion/);
- for(const file of ['confirm.html','manage-booking.html','admin.html'])assert.match(fs.readFileSync(file,'utf8'),/name="referrer" content="no-referrer"/);
+ for(const file of ['confirm.html','manage-booking.html','admin.html','es/gestionar-reserva.html','it/gestisci-prenotazione.html'])assert.match(fs.readFileSync(file,'utf8'),/name="referrer" content="no-referrer"/);
 });

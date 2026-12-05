@@ -7,7 +7,13 @@
         const input = get('input'), hidden = get('hidden'), trigger = get('trigger');
         const dropdown = get('dropdown'), list = get('list'), error = get('error');
         const lang = document.documentElement.lang || 'en';
-        const french = lang.startsWith('fr');
+        const labels = {
+            en: { search: 'Country or calling code', countries: 'Countries', phone: 'Phone number', empty: 'No countries found.' },
+            fr: { search: 'Pays ou indicatif', countries: 'Pays', phone: 'Numéro de téléphone', empty: 'Aucun pays trouvé.' },
+            es: { search: 'País o prefijo', countries: 'Países', phone: 'Número de teléfono', empty: 'No se ha encontrado ningún país.' },
+            it: { search: 'Paese o prefisso', countries: 'Paesi', phone: 'Numero di telefono', empty: 'Nessun paese trovato.' }
+        }[lang.toLowerCase().split('-')[0]] || null;
+        const text = labels || { search: 'Country or calling code', countries: 'Countries', phone: 'Phone number', empty: 'No countries found.' };
         const names = new Intl.DisplayNames([lang, 'en'], { type: 'region' });
         let country = 'US';
         let attempted = false;
@@ -17,16 +23,16 @@
         })).sort((a, b) => a.name.localeCompare(b.name, lang));
         const search = document.createElement('input');
         search.type = 'search'; search.className = 'phone-country-search';
-        search.placeholder = french ? 'Pays ou indicatif' : 'Country or calling code';
+        search.placeholder = text.search;
         search.setAttribute('aria-label', search.placeholder);
         search.setAttribute('aria-controls', ids.list);
         dropdown.prepend(search);
         list.setAttribute('role', 'group');
-        list.setAttribute('aria-label', french ? 'Pays' : 'Countries');
+        list.setAttribute('aria-label', text.countries);
         error.setAttribute('aria-live', 'polite');
         input.setAttribute('aria-describedby', ids.error);
         input.setAttribute('inputmode', 'tel');
-        input.placeholder = french ? 'Numéro de téléphone' : 'Phone number';
+        input.placeholder = text.phone;
         input.maxLength = 50;
         function display() {
             const selected = countries.find(c => c.code === country);
@@ -83,7 +89,7 @@
             list.scrollTop = 0;
             if (!list.children.length) {
                 const empty = document.createElement('p');
-                empty.textContent = french ? 'Aucun pays trouvé.' : 'No countries found.';
+                empty.textContent = text.empty;
                 empty.setAttribute('role', 'status'); list.append(empty);
             }
         }

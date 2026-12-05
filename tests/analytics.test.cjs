@@ -27,7 +27,7 @@ test('one page view on reload, no duplicate from consent or pageshow',()=>{
  for(let i=0;i<2;i++){const f=fixture(choice(true,false),'/cdg-to-paris');f.load();f.change(true,true);f.window.dispatchEvent({type:'pageshow'});assert.equal(f.events().length,1);}
 });
 test('sensitive and unknown paths never load tags for any URL variant',()=>{
- for(const page of ['confirm','manage-booking','admin','private@example.test'])for(const suffix of ['','.html','/']){const f=fixture(choice(true,true),'/'+page+suffix);assert.equal(f.scripts.length,0);assert.equal(f.window.PPATMarketing.trackEvent('booking_submit_success'),false);}
+ for(const page of ['confirm','manage-booking','admin','es/gestionar-reserva','it/gestisci-prenotazione','private@example.test'])for(const suffix of ['','.html','/']){const f=fixture(choice(true,true),'/'+page+suffix);assert.equal(f.scripts.length,0);assert.equal(f.window.PPATMarketing.trackEvent('booking_submit_success'),false);}
 });
 test('only requested events and fixed public metadata reach GA4',()=>{
  const f=fixture(choice(true,true));f.load();for(const name of ['booking_form_start','booking_submit_success'])assert.equal(f.window.PPATMarketing.trackEvent(name,{email:'private@example.test',token:'PRIVATE_TOKEN',name:'PRIVATE_NAME'}),true);

@@ -6,6 +6,21 @@ const API_URL = "https://paris-private-backend.onrender.com";
 
 let currentBooking = null;
 
+// Visible texts follow <html lang>; values sent to the API stay unchanged.
+const MANAGE_LANG = (() => {
+  const lang = String((typeof document !== "undefined" && document.documentElement?.lang) || "en").toLowerCase().split("-")[0];
+  return lang === "es" || lang === "it" ? lang : "en";
+})();
+const MANAGE_TEXT = {
+  es: {"Pending confirmation": "Pendiente de confirmación", "Confirmed": "Confirmada", "Modified": "Modificada", "Cancelled": "Cancelada", "Completed": "Completada", "Pending": "Pendiente", "Please enter a valid email and booking reference.": "Indique un correo electrónico y una referencia de reserva válidos.", "Searching reservation...": "Buscando la reserva...", "Booking not found.": "Reserva no encontrada.", "Reservation found successfully.": "Reserva encontrada.", "Server error. Please try again.": "Error del servidor. Inténtelo de nuevo.", "Customer": "Cliente", "Email": "Correo electrónico", "Phone": "Teléfono", "Service": "Servicio", "Trip Type": "Tipo de trayecto", "Round Trip": "Ida y vuelta", "One Way": "Solo ida", "Pickup": "Recogida", "Destination": "Destino", "Date": "Fecha", "Time": "Hora", "Return": "Vuelta", "Vehicle": "Vehículo", "Private van (1–8 passengers, excluding the chauffeur)": "Van privada (1–8 pasajeros, sin contar al chófer)", "Passengers": "Pasajeros", "{a} adult(s), {c} child(ren)": "{a} adulto(s), {c} niño(s)", "Suitcases": "Maletas", "Not specified": "No indicado", "Seats": "Sillas", "Baby: {b} · Child: {c}": "Bebé: {b} · Niño: {c}", "Flight": "Vuelo", "Terminal": "Terminal", "Extra luggage vehicle surcharge (included)": "Suplemento de vehículo por equipaje adicional (incluido)", "Total": "Total", "More than 8 passengers require two vehicles. Please contact us.": "Más de 8 pasajeros requieren dos vehículos. Contáctenos.", "More than 8 suitcases need a suitable vehicle solution. Please contact us.": "Más de 8 maletas requieren una solución de vehículo adecuada. Contáctenos.", "{n} passenger — Premium Sedan selected.": "{n} pasajero — Sedán premium seleccionado.", "{n} passengers — Premium Sedan selected.": "{n} pasajeros — Sedán premium seleccionado.", "{n} passengers — Private van selected (up to 8 passengers, excluding the chauffeur).": "{n} pasajeros — Van privada seleccionada (hasta 8 pasajeros, sin contar al chófer).", "Contact us": "Contáctenos", "{n} passenger": "{n} pasajero", "{n} passengers": "{n} pasajeros", "The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability.": "El sedán admite hasta 2 pasajeros. Seleccione una van y compruebe que se adapta al equipaje y a las sillas infantiles.", "Travelling with more than 8 suitcases? Please contact us to arrange a suitable vehicle solution for your group.": "¿Viaja con más de 8 maletas? Contáctenos para organizar una solución de vehículo adecuada para su grupo.", "Please select the number of suitcases.": "Seleccione el número de maletas.", "The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability.": "El sedán admite hasta 3 maletas grandes. Seleccione una van y compruebe que se adapta a los pasajeros, las sillas infantiles y el equipaje.", "Saving...": "Guardando...", "Saving your changes...": "Guardando sus cambios...", "Unable to update your booking.": "No se pudo actualizar su reserva.", "Your booking has been successfully updated.": "Su reserva se ha actualizado correctamente.", "Server error. Please try again later.": "Error del servidor. Inténtelo más tarde.", "Save Changes": "Guardar cambios", "Please load a booking first.": "Primero cargue una reserva.", "Cancelling...": "Cancelando...", "Cancellation failed.": "La cancelación no se ha podido realizar.", "Booking cancelled successfully. Emails have been sent.": "Reserva cancelada correctamente. Se han enviado los correos.", "Yes, Cancel Booking": "Sí, cancelar la reserva"},
+  it: {"Pending confirmation": "In attesa di conferma", "Confirmed": "Confermata", "Modified": "Modificata", "Cancelled": "Annullata", "Completed": "Completata", "Pending": "In attesa", "Please enter a valid email and booking reference.": "Inserisca un indirizzo e-mail e un riferimento di prenotazione validi.", "Searching reservation...": "Ricerca della prenotazione...", "Booking not found.": "Prenotazione non trovata.", "Reservation found successfully.": "Prenotazione trovata.", "Server error. Please try again.": "Errore del server. Riprovi.", "Customer": "Cliente", "Email": "E-mail", "Phone": "Telefono", "Service": "Servizio", "Trip Type": "Tipo di viaggio", "Round Trip": "Andata e ritorno", "One Way": "Solo andata", "Pickup": "Ritiro", "Destination": "Destinazione", "Date": "Data", "Time": "Ora", "Return": "Ritorno", "Vehicle": "Veicolo", "Private van (1–8 passengers, excluding the chauffeur)": "Van privato (1–8 passeggeri, autista escluso)", "Passengers": "Passeggeri", "{a} adult(s), {c} child(ren)": "{a} adulto/i, {c} bambino/i", "Suitcases": "Valigie", "Not specified": "Non indicato", "Seats": "Seggiolini", "Baby: {b} · Child: {c}": "Neonato: {b} · Bambino: {c}", "Flight": "Volo", "Terminal": "Terminal", "Extra luggage vehicle surcharge (included)": "Supplemento veicolo per bagagli extra (incluso)", "Total": "Totale", "More than 8 passengers require two vehicles. Please contact us.": "Più di 8 passeggeri richiedono due veicoli. Ci contatti.", "More than 8 suitcases need a suitable vehicle solution. Please contact us.": "Più di 8 valigie richiedono una soluzione di veicolo adatta. Ci contatti.", "{n} passenger — Premium Sedan selected.": "{n} passeggero — Berlina premium selezionata.", "{n} passengers — Premium Sedan selected.": "{n} passeggeri — Berlina premium selezionata.", "{n} passengers — Private van selected (up to 8 passengers, excluding the chauffeur).": "{n} passeggeri — Van privato selezionato (fino a 8 passeggeri, autista escluso).", "Contact us": "Ci contatti", "{n} passenger": "{n} passeggero", "{n} passengers": "{n} passeggeri", "The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability.": "La berlina accoglie fino a 2 passeggeri. Selezioni un van e verifichi che sia adatto a bagagli e seggiolini per bambini.", "Travelling with more than 8 suitcases? Please contact us to arrange a suitable vehicle solution for your group.": "Viaggia con più di 8 valigie? Ci contatti per organizzare una soluzione di veicolo adatta al Suo gruppo.", "Please select the number of suitcases.": "Selezioni il numero di valigie.", "The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability.": "La berlina accoglie fino a 3 valigie grandi. Selezioni un van e verifichi che sia adatto a passeggeri, seggiolini per bambini e bagagli.", "Saving...": "Salvataggio...", "Saving your changes...": "Salvataggio delle modifiche...", "Unable to update your booking.": "Impossibile aggiornare la prenotazione.", "Your booking has been successfully updated.": "La prenotazione è stata aggiornata correttamente.", "Server error. Please try again later.": "Errore del server. Riprovi più tardi.", "Save Changes": "Salva le modifiche", "Please load a booking first.": "Carichi prima una prenotazione.", "Cancelling...": "Annullamento...", "Cancellation failed.": "L’annullamento non è riuscito.", "Booking cancelled successfully. Emails have been sent.": "Prenotazione annullata correttamente. Le e-mail sono state inviate.", "Yes, Cancel Booking": "Sì, annulla la prenotazione"}
+};
+function mbT(text, vars = {}) {
+  let out = MANAGE_TEXT[MANAGE_LANG]?.[text] || text;
+  Object.keys(vars).forEach(key => { out = out.split("{" + key + "}").join(String(vars[key])); });
+  return out;
+}
+
 let manageState = {
   isRoundTrip: false,
   isNight: false,
@@ -23,13 +38,13 @@ function required(value) {
 
 function statusLabel(status) {
   const labels = {
-    pending: "Pending confirmation",
-    confirmed: "Confirmed",
-    modified: "Modified",
-    cancelled: "Cancelled",
-    completed: "Completed"
+    pending: mbT("Pending confirmation"),
+    confirmed: mbT("Confirmed"),
+    modified: mbT("Modified"),
+    cancelled: mbT("Cancelled"),
+    completed: mbT("Completed")
   };
-  return labels[status] || status || "Pending";
+  return mbT(labels[status] || status || mbT("Pending"));
 }
 
 // Reuse the inline message box for loading, success, and error states.
@@ -72,11 +87,11 @@ async function findBooking(e) {
   const bookingNumber = getValue("refInput").trim();
 
   if (!required(customerEmail) || !customerEmail.includes("@") || !required(bookingNumber)) {
-    showMessage("Please enter a valid email and booking reference.", "error");
+    showMessage(mbT("Please enter a valid email and booking reference."), "error");
     return;
   }
 
-  showMessage("Searching reservation...", "info");
+  showMessage(mbT("Searching reservation..."), "info");
 
   try {
     const response = await fetch(`${API_URL}/api/manage/find`, {
@@ -93,7 +108,7 @@ async function findBooking(e) {
     const data = await response.json();
 
     if (!response.ok || !data.success) {
-      showMessage(data.message || "Booking not found.", "error");
+      showMessage(data.message || mbT("Booking not found."), "error");
       return;
     }
 
@@ -103,11 +118,11 @@ async function findBooking(e) {
     fillModifyForm(currentBooking);
     updateManagePriceSummary();
 
-    showMessage("Reservation found successfully.", "success");
+    showMessage(mbT("Reservation found successfully."), "success");
 
   } catch (error) {
     console.error(error);
-    showMessage("Server error. Please try again.", "error");
+    showMessage(mbT("Server error. Please try again."), "error");
   }
 }
 
@@ -133,28 +148,28 @@ function renderBooking(booking) {
 
   details.innerHTML = `
     <div class="booking-grid">
-      <div class="booking-item"><span>Customer</span>${booking.customer_name || "-"}</div>
-      <div class="booking-item"><span>Email</span>${booking.customer_email || "-"}</div>
-      <div class="booking-item"><span>Phone</span>${booking.customer_phone || "-"}</div>
-      <div class="booking-item"><span>Service</span>${booking.service_type || "-"}</div>
-      <div class="booking-item"><span>Trip Type</span>${booking.trip_type === "round_trip" ? "Round Trip" : "One Way"}</div>
-      <div class="booking-item"><span>Pickup</span>${booking.pickup_location || "-"}</div>
-      <div class="booking-item"><span>Destination</span>${booking.destination || "-"}</div>
-      <div class="booking-item"><span>Date</span>${booking.booking_date || "-"}</div>
-      <div class="booking-item"><span>Time</span>${booking.booking_time || "-"}</div>
-      <div class="booking-item"><span>Return</span>${
+      <div class="booking-item"><span>${mbT("Customer")}</span>${booking.customer_name || "-"}</div>
+      <div class="booking-item"><span>${mbT("Email")}</span>${booking.customer_email || "-"}</div>
+      <div class="booking-item"><span>${mbT("Phone")}</span>${booking.customer_phone || "-"}</div>
+      <div class="booking-item"><span>${mbT("Service")}</span>${booking.service_type || "-"}</div>
+      <div class="booking-item"><span>${mbT("Trip Type")}</span>${mbT(booking.trip_type === "round_trip" ? mbT("Round Trip") : mbT("One Way"))}</div>
+      <div class="booking-item"><span>${mbT("Pickup")}</span>${booking.pickup_location || "-"}</div>
+      <div class="booking-item"><span>${mbT("Destination")}</span>${booking.destination || "-"}</div>
+      <div class="booking-item"><span>${mbT("Date")}</span>${booking.booking_date || "-"}</div>
+      <div class="booking-item"><span>${mbT("Time")}</span>${booking.booking_time || "-"}</div>
+      <div class="booking-item"><span>${mbT("Return")}</span>${
         booking.return_date || booking.return_time
           ? `${booking.return_date || "-"} ${booking.return_time || ""}`
           : "-"
       }</div>
-      <div class="booking-item"><span>Vehicle</span>${booking.vehicle_type === "Luxury Van 7 seats" ? "Private van (1–8 passengers, excluding the chauffeur)" : (booking.vehicle_type || "-")}</div>
-      <div class="booking-item"><span>Passengers</span>${booking.passengers || "0"} adult(s), ${booking.children || "0"} child(ren)</div>
-      <div class="booking-item"><span>Suitcases</span>${booking.luggage ?? "Not specified"}</div>
-      <div class="booking-item"><span>Seats</span>Baby: ${booking.baby_seats || "0"} · Child: ${booking.child_seats || "0"}</div>
-      <div class="booking-item"><span>Flight</span>${booking.flight_number || "-"}</div>
-      <div class="booking-item"><span>Terminal</span>${booking.terminal || "-"}</div>
-      ${Number(booking.luggage_vehicle_surcharge) === 5 ? '<div class="booking-item"><span>Extra luggage vehicle surcharge (included)</span>5€</div>' : ''}
-      <div class="booking-item"><span>Total</span>${booking.price ? formatPrice(booking.price) : "-"}</div>
+      <div class="booking-item"><span>${mbT("Vehicle")}</span>${booking.vehicle_type === "Luxury Van 7 seats" ? mbT("Private van (1–8 passengers, excluding the chauffeur)") : (booking.vehicle_type || "-")}</div>
+      <div class="booking-item"><span>${mbT("Passengers")}</span>${mbT("{a} adult(s), {c} child(ren)", { a: booking.passengers || "0", c: booking.children || "0" })}</div>
+      <div class="booking-item"><span>${mbT("Suitcases")}</span>${booking.luggage ?? mbT("Not specified")}</div>
+      <div class="booking-item"><span>${mbT("Seats")}</span>${mbT("Baby: {b} · Child: {c}", { b: booking.baby_seats || "0", c: booking.child_seats || "0" })}</div>
+      <div class="booking-item"><span>${mbT("Flight")}</span>${booking.flight_number || "-"}</div>
+      <div class="booking-item"><span>${mbT("Terminal")}</span>${booking.terminal || "-"}</div>
+      ${Number(booking.luggage_vehicle_surcharge) === 5 ? `<div class="booking-item"><span>${mbT("Extra luggage vehicle surcharge (included)")}</span>5€</div>` : ''}
+      <div class="booking-item"><span>${mbT("Total")}</span>${booking.price ? formatPrice(booking.price) : "-"}</div>
     </div>
   `;
 
@@ -290,16 +305,16 @@ function autoSelectManageVehicle() {
 
   if (total > 8) {
     vehicleEl.value = "";
-    if (hintText) hintText.textContent = "More than 8 passengers require two vehicles. Please contact us.";
+    if (hintText) hintText.textContent = mbT("More than 8 passengers require two vehicles. Please contact us.");
   } else if (suitcases > 8) {
     vehicleEl.value = "";
-    if (hintText) hintText.textContent = "More than 8 suitcases need a suitable vehicle solution. Please contact us.";
+    if (hintText) hintText.textContent = mbT("More than 8 suitcases need a suitable vehicle solution. Please contact us.");
   } else if (total <= 2 && (!Number.isFinite(suitcases) || suitcases <= 3)) {
     vehicleEl.value = "Premium Sedan";
-    if (hintText) hintText.textContent = `${total} passenger${total > 1 ? "s" : ""} — Premium Sedan selected.`;
+    if (hintText) hintText.textContent = mbT(total > 1 ? "{n} passengers — Premium Sedan selected." : "{n} passenger — Premium Sedan selected.", { n: total });
   } else {
     vehicleEl.value = "Luxury Van 7 seats";
-    if (hintText) hintText.textContent = `${total} passengers — Private van selected (up to 8 passengers, excluding the chauffeur).`;
+    if (hintText) hintText.textContent = mbT("{n} passengers — Private van selected (up to 8 passengers, excluding the chauffeur).", { n: total });
   }
 
   hintEl?.classList.add("show");
@@ -325,15 +340,15 @@ function updateManagePriceSummary() {
   const suitcaseRow = document.getElementById("manageSummarySuitcasesRow");
   const suitcaseValue = document.getElementById("manageSummarySuitcases");
   if (suitcaseRow) suitcaseRow.style.display = Number.isFinite(suitcases) ? "flex" : "none";
-  if (suitcaseValue) suitcaseValue.textContent = suitcases > 8 ? "Contact us" : String(suitcases);
+  if (suitcaseValue) suitcaseValue.textContent = suitcases > 8 ? mbT("Contact us") : String(suitcases);
 
   if (feeRow && needsContact) feeRow.style.display = "none";
-  if (baseEl) baseEl.textContent = needsContact ? "Contact us" : formatPrice(manageState.estimatedBase);
-  if (totalEl) totalEl.textContent = needsContact ? "Contact us" : formatPrice(manageState.estimatedTotal);
+  if (baseEl) baseEl.textContent = needsContact ? mbT("Contact us") : formatPrice(manageState.estimatedBase);
+  if (totalEl) totalEl.textContent = needsContact ? mbT("Contact us") : formatPrice(manageState.estimatedTotal);
 
   if (passengersRow) passengersRow.style.display = totalPassengers > 0 ? "flex" : "none";
   if (passengersVal && totalPassengers > 0) {
-    passengersVal.textContent = `${totalPassengers} passenger${totalPassengers > 1 ? "s" : ""}`;
+    passengersVal.textContent = mbT(totalPassengers > 1 ? "{n} passengers" : "{n} passenger", { n: totalPassengers });
   }
 
   if (roundRow) roundRow.style.display = !needsContact && manageState.isRoundTrip ? "flex" : "none";
@@ -348,7 +363,7 @@ async function saveModification(e) {
   e.preventDefault();
 
   if (!currentBooking) {
-    showMessage("Please load a booking first.", "error");
+    showMessage(mbT("Please load a booking first."), "error");
     return;
   }
 
@@ -358,7 +373,7 @@ async function saveModification(e) {
     return;
   }
   if (people > 2 && getValue("modVehicle") === "Premium Sedan") {
-    showMessage("The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability.", "error");
+    showMessage(mbT("The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability."), "error");
     return;
   }
 
@@ -366,13 +381,13 @@ async function saveModification(e) {
   updateManageLuggageHint();
   if (!Number.isFinite(suitcases) || suitcases > 8) {
     showMessage(suitcases > 8
-      ? "Travelling with more than 8 suitcases? Please contact us to arrange a suitable vehicle solution for your group."
-      : "Please select the number of suitcases.", "error");
+      ? mbT("Travelling with more than 8 suitcases? Please contact us to arrange a suitable vehicle solution for your group.")
+      : mbT("Please select the number of suitcases."), "error");
     document.getElementById("modLuggage")?.focus();
     return;
   }
   if (suitcases > 3 && getValue("modVehicle") === "Premium Sedan") {
-    showMessage("The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability.", "error");
+    showMessage(mbT("The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability."), "error");
     return;
   }
 
@@ -380,10 +395,10 @@ async function saveModification(e) {
   if (submitBtn?.disabled) return;
   if (submitBtn) {
     submitBtn.disabled = true;
-    submitBtn.textContent = "Saving...";
+    submitBtn.textContent = mbT("Saving...");
   }
 
-  showMessage("Saving your changes...", "info");
+  showMessage(mbT("Saving your changes..."), "info");
 
   const payload = {
     booking_number: currentBooking.booking_number,
@@ -429,7 +444,7 @@ async function saveModification(e) {
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      showMessage(result.message || "Unable to update your booking.", "error");
+      showMessage(result.message || mbT("Unable to update your booking."), "error");
       return;
     }
 
@@ -443,16 +458,16 @@ async function saveModification(e) {
     const section = document.getElementById("modifySection");
     if (section) section.hidden = true;
 
-    showMessage("Your booking has been successfully updated.", "success");
+    showMessage(mbT("Your booking has been successfully updated."), "success");
 
   } catch (err) {
     console.error(err);
-    showMessage("Server error. Please try again later.", "error");
+    showMessage(mbT("Server error. Please try again later."), "error");
 
   } finally {
     if (submitBtn) {
       submitBtn.disabled = false;
-      submitBtn.textContent = "Save Changes";
+      submitBtn.textContent = mbT("Save Changes");
     }
   }
 }
@@ -460,7 +475,7 @@ async function saveModification(e) {
 // Cancel the booking after the user confirms the modal dialog.
 async function cancelBooking() {
   if (!currentBooking) {
-    showMessage("Please load a booking first.", "error");
+    showMessage(mbT("Please load a booking first."), "error");
     return;
   }
 
@@ -468,7 +483,7 @@ async function cancelBooking() {
   if (btn?.disabled) return;
   if (btn) {
     btn.disabled = true;
-    btn.textContent = "Cancelling...";
+    btn.textContent = mbT("Cancelling...");
   }
 
   try {
@@ -487,7 +502,7 @@ async function cancelBooking() {
     const data = await response.json();
 
     if (!response.ok || !data.success) {
-      showMessage(data.message || "Cancellation failed.", "error");
+      showMessage(data.message || mbT("Cancellation failed."), "error");
       return;
     }
 
@@ -498,16 +513,16 @@ async function cancelBooking() {
     const modal = document.getElementById("cancelModal");
     if (modal) modal.hidden = true;
 
-    showMessage("Booking cancelled successfully. Emails have been sent.", "success");
+    showMessage(mbT("Booking cancelled successfully. Emails have been sent."), "success");
 
   } catch (error) {
     console.error(error);
-    showMessage("Server error. Please try again.", "error");
+    showMessage(mbT("Server error. Please try again."), "error");
 
   } finally {
     if (btn) {
       btn.disabled = false;
-      btn.textContent = "Yes, Cancel Booking";
+      btn.textContent = mbT("Yes, Cancel Booking");
     }
   }
 }

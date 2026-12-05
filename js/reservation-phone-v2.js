@@ -5,6 +5,22 @@
 const NIGHT_SURCHARGE = 10;
 const ANALYTICS_FORM_VERSION = 'reservation_main_v1';
 
+// Visible texts follow <html lang>; values sent to the booking API stay unchanged.
+const RES_LANG = (() => {
+    const lang = String(document.documentElement?.lang || 'en').toLowerCase().split('-')[0];
+    return lang === 'es' || lang === 'it' ? lang : 'en';
+})();
+const RES_TEXT = {
+    es: {"Please sign in as an administrator first.": "Inicie sesión primero como administrador.", "Entrez un prix valide supérieur à 0€": "Introduzca un precio válido superior a 0 €", "Prix manuel : {v}€ (pending server validation)": "Precio manual: {v} € (pendiente de validación del servidor)", "Enter a valid discount value": "Introduzca un descuento válido", "Percentage discount cannot exceed 100%.": "El descuento en porcentaje no puede superar el 100 %.", "Promotion applied: {v} (pending server validation)": "Promoción aplicada: {v} (pendiente de validación del servidor)", "No automatic fare — enter a custom price": "Sin tarifa automática — introduzca un precio personalizado", "Contact us": "Contáctenos", "Contact us for two vehicles": "Contáctenos para dos vehículos", "{n} passenger": "{n} pasajero", "{n} passengers": "{n} pasajeros", "Discount": "Descuento", "Custom price required": "Precio personalizado necesario", "Outbound {v}€ + Return {v}€": "Ida {v} € + Vuelta {v} €", "Please select the number of suitcases.": "Seleccione el número de maletas.", "This suitcase count needs a tailored arrangement. Please <a href=\"{contact}\">contact us</a> before booking.": "Este número de maletas requiere una solución a medida. <a href=\"{contact}\">Contáctenos</a> antes de reservar.", "The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability.": "El sedán admite hasta 3 maletas grandes. Seleccione una van y compruebe que se adapta a los pasajeros, las sillas infantiles y el equipaje.", "Travelling with more than 8 passengers? Please <a href=\"{contact}\">contact us</a> to arrange transportation with two vehicles.": "¿Viaja con más de 8 pasajeros? <a href=\"{contact}\">Contáctenos</a> para organizar el transporte con dos vehículos.", "The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability.": "El sedán admite hasta 2 pasajeros. Seleccione una van y compruebe que se adapta al equipaje y a las sillas infantiles.", "Your private vehicle": "Su vehículo privado", "Add your passengers and suitcases to see your vehicle.": "Indique sus pasajeros y maletas para ver su vehículo.", "A tailored transfer for your group": "Un traslado a medida para su grupo", "Please contact us for a quote.": "Contáctenos para obtener un presupuesto.", "Private Sedan": "Sedán privado", "Private Van": "Van privada", "1–2 passengers · Up to 3 large suitcases": "1–2 pasajeros · Hasta 3 maletas grandes", "Up to 8 passengers, excluding the chauffeur · Configuration to confirm": "Hasta 8 pasajeros, sin contar al chófer · Configuración por confirmar", "Please enter and apply a custom price greater than 0 for Other.": "Introduzca y aplique un precio personalizado superior a 0 para Otro.", "La date doit être dans le futur": "La fecha debe ser futura", "Sign out could not be completed. Please try again.": "No se pudo cerrar la sesión. Inténtelo de nuevo.", "⏳ Sending...": "⏳ Enviando...", "Unable to verify administrator access. Please sign in again.": "No se puede verificar el acceso de administrador. Inicie sesión de nuevo.", "Your admin session has expired. Please sign in again.": "Su sesión de administrador ha caducado. Inicie sesión de nuevo.", "Server error": "Error del servidor", "Error while sending the booking.": "Error al enviar la reserva.", "Send Booking Request": "Enviar la solicitud de reserva", "Charles de Gaulle Airport (CDG)": "Aeropuerto Charles de Gaulle (CDG)", "Paris Orly Airport (ORY)": "Aeropuerto París-Orly (ORY)", "Beauvais Airport (BVA)": "Aeropuerto de Beauvais (BVA)"},
+    it: {"Please sign in as an administrator first.": "Acceda prima come amministratore.", "Entrez un prix valide supérieur à 0€": "Inserisca un prezzo valido superiore a 0 €", "Prix manuel : {v}€ (pending server validation)": "Prezzo manuale: {v} € (in attesa di convalida del server)", "Enter a valid discount value": "Inserisca uno sconto valido", "Percentage discount cannot exceed 100%.": "Lo sconto percentuale non può superare il 100 %.", "Promotion applied: {v} (pending server validation)": "Promozione applicata: {v} (in attesa di convalida del server)", "No automatic fare — enter a custom price": "Nessuna tariffa automatica — inserisca un prezzo personalizzato", "Contact us": "Ci contatti", "Contact us for two vehicles": "Ci contatti per due veicoli", "{n} passenger": "{n} passeggero", "{n} passengers": "{n} passeggeri", "Discount": "Sconto", "Custom price required": "Prezzo personalizzato necessario", "Outbound {v}€ + Return {v}€": "Andata {v} € + Ritorno {v} €", "Please select the number of suitcases.": "Selezioni il numero di valigie.", "This suitcase count needs a tailored arrangement. Please <a href=\"{contact}\">contact us</a> before booking.": "Questo numero di valigie richiede una soluzione su misura. <a href=\"{contact}\">Ci contatti</a> prima di prenotare.", "The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability.": "La berlina accoglie fino a 3 valigie grandi. Selezioni un van e verifichi che sia adatto a passeggeri, seggiolini per bambini e bagagli.", "Travelling with more than 8 passengers? Please <a href=\"{contact}\">contact us</a> to arrange transportation with two vehicles.": "Viaggia con più di 8 passeggeri? <a href=\"{contact}\">Ci contatti</a> per organizzare il trasporto con due veicoli.", "The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability.": "La berlina accoglie fino a 2 passeggeri. Selezioni un van e verifichi che sia adatto a bagagli e seggiolini per bambini.", "Your private vehicle": "Il Suo veicolo privato", "Add your passengers and suitcases to see your vehicle.": "Indichi passeggeri e valigie per vedere il Suo veicolo.", "A tailored transfer for your group": "Un transfer su misura per il Suo gruppo", "Please contact us for a quote.": "Ci contatti per un preventivo.", "Private Sedan": "Berlina privata", "Private Van": "Van privato", "1–2 passengers · Up to 3 large suitcases": "1–2 passeggeri · Fino a 3 valigie grandi", "Up to 8 passengers, excluding the chauffeur · Configuration to confirm": "Fino a 8 passeggeri, autista escluso · Configurazione da confermare", "Please enter and apply a custom price greater than 0 for Other.": "Inserisca e applichi un prezzo personalizzato superiore a 0 per Altro.", "La date doit être dans le futur": "La data deve essere futura", "Sign out could not be completed. Please try again.": "Non è stato possibile uscire. Riprovi.", "⏳ Sending...": "⏳ Invio in corso...", "Unable to verify administrator access. Please sign in again.": "Impossibile verificare l’accesso amministratore. Acceda di nuovo.", "Your admin session has expired. Please sign in again.": "La sessione amministratore è scaduta. Acceda di nuovo.", "Server error": "Errore del server", "Error while sending the booking.": "Errore durante l’invio della prenotazione.", "Send Booking Request": "Invia la richiesta di prenotazione", "Charles de Gaulle Airport (CDG)": "Aeroporto Charles de Gaulle (CDG)", "Paris Orly Airport (ORY)": "Aeroporto Parigi Orly (ORY)", "Beauvais Airport (BVA)": "Aeroporto di Beauvais (BVA)"}
+};
+const RES_CONTACT_PATH = { en: '/contact', es: '/es/contacto', it: '/it/contatti' }[RES_LANG];
+function resT(text, vars = {}) {
+    let out = RES_TEXT[RES_LANG]?.[text] || text;
+    Object.keys(vars).forEach(key => { out = out.split('{' + key + '}').join(String(vars[key])); });
+    return out;
+}
+
 let bookingFormStartedTracked = false;
 let bookingSubmitSuccessTracked = false;
 
@@ -192,7 +208,7 @@ function buildCountryList() {
 
 function requireAdminUi() {
     if (state.adminMode) return true;
-    alert('Please sign in as an administrator first.');
+    alert(resT('Please sign in as an administrator first.'));
     return false;
 }
 
@@ -201,9 +217,9 @@ function requireAdminUi() {
 function applyAdminPrice() {
     if (!requireAdminUi()) return;
     const val = Number(document.getElementById('adminCustomPrice')?.value);
-    if (!Number.isFinite(val) || val <= 0) { alert('Entrez un prix valide supérieur à 0€'); return; }
+    if (!Number.isFinite(val) || val <= 0) { alert(resT('Entrez un prix valide supérieur à 0€')); return; }
     state.customPrice = val;
-    showAdminNotice(`Prix manuel : ${val}€ (pending server validation)`);
+    showAdminNotice(resT('Prix manuel : {v}€ (pending server validation)', { v: val }));
     updatePriceSummary();
 }
 
@@ -225,12 +241,12 @@ function applyPromo() {
     const amount = Number(document.getElementById('adminPromoAmount')?.value);
     const type   = document.getElementById('adminPromoType')?.value;
     const label  = document.getElementById('adminPromoLabel')?.value.trim();
-    if (!Number.isFinite(amount) || amount <= 0) { alert('Enter a valid discount value'); return; }
-    if (type === 'percent' && amount > 100) { alert('Percentage discount cannot exceed 100%.'); return; }
+    if (!Number.isFinite(amount) || amount <= 0) { alert(resT('Enter a valid discount value')); return; }
+    if (type === 'percent' && amount > 100) { alert(resT('Percentage discount cannot exceed 100%.')); return; }
     state.promoAmount = amount;
     state.promoType   = type;
     state.promoLabel  = label || (type === 'percent' ? `Discount ${amount}%` : `Discount ${amount}€`);
-    showAdminNotice(`Promotion applied: ${state.promoLabel} (pending server validation)`);
+    showAdminNotice(resT('Promotion applied: {v} (pending server validation)', { v: state.promoLabel }));
     updatePriceSummary();
 }
 
@@ -289,7 +305,7 @@ function getNightSurchargeTotal() {
 function updatePriceSummary() {
     const calculated = document.getElementById('adminCalculatedPrice');
     const isOther = document.getElementById('service')?.value === 'other';
-    if (calculated) calculated.textContent = isOther ? 'No automatic fare — enter a custom price' : (getBasePrice('form') * (state.isRoundTrip ? 2 : 1) + getNightSurchargeTotal() + getLuggageVehicleSurcharge()) + '€';
+    if (calculated) calculated.textContent = isOther ? resT('No automatic fare — enter a custom price') : (getBasePrice('form') * (state.isRoundTrip ? 2 : 1) + getNightSurchargeTotal() + getLuggageVehicleSurcharge()) + '€';
     const priceError = document.getElementById('adminServicePriceError');
     if (priceError && (!isOther || state.customPrice > 0)) priceError.hidden = true;
     const p      = getTotalPrice();
@@ -302,7 +318,7 @@ function updatePriceSummary() {
     const suitcaseRow = document.getElementById('summarySuitcases');
     const suitcaseValue = document.getElementById('summarySuitcasesVal');
     if (suitcaseRow) suitcaseRow.style.display = Number.isFinite(suitcases) ? 'flex' : 'none';
-    if (suitcaseValue) suitcaseValue.textContent = suitcases > 8 ? 'Contact us' : String(suitcases);
+    if (suitcaseValue) suitcaseValue.textContent = suitcases > 8 ? resT('Contact us') : String(suitcases);
 
     // Base fare.
     const baseEl = document.getElementById('summaryBaseVal');
@@ -313,7 +329,7 @@ function updatePriceSummary() {
     const paxVal = document.getElementById('summaryPassengersVal');
     if (paxRow) {
         paxRow.style.display = (nbTot > 0 && state.customPrice === null) ? 'flex' : 'none';
-        if (paxVal && nbTot > 0) paxVal.textContent = `${nbTot} passenger${nbTot > 1 ? 's' : ''}`;
+        if (paxVal && nbTot > 0) paxVal.textContent = resT(nbTot > 1 ? '{n} passengers' : '{n} passenger', { n: nbTot });
     }
 
     // Round-trip uplift.
@@ -344,7 +360,7 @@ function updatePriceSummary() {
         if (p.discount > 0) {
             discRow.style.display = 'flex';
             if (discVal)   discVal.textContent   = '−' + fmt(p.discount);
-            if (discLabel) discLabel.textContent = state.promoLabel || 'Discount';
+            if (discLabel) discLabel.textContent = state.promoLabel || resT('Discount');
         } else {
             discRow.style.display = 'none';
         }
@@ -352,7 +368,7 @@ function updatePriceSummary() {
 
     // Final total.
     const totalEl = document.getElementById('summaryTotal');
-    if (totalEl) totalEl.textContent = isOther && state.customPrice === null ? 'Custom price required' : fmt(p.total);
+    if (totalEl) totalEl.textContent = isOther && state.customPrice === null ? resT('Custom price required') : fmt(p.total);
 
     // Keep the hero calculator in sync with its own inputs.
     if (state.customPrice === null) {
@@ -361,21 +377,21 @@ function updatePriceSummary() {
         const calcEl = document.getElementById('calcPrice');
         if (calcEl) calcEl.textContent = total2 + '€';
         const subEl = document.getElementById('calcPriceSub');
-        if (subEl) subEl.textContent = state.isRoundTrip ? `Outbound ${base2}€ + Return ${base2}€` : '';
+        if (subEl) subEl.textContent = state.isRoundTrip ? resT('Outbound {v}€ + Return {v}€', { v: base2 }) : '';
     }
 
     // Do not present a historical large-group estimate as a single-vehicle offer.
     if (nbTot > 8) {
-        if (baseEl) baseEl.textContent = 'Contact us';
-        if (totalEl) totalEl.textContent = 'Contact us for two vehicles';
-        if (calculated) calculated.textContent = 'Contact us for two vehicles';
+        if (baseEl) baseEl.textContent = resT('Contact us');
+        if (totalEl) totalEl.textContent = resT('Contact us for two vehicles');
+        if (calculated) calculated.textContent = resT('Contact us for two vehicles');
         [rtRow, nightRow, discRow, luggageFeeRow].forEach(row => { if (row) row.style.display = 'none'; });
     }
 
     if (suitcases > 8) {
-        if (baseEl) baseEl.textContent = 'Contact us';
-        if (totalEl) totalEl.textContent = 'Contact us';
-        if (calculated) calculated.textContent = 'Contact us';
+        if (baseEl) baseEl.textContent = resT('Contact us');
+        if (totalEl) totalEl.textContent = resT('Contact us');
+        if (calculated) calculated.textContent = resT('Contact us');
         [rtRow, nightRow, discRow, luggageFeeRow].forEach(row => { if (row) row.style.display = 'none'; });
     }
 
@@ -426,15 +442,15 @@ function readSuitcaseCount(value = document.getElementById('luggage')?.value || 
 function validateSuitcaseCapacity() {
     const suitcases = readSuitcaseCount();
     if (!Number.isFinite(suitcases)) {
-        showError('fg-luggage', 'Please select the number of suitcases.');
+        showError('fg-luggage', resT('Please select the number of suitcases.'));
         return false;
     }
     if (suitcases > 8) {
-        showError('fg-luggage', 'This suitcase count needs a tailored arrangement. Please <a href="/contact">contact us</a> before booking.');
+        showError('fg-luggage', resT('This suitcase count needs a tailored arrangement. Please <a href="{contact}">contact us</a> before booking.', { contact: RES_CONTACT_PATH }));
         return false;
     }
     if (suitcases > 3 && document.getElementById('vehicle-type')?.value === 'Premium Sedan') {
-        showError('fg-vehicle', 'The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability.');
+        showError('fg-vehicle', resT('The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability.'));
         return false;
     }
     return true;
@@ -449,11 +465,11 @@ function validatePassengerCapacity() {
     const total = (parseInt(document.getElementById('passengers')?.value) || 0)
         + (parseInt(document.getElementById('child')?.value) || 0);
     if (total > 8) {
-        showError('fg-passengers', 'Travelling with more than 8 passengers? Please <a href="/contact">contact us</a> to arrange transportation with two vehicles.');
+        showError('fg-passengers', resT('Travelling with more than 8 passengers? Please <a href="{contact}">contact us</a> to arrange transportation with two vehicles.', { contact: RES_CONTACT_PATH }));
         return false;
     }
     if (total > 2 && document.getElementById('vehicle-type')?.value === 'Premium Sedan') {
-        showError('fg-vehicle', 'The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability.');
+        showError('fg-vehicle', resT('The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability.'));
         return false;
     }
     return true;
@@ -486,19 +502,19 @@ function autoSelectVehicle() {
     const vehicle = document.getElementById('vehicle-type');
     const title = document.getElementById('vehicleHintText');
     const detail = document.getElementById('vehicleCapacityText');
-    let value = '', name = 'Your private vehicle';
-    let description = 'Add your passengers and suitcases to see your vehicle.';
+    let value = '', name = resT('Your private vehicle');
+    let description = resT('Add your passengers and suitcases to see your vehicle.');
 
     if (excessPassengers || excessSuitcases) {
-        name = 'A tailored transfer for your group';
-        description = 'Please contact us for a quote.';
+        name = resT('A tailored transfer for your group');
+        description = resT('Please contact us for a quote.');
     } else if (total > 0 && Number.isFinite(suitcases)) {
         const sedan = total <= 2 && suitcases <= 3;
         value = sedan ? 'Premium Sedan' : 'Luxury Van 7 seats';
-        name = sedan ? 'Private Sedan' : 'Private Van';
+        name = resT(sedan ? 'Private Sedan' : 'Private Van');
         description = sedan
-            ? '1–2 passengers · Up to 3 large suitcases'
-            : 'Up to 8 passengers, excluding the chauffeur · Configuration to confirm';
+            ? resT('1–2 passengers · Up to 3 large suitcases')
+            : resT('Up to 8 passengers, excluding the chauffeur · Configuration to confirm');
     }
     if (vehicle) vehicle.value = value;
     if (title) title.textContent = name;
@@ -552,7 +568,7 @@ function validateAdminService() {
     const error = document.getElementById('adminServicePriceError');
     if (error) {
         error.hidden = valid;
-        error.textContent = valid ? '' : 'Please enter and apply a custom price greater than 0 for Other.';
+        error.textContent = valid ? '' : resT('Please enter and apply a custom price greater than 0 for Other.');
     }
     if (!valid) document.getElementById('adminCustomPrice')?.focus();
     return valid;
@@ -577,7 +593,7 @@ function validateForm() {
 
     const dateVal = document.getElementById('date')?.value;
     if (dateVal && new Date(dateVal) < new Date(new Date().toDateString())) {
-        showError('fg-date', 'La date doit être dans le futur'); ok = false;
+        showError('fg-date', resT('La date doit être dans le futur')); ok = false;
     }
     if (state.isRoundTrip) {
         if (!document.getElementById('return-date')?.value) { showError('fg-return-date'); ok = false; }
@@ -697,9 +713,9 @@ async function toggleAdminMode() {
     setAdminUi(false);
     try {
         const result = await window.ppatSupabase?.auth.signOut();
-        if (result?.error) alert('Sign out could not be completed. Please try again.');
+        if (result?.error) alert(resT('Sign out could not be completed. Please try again.'));
     } catch {
-        alert('Sign out could not be completed. Please try again.');
+        alert(resT('Sign out could not be completed. Please try again.'));
     }
 }
 
@@ -717,7 +733,7 @@ async function handleFormSubmit(e) {
 
     if (btn) {
         btn.disabled = true;
-        btn.innerHTML = '<span>⏳ Sending...</span>';
+        btn.innerHTML = '<span>' + resT('⏳ Sending...') + '</span>';
     }
 
     await adminInitialization;
@@ -783,12 +799,12 @@ async function handleFormSubmit(e) {
                 token = await getVerifiedAdminToken();
             } catch {
                 setAdminUi(false);
-                throw new Error('Unable to verify administrator access. Please sign in again.');
+                throw new Error(resT('Unable to verify administrator access. Please sign in again.'));
             }
         }
         if (submittingAsAdmin && (!token || !state.adminMode)) {
             setAdminUi(false);
-            throw new Error('Your admin session has expired. Please sign in again.');
+            throw new Error(resT('Your admin session has expired. Please sign in again.'));
         }
         if (token) {
             bookingData.admin_override = {
@@ -820,11 +836,11 @@ async function handleFormSubmit(e) {
         try {
             data = JSON.parse(raw);
         } catch {
-            throw new Error(raw || "Server error");
+            throw new Error(raw || resT("Server error"));
         }
 
         if (!res.ok || !data.success) {
-            throw new Error(data.message || "Server error");
+            throw new Error(data.message || resT("Server error"));
         }
 
         trackBookingSubmitSuccess(bookingData.service_type, bookingData.trip_type);
@@ -854,12 +870,12 @@ async function handleFormSubmit(e) {
 
     } catch (err) {
         console.error(err);
-        alert(err.message || "Error while sending the booking.");
+        alert(err.message || resT("Error while sending the booking."));
     } finally {
         bookingSubmissionPending = false;
         updateCapacityState();
         if (btn) {
-            btn.innerHTML = '<span>Send Booking Request</span>';
+            btn.innerHTML = '<span>' + resT('Send Booking Request') + '</span>';
         }
     }
 }
@@ -954,32 +970,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const routePrefills = {
         'cdg-paris': {
             service: 'cdg-paris',
-            pickup: 'Charles de Gaulle Airport (CDG)',
+            pickup: resT('Charles de Gaulle Airport (CDG)'),
             destination: ''
         },
         'orly-paris': {
             service: 'orly-paris',
-            pickup: 'Paris Orly Airport (ORY)',
+            pickup: resT('Paris Orly Airport (ORY)'),
             destination: ''
         },
         'beauvais-paris': {
             service: 'beauvais-paris',
-            pickup: 'Beauvais Airport (BVA)',
+            pickup: resT('Beauvais Airport (BVA)'),
             destination: ''
         },
         'cdg-disneyland': {
             service: 'cdg-disney',
-            pickup: 'Charles de Gaulle Airport (CDG)',
+            pickup: resT('Charles de Gaulle Airport (CDG)'),
             destination: 'Disneyland Paris'
         },
         'orly-disneyland': {
             service: 'orly-disney',
-            pickup: 'Paris Orly Airport (ORY)',
+            pickup: resT('Paris Orly Airport (ORY)'),
             destination: 'Disneyland Paris'
         },
         'beauvais-disneyland': {
             service: 'beauvais-disney',
-            pickup: 'Beauvais Airport (BVA)',
+            pickup: resT('Beauvais Airport (BVA)'),
             destination: 'Disneyland Paris'
         },
         'paris-disneyland': {

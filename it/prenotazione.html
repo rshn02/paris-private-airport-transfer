@@ -1,0 +1,1826 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Prenoti transfer aeroportuali e viaggi con autista privato per CDG, Orly, Beauvais e lunghe distanze con un autista professionista."
+    />
+    <meta name="robots" content="index, follow" />
+    <title>Prenota transfer aeroportuale e autista privato</title>
+
+    <link
+      rel="canonical"
+      href="https://www.parisprivateairporttransfer.com/it/prenotazione"
+    />
+    <link rel="alternate" hreflang="en" href="https://www.parisprivateairporttransfer.com/reservation" />
+    <link rel="alternate" hreflang="es" href="https://www.parisprivateairporttransfer.com/es/reserva" />
+    <link rel="alternate" hreflang="it" href="https://www.parisprivateairporttransfer.com/it/prenotazione" />
+    <link rel="alternate" hreflang="x-default" href="https://www.parisprivateairporttransfer.com/reservation" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/images/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/images/favicon-16x16.png"
+    />
+    <link rel="shortcut icon" href="/images/favicon.ico" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <meta property="og:site_name" content="Paris Private Airport Transfer" />
+    <meta
+      property="og:title"
+      content="Prenoti il Suo transfer premium – Paris Private Airport Transfer"
+    />
+    <meta
+      property="og:description"
+      content="Prenoti online il Suo autista privato: transfer per CDG, Orly, Beauvais e lunghe distanze. Conferma via e-mail necessaria. Prenotazione in 3 minuti."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://www.parisprivateairporttransfer.com/images/og-image.jpg"
+    />
+    <meta
+      property="og:url"
+      content="https://www.parisprivateairporttransfer.com/it/prenotazione"
+    />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Paris Private Airport Transfer, servizio con autista privato a Parigi"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Prenoti il Suo transfer premium – Paris Private Airport Transfer"
+    />
+    <meta
+      name="twitter:description"
+      content="Prenoti online il Suo autista privato: transfer per CDG, Orly, Beauvais e lunghe distanze. Conferma via e-mail necessaria. Prenotazione in 3 minuti."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.parisprivateairporttransfer.com/images/og-image.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Paris Private Airport Transfer, servizio con autista privato a Parigi"
+    />
+
+    <link
+      rel="preload"
+      as="image"
+      href="/images/bg/paris_bg.webp"
+      fetchpriority="high"
+    />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-solid-900.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      @font-face {
+        font-family: "Font Awesome 6 Free";
+        font-style: normal;
+        font-weight: 900;
+        font-display: swap;
+        src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-solid-900.woff2")
+          format("woff2");
+      }
+    </style>
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      onload="
+        this.onload = null;
+        this.rel = 'stylesheet';
+      "
+    />
+
+    <!-- Icons -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      onload="
+        this.onload = null;
+        this.rel = 'stylesheet';
+      "
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/reservation.bundle.min.css?v=20261118-auto-vehicle-1" />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+      />
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      />
+    </noscript>
+
+    <style>
+      .nav-dropdown {
+        position: relative;
+      }
+
+      .nav-dropdown-toggle {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .nav-dropdown-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border: none;
+        background: transparent;
+        color: var(--text-dark);
+        cursor: pointer;
+        transition:
+          color 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      .nav-dropdown-btn i {
+        font-size: 0.8rem;
+        transition: transform 0.3s ease;
+      }
+
+      .nav-dropdown:hover .nav-dropdown-btn,
+      .nav-dropdown.open .nav-dropdown-btn {
+        color: var(--secondary);
+      }
+
+      .nav-dropdown.open .nav-dropdown-btn i {
+        transform: rotate(180deg);
+      }
+
+      .nav-dropdown-menu {
+        list-style: none;
+        position: absolute;
+        top: calc(100% + 1rem);
+        left: 0;
+        min-width: 240px;
+        padding: 0.85rem 0;
+        background: var(--white);
+        border: 1px solid rgba(201, 169, 97, 0.18);
+        border-radius: 16px;
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.1);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(8px);
+        transition:
+          opacity 0.25s ease,
+          transform 0.25s ease,
+          visibility 0.25s ease;
+        z-index: 1005;
+      }
+
+      .nav-dropdown.open .nav-dropdown-menu,
+      .nav-dropdown:focus-within .nav-dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .nav-dropdown-menu li {
+        width: 100%;
+      }
+
+      .nav-dropdown-menu a {
+        display: block;
+        padding: 0.7rem 1.2rem;
+        font-size: 0.92rem;
+        color: var(--text-dark);
+      }
+
+      .nav-dropdown-menu a:hover,
+      .nav-dropdown-menu a.active {
+        background: rgba(201, 169, 97, 0.08);
+        color: var(--secondary);
+      }
+
+      .nav-dropdown-menu a.active::after {
+        display: none;
+      }
+
+      .nav-subdropdown {
+        position: relative;
+      }
+
+      .nav-subdropdown-toggle {
+        display: flex;
+        align-items: center;
+        width: 100%;
+      }
+
+      .nav-subdropdown-toggle > a {
+        flex: 1;
+      }
+
+      .nav-subdropdown-btn {
+        display: inline-flex;
+        flex: 0 0 38px;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        margin-right: 0.4rem;
+        border: 0;
+        background: transparent;
+        color: var(--text-dark);
+        cursor: pointer;
+      }
+
+      .nav-subdropdown-btn i {
+        font-size: 0.72rem;
+        transition: transform 0.25s ease;
+      }
+
+      .nav-subdropdown.open > .nav-subdropdown-toggle .nav-subdropdown-btn i {
+        transform: rotate(90deg);
+      }
+
+      .nav-subdropdown-menu {
+        position: absolute;
+        top: -0.85rem;
+        left: calc(100% - 0.35rem);
+        min-width: 190px;
+        padding: 0.7rem 0;
+        list-style: none;
+        background: var(--white);
+        border: 1px solid rgba(201, 169, 97, 0.18);
+        border-radius: 14px;
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.1);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(8px);
+        transition:
+          opacity 0.2s ease,
+          transform 0.2s ease,
+          visibility 0.2s ease;
+        z-index: 1006;
+      }
+
+      .nav-subdropdown:hover > .nav-subdropdown-menu,
+      .nav-subdropdown:focus-within > .nav-subdropdown-menu,
+      .nav-subdropdown.open > .nav-subdropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+      }
+
+      .nav-subdropdown-menu a {
+        white-space: nowrap;
+      }
+
+      /* Footer alignment with the shared site footer used on the homepage and other public pages */
+      .payment-options-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.75rem;
+        flex-wrap: nowrap;
+        margin-bottom: 0.9rem;
+      }
+
+      .payment-footer-section {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .payment-option-item {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 56px;
+        height: 32px;
+      }
+
+      .payment-option-item img {
+        display: block;
+        max-width: 100%;
+        height: 32px;
+        width: auto;
+      }
+
+      .payment-option-item.cash img {
+        height: 30px;
+      }
+
+      .payment-footer-note {
+        font-size: 0.92rem;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.62);
+      }
+
+      .footer-contact-section .footer-contact-items {
+        display: flex;
+        align-items: center;
+        gap: 1.1rem;
+        flex-wrap: nowrap;
+      }
+
+      .footer-contact-section .footer-contact-items p {
+        display: inline-flex;
+        align-items: center;
+        margin-bottom: 0;
+        white-space: nowrap;
+        line-height: 1.2;
+      }
+
+      .footer-contact-section .footer-contact-items i {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--secondary);
+        margin-right: 8px;
+        width: 14px;
+        line-height: 1;
+      }
+
+      /* Keep the tablet footer inside the viewport without changing desktop. */
+      @media (min-width: 769px) and (max-width: 1100px) {
+        .footer-contact-section .footer-contact-items {
+          gap: 0.9rem;
+          flex-wrap: wrap;
+        }
+
+        .footer-contact-section .footer-contact-items p {
+          white-space: normal;
+        }
+      }
+
+      /* Preserve the existing country control appearance now that it is a button. */
+      .country-flag-display {
+        appearance: none;
+        border: 0;
+        border-right: 1px solid rgba(201, 169, 97, 0.2);
+        color: inherit;
+        font: inherit;
+        text-align: left;
+      }
+
+      @media (max-width: 768px) {
+        .nav-dropdown {
+          width: 100%;
+        }
+
+        .nav-dropdown-toggle {
+          width: 100%;
+          justify-content: center;
+          gap: 0.5rem;
+        }
+
+        .nav-dropdown-menu {
+          position: static;
+          min-width: 0;
+          width: 100%;
+          margin-top: 0.75rem;
+          padding: 0.5rem 0;
+          border-radius: 14px;
+          box-shadow: none;
+          background: var(--bg-light);
+          border: 1px solid rgba(201, 169, 97, 0.12);
+          display: none;
+          opacity: 1;
+          visibility: visible;
+          transform: none;
+        }
+
+        .nav-dropdown.open .nav-dropdown-menu {
+          display: block;
+        }
+
+        .nav-dropdown-menu a {
+          text-align: center;
+          padding: 0.8rem 1rem;
+        }
+
+        .nav-subdropdown-toggle {
+          justify-content: center;
+        }
+
+        .nav-subdropdown-toggle > a {
+          flex: 0 1 auto;
+          padding-left: 2.4rem;
+        }
+
+        .nav-subdropdown-btn {
+          flex-basis: 34px;
+          width: 34px;
+          height: 34px;
+          margin-right: 0;
+        }
+
+        .nav-subdropdown-menu {
+          position: static;
+          display: none;
+          min-width: 0;
+          width: calc(100% - 2rem);
+          margin: 0.15rem 1rem 0.5rem;
+          padding: 0.25rem 0;
+          background: var(--white);
+          border: 0;
+          border-left: 2px solid rgba(201, 169, 97, 0.35);
+          border-radius: 0;
+          box-shadow: none;
+          opacity: 1;
+          visibility: visible;
+          transform: none;
+        }
+
+        .nav-subdropdown.open > .nav-subdropdown-menu {
+          display: block;
+        }
+
+        .nav-subdropdown-menu a {
+          padding: 0.7rem 1rem;
+          font-size: 0.88rem;
+        }
+
+        .payment-footer-section {
+          align-items: center;
+          text-align: center;
+        }
+
+        .footer-contact-section .footer-contact-items {
+          justify-content: center;
+          gap: 0.9rem;
+          flex-wrap: wrap;
+        }
+
+        .payment-options-footer {
+          justify-content: center;
+          gap: 0.65rem;
+          flex-wrap: nowrap;
+        }
+
+        .payment-option-item {
+          min-width: 48px;
+          height: 28px;
+        }
+
+        .payment-option-item img {
+          height: 28px;
+        }
+
+        .payment-option-item.cash img {
+          height: 25px;
+        }
+      }
+
+      /* ── SEAT OPTIONS ── */
+      .seat-options-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .seat-option-card {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.25rem 1.5rem;
+        background: var(--bg-light);
+        border-radius: 12px;
+        border: 2px solid rgba(201, 169, 97, 0.2);
+        transition: border-color 0.3s ease;
+      }
+
+      .seat-option-card:has(.seat-count:not(:empty)):not(:has([value="0"])) {
+        border-color: var(--secondary);
+      }
+
+      .seat-option-icon {
+        font-size: 2rem;
+        flex-shrink: 0;
+        line-height: 1;
+      }
+
+      .seat-option-info {
+        flex: 1;
+      }
+
+      .seat-option-info strong {
+        display: block;
+        font-size: 0.95rem;
+        color: var(--primary);
+        margin-bottom: 0.2rem;
+      }
+
+      .seat-option-info p {
+        font-size: 0.82rem;
+        color: var(--text-light);
+        margin: 0;
+      }
+
+      .seat-counter {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        flex-shrink: 0;
+      }
+
+      .seat-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 2px solid rgba(201, 169, 97, 0.4);
+        background: var(--white);
+        color: var(--primary);
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        line-height: 1;
+        font-family: "Inter", sans-serif;
+      }
+
+      .seat-btn:hover {
+        background: var(--secondary);
+        border-color: var(--secondary);
+        color: var(--white);
+      }
+
+      .seat-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      .seat-btn:disabled:hover {
+        background: var(--white);
+        border-color: rgba(201, 169, 97, 0.4);
+        color: var(--primary);
+      }
+
+      .seat-count {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--primary);
+        min-width: 24px;
+        text-align: center;
+        font-family: "Playfair Display", serif;
+        transition: color 0.2s ease;
+      }
+
+      .seat-count.active {
+        color: var(--secondary);
+      }
+
+      .seat-notice {
+        font-size: 0.82rem;
+        color: var(--text-light);
+        margin: 0;
+        text-align: center;
+        font-style: italic;
+      }
+
+      @media (max-width: 600px) {
+        .seat-options-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="/css/header-logo.css" />
+    <link rel="stylesheet" href="/css/consent.css" />
+    <script src="/js/consent.js"></script>
+    <link rel="stylesheet" href="/css/phone-input.css" />
+  </head>
+  <body>
+    <!-- ════════════════════════════════════
+        NAVIGATION
+    ════════════════════════════════════ -->
+    <nav id="navbar">
+      <div class="nav-container">
+        <a href="/it" class="logo">
+          <img
+            src="/images/paris-private-airport-transfer-logo-cropped.png"
+            alt="Paris Private Airport Transfer"
+            width="1075"
+            height="465"
+          />
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          ☰
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/it">Home</a></li>
+          <li class="nav-dropdown">
+            <div class="nav-dropdown-toggle">
+              <a href="/it/servizi">Servizi</a>
+              <button
+                type="button"
+                class="nav-dropdown-btn"
+                aria-label="Apri le pagine dei servizi"
+                aria-expanded="false"
+              >
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+            </div>
+            <ul class="nav-dropdown-menu">
+              <li><a href="/it/servizi">Tutti i servizi</a></li>
+              <li><a href="/it/transfer-aeroporto">Transfer aeroporto</a></li>
+              <li class="nav-subdropdown">
+                <div class="nav-subdropdown-toggle">
+                  <a href="/it/transfer-disneyland">Esperienza Disneyland</a>
+                  <button
+                    type="button"
+                    class="nav-subdropdown-btn"
+                    aria-label="Apri le pagine Disneyland"
+                    aria-expanded="false"
+                  >
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                </div>
+                <ul class="nav-subdropdown-menu">
+                  <li>
+                    <a href="/it/transfer-cdg-disneyland">CDG – Disneyland</a>
+                  </li>
+                  <li>
+                    <a href="/it/transfer-orly-disneyland">Orly – Disneyland</a>
+                  </li>
+                  <li>
+                    <a href="/it/transfer-beauvais-disneyland"
+                      >Beauvais – Disneyland</a
+                    >
+                  </li><li><a href="/it/transfer-parigi-disneyland">Parigi – Disneyland</a></li>
+                </ul>
+              </li>
+              <li class="nav-subdropdown">
+                <div class="nav-subdropdown-toggle">
+                  <a href="/it/transfer-lunga-distanza">Lunga distanza</a>
+                  <button
+                    type="button"
+                    class="nav-subdropdown-btn"
+                    aria-label="Apri le pagine dei viaggi a lunga distanza"
+                    aria-expanded="false"
+                  >
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                </div>
+                <ul class="nav-subdropdown-menu">
+                  <li><a href="/it/transfer-parigi-normandia">Normandia</a></li>
+                  <li class="nav-subdropdown">
+                    <div class="nav-subdropdown-toggle">
+                      <a href="/it/transfer-parigi-bayeux">Bayeux</a>
+                      <button type="button" class="nav-subdropdown-btn" aria-label="Apri le pagine Bayeux" aria-expanded="false">
+                        <i class="fa-solid fa-chevron-right"></i>
+                      </button>
+                    </div>
+                    <ul class="nav-subdropdown-menu">
+                      <li><a href="/it/transfer-parigi-bayeux">Parigi – Bayeux</a></li>
+                      <li><a href="/it/transfer-cdg-bayeux">CDG – Bayeux</a></li>
+                    </ul>
+                  </li>
+                  <li class="nav-subdropdown">
+                    <div class="nav-subdropdown-toggle">
+                      <a href="/it/transfer-parigi-le-havre">Le Havre</a>
+                      <button type="button" class="nav-subdropdown-btn" aria-label="Apri le pagine Le Havre" aria-expanded="false">
+                        <i class="fa-solid fa-chevron-right"></i>
+                      </button>
+                    </div>
+                    <ul class="nav-subdropdown-menu">
+                      <li><a href="/it/transfer-parigi-le-havre">Parigi – Le Havre</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="/it/transfer-parigi-champagne">Champagne</a></li>
+                  <li><a href="/it/transfer-parigi-valle-della-loira">Valle della Loira</a></li>
+                </ul>
+              </li>
+              <li><a href="/it/autista-a-ore">Servizio a ore</a></li>
+            </ul>
+          </li>
+          <li><a href="/it/flotta">La nostra flotta</a></li>
+          <li><a href="/it/gestisci-prenotazione">Gestisci prenotazione</a></li>
+          <li><a href="/it/contatti">Contatti</a></li>
+          <li class="lang-menu"><button type="button" class="lang-menu-btn" aria-label="Cambia lingua" aria-expanded="false" aria-controls="langMenuList"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="lang-menu-code">IT</span><i class="fa-solid fa-chevron-down lang-menu-caret" aria-hidden="true"></i></button><ul class="lang-menu-list" id="langMenuList"><li><a href="/reservation" hreflang="en" lang="en">English</a></li><li><a href="/es/reserva" hreflang="es" lang="es">Español</a></li><li><a href="/it/prenotazione" hreflang="it" lang="it" class="is-current" aria-current="page">Italiano<i class="fa-solid fa-check" aria-hidden="true"></i></a></li></ul></li>
+          <li>
+            <a href="/it/prenotazione" class="cta-button active">Prenota</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header booking-page-header">
+      <div class="container">
+        <h1>Prenoti il Suo transfer</h1>
+        <p>Calcoli la tariffa e prenoti in pochi clic</p>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         PRICE CALCULATOR
+    ════════════════════════════════════ -->
+    <section class="calculator-section">
+      <div class="container">
+        <div class="price-calculator">
+          <h2>Calcolo immediato del prezzo</h2>
+          <p class="calculator-subtitle">
+            Ottenga subito una stima della tariffa del Suo viaggio
+          </p>
+
+          <!-- Toggle One Way / Round Trip -->
+          <div class="trip-toggle">
+            <button
+              type="button"
+              class="trip-toggle-btn active"
+              id="calcOneWayBtn"
+            >
+              <i class="fa-solid fa-arrow-right"></i> Solo andata
+            </button>
+            <button type="button" class="trip-toggle-btn" id="calcRoundTripBtn">
+              <i class="fa-solid fa-arrows-rotate"></i> Andata e ritorno
+            </button>
+          </div>
+
+          <div class="calculator-content">
+            <div class="calc-row">
+              <div class="calc-group">
+                <label for="calc-service">Tipo di servizio</label>
+                <select id="calc-service">
+                  <optgroup label="Airports → Paris">
+                    <option value="cdg-paris">CDG → Parigi</option>
+                    <option value="orly-paris">Orly → Parigi</option>
+                    <option value="beauvais-paris">Beauvais → Parigi</option>
+                  </optgroup>
+                  <optgroup label="Paris → Airports">
+                    <option value="cdg-paris">Parigi → CDG</option>
+                    <option value="orly-paris">Parigi → Orly</option>
+                    <option value="beauvais-paris">Parigi → Beauvais</option>
+                  </optgroup>
+                  <optgroup label="Airports → Disneyland">
+                    <option value="cdg-disney">CDG → Disneyland</option>
+                    <option value="orly-disney">Orly → Disneyland</option>
+                    <option value="beauvais-disney">
+                      Beauvais → Disneyland
+                    </option>
+                    <option value="paris-disney">Parigi → Disneyland</option>
+                  </optgroup>
+                  <optgroup label="Disneyland → Airports">
+                    <option value="cdg-disney">Disneyland → CDG</option>
+                    <option value="orly-disney">Disneyland → Orly</option>
+                    <option value="beauvais-disney">
+                      Disneyland → Beauvais
+                    </option>
+                    <option value="paris-disney">Disneyland → Parigi</option>
+                  </optgroup>
+                  <optgroup label="Airport ↔ Train Stations">
+                    <option value="cdg-orly">CDG → Orly</option>
+                    <option value="cdg-beauvais">CDG → Beauvais</option>
+                    <option value="beauvais-orly">Beauvais → Orly</option>
+                    <option value="paris-gares">Parigi → Stazioni ferroviarie</option>
+                  </optgroup>
+                  <optgroup label="Train Stations ↔ Airports">
+                    <option value="cdg-orly">Orly → CDG</option>
+                    <option value="cdg-beauvais">Beauvais → CDG</option>
+                    <option value="beauvais-orly">Orly → Beauvais</option>
+                    <option value="paris-gares">Stazioni ferroviarie → Parigi</option>
+                  </optgroup>
+                  <optgroup label="Hourly Service">
+                    <option value="dispo-4h">Servizio a ore – 4 h (280 €)</option>
+                    <option value="dispo-8h">Servizio a ore – 8 h (520 €)</option>
+                    <option value="dispo-10h">
+                      Servizio a ore – 10 h (600 €)
+                    </option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="calc-group">
+                <label for="calc-passengers">Numero di passeggeri</label>
+                <select id="calc-passengers">
+                  <option value="1">1 persona</option>
+                  <option value="2">2 persone</option>
+                  <option value="3">3 persone</option>
+                  <option value="4">4 persone</option>
+                  <option value="5">5 persone</option>
+                  <option value="6">6 persone</option>
+                  <option value="7">7 persone</option>
+                  <option value="8">8 persone</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calc-result">
+              <div class="calc-result-content">
+                <span class="calc-result-label">Tariffa base stimata</span> <span class="calc-price" id="calcPrice">80€</span>
+              </div>
+              <p class="calc-price-sub" id="calcPriceSub"></p>
+              <p class="calc-notice">
+                Include autista, carburante, pedaggi e assicurazione. Il modulo di prenotazione mostra il totale finale, compreso l’eventuale supplemento notturno o per il veicolo dovuto ai bagagli extra.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         BOOKING FORM
+    ════════════════════════════════════ -->
+    <section class="booking-section">
+      <div class="container">
+        <div class="booking-wrapper">
+          <div class="booking-header">
+            <h2>Modulo di prenotazione</h2>
+            <p>Compili i dati qui sotto per richiedere la prenotazione, poi la confermi con il link ricevuto via e-mail.</p>
+          </div>
+
+          <!-- Messages de retour -->
+          <div
+            class="success-message"
+            id="bookingSuccess"
+            role="status"
+            aria-live="polite"
+          >
+            <strong>✓ Richiesta di prenotazione ricevuta — conferma necessaria</strong><br /> Il Suo numero di riferimento: <strong
+              id="bookingSuccessRef"
+              style="font-size: 1.1rem; letter-spacing: 1px; color: #155724"
+              >—</strong
+            ><br /> <span style="font-size: 0.9rem"
+              >Controlli la posta in arrivo e la cartella spam per trovare l’e-mail di conferma. Apra il link e clicchi per confermare la prenotazione nella pagina che si apre. La prenotazione resta in attesa finché non completa questo passaggio. Conservi il riferimento per ogni comunicazione successiva.</span
+            >
+          </div>
+          <div
+            id="bookingError"
+            role="alert"
+            aria-live="assertive"
+            style="
+              display: none;
+              background: #f8d7da;
+              color: #721c24;
+              padding: 1rem;
+              border-radius: 8px;
+              margin-bottom: 2rem;
+              border: 1px solid #f5c6cb;
+            "
+          >
+            ✗ Si è verificato un errore. La preghiamo di contattarci direttamente per telefono o via e-mail.
+          </div>
+
+          <form id="bookingForm" class="booking-form" novalidate>
+            <!-- ── ADMIN PANEL ── -->
+            <div class="admin-panel" id="adminPanel" hidden>
+              <h4><i class="fa-solid fa-shield-halved"></i> Modalità amministratore</h4>
+              <div id="adminBar" class="admin-session-status">
+                <span>Connesso come amministratore</span>
+                <button id="adminToggleBtn" type="button" class="admin-apply-btn reset">Esci</button>
+              </div>
+              <p>Prezzo calcolato: <strong id="adminCalculatedPrice">0€</strong></p>
+
+              <div class="admin-grid">
+                <div class="admin-field">
+                  <label>Prenotazione per (nota interna)</label>
+                  <input
+                    type="text"
+                    id="adminClientNote" maxlength="2000"
+                    placeholder="Es.: M. Rossi – prenotazione telefonica"
+                  />
+                </div>
+                <div class="admin-field">
+                  <label>Riferimento interno</label>
+                  <input
+                    type="text"
+                    id="adminRef" maxlength="150"
+                    placeholder="Es.: REF-2026-042"
+                  />
+                </div>
+                <div class="admin-field">
+                  <label>Motivo della modifica</label>
+                  <input
+                    type="text"
+                    id="adminOverrideReason"
+                    placeholder="Es.: Adeguamento di cortesia"
+                  />
+                </div>
+              </div>
+
+              <!-- Custom Price -->
+              <div style="margin-top: 1.5rem">
+                <span class="admin-section-label"> <i
+                    class="fa-solid fa-euro-sign"
+                    style="color: var(--secondary); margin-right: 0.3rem"
+                  ></i> Prezzo personalizzato (sostituisce il calcolo automatico) </span>
+                <div class="admin-price-row">
+                  <div class="admin-price-input">
+                    <input
+                      type="number"
+                      id="adminCustomPrice"
+                      aria-describedby="adminServicePriceError"
+                      placeholder="0"
+                      min="0"
+                      step="1"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    class="admin-apply-btn"
+                    onclick="applyAdminPrice()"
+                  >
+                    <i class="fa-solid fa-check"></i> Applica
+                  </button>
+                  <button
+                    type="button"
+                    class="admin-apply-btn reset"
+                    onclick="resetAdminPrice()"
+                  >
+                    <i class="fa-solid fa-xmark"></i> Ripristina
+                  </button>
+                </div>
+              </div>
+
+              <p id="adminServicePriceError" role="alert" hidden></p>
+
+              <!-- Promotion -->
+              <div style="margin-top: 1.5rem">
+                <span class="admin-section-label"> <i
+                    class="fa-solid fa-tag"
+                    style="color: var(--secondary); margin-right: 0.3rem"
+                  ></i> Promozione / Sconto </span>
+                <div class="admin-promo">
+                  <input
+                    type="number"
+                    id="adminPromoAmount"
+                    placeholder="Importo (es. 20)"
+                    min="0"
+                    step="1"
+                  />
+                  <select id="adminPromoType" class="admin-promo-type">
+                    <option value="fixed">€ (importo fisso)</option>
+                    <option value="percent">% (percentuale)</option>
+                  </select>
+                  <input
+                    type="text"
+                    id="adminPromoLabel"
+                    placeholder="Etichetta (es. codice VIP)"
+                  />
+                  <button
+                    type="button"
+                    class="admin-apply-btn"
+                    onclick="applyPromo()"
+                  >
+                    <i class="fa-solid fa-percent"></i> Applica
+                  </button>
+                </div>
+              </div>
+
+              <div class="admin-override-notice" id="adminOverrideNotice">
+                <i class="fa-solid fa-circle-info"></i>
+                <span id="adminOverrideText"></span>
+              </div>
+            </div>
+
+            <!-- ── PERSONAL INFORMATION ── -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <i class="fa-solid fa-user" style="color: var(--secondary)"></i> I Suoi dati
+              </h3>
+
+              <div class="form-row">
+                <div class="form-group" id="fg-name">
+                  <label for="name">Nome e cognome *</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    placeholder="Mario Rossi"
+                    autocomplete="name"
+                  />
+                  <div class="field-error">
+                    <i class="fa-solid fa-circle-exclamation"></i> Inserisca nome e cognome
+                  </div>
+                </div>
+                <div class="form-group" id="fg-email">
+                  <label for="email">E-mail *</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder="mario.rossi@email.com"
+                    autocomplete="email"
+                  />
+                  <div class="field-error">
+                    <i class="fa-solid fa-circle-exclamation"></i> Indirizzo e-mail non valido
+                  </div>
+                </div>
+              </div>
+
+              <!-- Phone with country code -->
+              <div class="form-group" id="fg-phone">
+                <label for="phone-number">Telefono *</label>
+                <div class="phone-input-wrapper" id="phoneWrapper">
+                  <div class="country-select-wrapper">
+                    <button
+                      type="button"
+                      class="country-flag-display"
+                      id="countryFlagDisplay"
+                      aria-label="Scelga il prefisso internazionale"
+                      aria-expanded="false"
+                      aria-controls="countryDropdown"
+                    >
+                      <span class="flag" id="selectedFlag">🇺🇸</span>
+                      <span class="dial" id="selectedDial">+1</span>
+                      <i class="fa-solid fa-chevron-down chevron"></i>
+                    </button>
+                    <div class="country-dropdown" id="countryDropdown">
+                      <div class="country-list" id="countryList"></div>
+                    </div>
+                  </div>
+                  <input
+                    type="tel"
+                    id="phone-number"
+                    name="phone"
+                    placeholder="Numero di telefono"
+                    autocomplete="tel-national"
+                  />
+                </div>
+                <input type="hidden" id="phone-full" name="phone_full" />
+                <div class="field-error" id="phoneError">
+                  <i class="fa-solid fa-circle-exclamation"></i> Numero di telefono non valido
+                </div>
+              </div>
+            </div>
+
+            <!-- ── TRIP DETAILS ── -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <i class="fa-solid fa-car" style="color: var(--secondary)"></i> Dettagli del viaggio
+              </h3>
+
+              <div class="form-group" id="fg-service">
+                <label for="service">Tipo di servizio *</label>
+                <select id="service" name="service" required>
+                  <option value="">Selezioni un servizio</option>
+                  <optgroup label="Airports → Paris">
+                    <option value="cdg-paris">CDG → Parigi</option>
+                    <option value="orly-paris">Orly → Parigi</option>
+                    <option value="beauvais-paris">Beauvais → Parigi</option>
+                  </optgroup>
+                  <optgroup label="Paris → Airports">
+                    <option value="cdg-paris">Parigi → CDG</option>
+                    <option value="orly-paris">Parigi → Orly</option>
+                    <option value="beauvais-paris">Parigi → Beauvais</option>
+                  </optgroup>
+                  <optgroup label="Airports → Disneyland">
+                    <option value="cdg-disney">CDG → Disneyland</option>
+                    <option value="orly-disney">Orly → Disneyland</option>
+                    <option value="beauvais-disney">
+                      Beauvais → Disneyland
+                    </option>
+                    <option value="paris-disney">Parigi → Disneyland</option>
+                  </optgroup>
+                  <optgroup label="Disneyland → Airports">
+                    <option value="cdg-disney">Disneyland → CDG</option>
+                    <option value="orly-disney">Disneyland → Orly</option>
+                    <option value="beauvais-disney">
+                      Disneyland → Beauvais
+                    </option>
+                    <option value="paris-disney">Disneyland → Parigi</option>
+                  </optgroup>
+                  <optgroup label="Airport ↔ Train Stations">
+                    <option value="cdg-orly">CDG → Orly</option>
+                    <option value="cdg-beauvais">CDG → Beauvais</option>
+                    <option value="beauvais-orly">Beauvais → Orly</option>
+                    <option value="paris-gares">Parigi → Stazioni ferroviarie</option>
+                  </optgroup>
+                  <optgroup label="Train Stations ↔ Airports">
+                    <option value="cdg-orly">Orly → CDG</option>
+                    <option value="cdg-beauvais">Beauvais → CDG</option>
+                    <option value="beauvais-orly">Orly → Beauvais</option>
+                  </optgroup>
+                  <optgroup label="Train Stations ↔ Paris">
+                    <option value="paris-gares">Stazioni ferroviarie → Parigi</option>
+                  </optgroup>
+                  <optgroup label="Hourly Service">
+                    <option value="dispo-4h">Servizio a ore – 4 h</option>
+                    <option value="dispo-8h">Servizio a ore – 8 h</option>
+                    <option value="dispo-10h">Servizio a ore – 10 h</option>
+                  </optgroup>
+                  <option id="adminOtherService" value="other" hidden disabled>Altro</option>
+                </select>
+                <div class="field-error">
+                  <i class="fa-solid fa-circle-exclamation"></i> Selezioni un servizio
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group" id="fg-pickup">
+                  <label for="pickup">Indirizzo di ritiro *</label>
+                  <input
+                    type="text"
+                    id="pickup"
+                    name="pickup"
+                    required
+                    placeholder="12 Rue de Rivoli, 75001 Paris"
+                  />
+                  <div class="field-error">
+                    <i class="fa-solid fa-circle-exclamation"></i> Indichi un indirizzo di ritiro
+                  </div>
+                </div>
+                <div class="form-group" id="fg-destination">
+                  <label for="destination">Destinazione *</label>
+                  <input
+                    type="text"
+                    id="destination"
+                    name="destination"
+                    required
+                    placeholder="Aeroporto CDG Terminal 2E"
+                  />
+                  <div class="field-error">
+                    <i class="fa-solid fa-circle-exclamation"></i> Indichi una destinazione
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group" id="fg-date">
+                  <label for="date">Data del transfer *</label>
+                  <input type="date" id="date" name="date" required />
+                  <div class="field-error">
+                    <i class="fa-solid fa-circle-exclamation"></i> Selezioni una data valida
+                  </div>
+                </div>
+                <div class="form-group" id="fg-time">
+                  <label for="time">Orario di ritiro *</label>
+                  <input type="time" id="time" name="time" required />
+                  <div class="field-error">
+                    <i class="fa-solid fa-circle-exclamation"></i> Indichi un orario di ritiro
+                  </div>
+                </div>
+              </div>
+
+              <!-- Round Trip Checkbox -->
+              <div class="roundtrip-wrapper" id="rtWrapper">
+                <label class="roundtrip-label" for="roundtrip">
+                  <input
+                    type="checkbox"
+                    id="roundtrip"
+                    name="roundtrip"
+                    value="RoundTrip"
+                  />
+                  <div class="rt-check" id="rtCheck">
+                    <i class="fa-solid fa-check"></i>
+                  </div>
+                  <div class="rt-text">
+                    <strong> <i
+                        class="fa-solid fa-arrows-rotate"
+                        style="color: var(--secondary); margin-right: 0.4rem"
+                      ></i> Andata e ritorno </strong> <span
+                      >Selezioni per includere il ritorno — la tariffa sarà moltiplicata per 2</span
+                    >
+                  </div>
+                  <div class="rt-badge" id="rtBadge">×2</div>
+                </label>
+              </div>
+
+              <!-- Return date fields (hidden by default) -->
+              <div
+                class="form-row"
+                id="returnDateRow"
+                style="display: none; margin-top: 1rem"
+              >
+                <div class="form-group" id="fg-return-date">
+                  <label for="return-date">Data del ritorno *</label>
+                  <input type="date" id="return-date" name="return_date" />
+                  <div class="field-error">
+                    <i class="fa-solid fa-circle-exclamation"></i> Selezioni una data di ritorno
+                  </div>
+                </div>
+                <div class="form-group" id="fg-return-time">
+                  <label for="return-time">Orario del ritorno *</label>
+                  <input type="time" id="return-time" name="return_time" />
+                  <div class="field-error">
+                    <i class="fa-solid fa-circle-exclamation"></i> Indichi un orario di ritorno
+                  </div>
+                </div>
+              </div>
+
+              <!-- Passengers -->
+              <div class="form-row" style="margin-top: 1rem">
+                <div class="form-group" id="fg-passengers">
+                  <label for="passengers">Numero di adulti *</label>
+                  <select id="passengers" name="passengers" required>
+                    <option value="">Selezioni</option>
+                    <option value="1">1 adulto</option>
+                    <option value="2">2 adulti</option>
+                    <option value="3">3 adulti</option>
+                    <option value="4">4 adulti</option>
+                    <option value="5">5 adulti</option>
+                    <option value="6">6 adulti</option>
+                    <option value="7">7 adulti</option>
+                    <option value="8">8 adulti</option>
+                  </select>
+                  <div class="capacity-notice" id="passengerContactHint" role="status" aria-live="polite" hidden>
+                    <strong>Un transfer su misura per il Suo gruppo</strong>
+                    <p>Per più di 8 passeggeri o valigie grandi, ci contatti per organizzare una soluzione di veicolo adatta.</p>
+                    <a href="/it/contatti">Ci contatti per un preventivo <span aria-hidden="true">&rarr;</span></a>
+                  </div>
+                  <div class="field-error">
+                    <i class="fa-solid fa-circle-exclamation"></i> Indichi il numero di adulti
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="child">Numero di bambini</label>
+                  <select id="child" name="child">
+                    <option value="0">Nessun bambino</option>
+                    <option value="1">1 bambino</option>
+                    <option value="2">2 bambini</option>
+                    <option value="3">3 bambini</option>
+                    <option value="4">4 bambini</option>
+                    <option value="5">5 bambini</option>
+                    <option value="6">6 bambini</option>
+                    <option value="7">7 bambini</option>
+                    <option value="8">8 bambini</option>
+                  </select>
+                </div>
+                <div class="form-group" id="fg-luggage">
+                  <label for="luggage">Numero di valigie *</label>
+                  <select id="luggage" name="luggage" required>
+                    <option value="">Selezioni</option>
+                    <option value="No bags">0 valigie</option>
+                    <option value="1 bag">1 valigia</option>
+                    <option value="2 bags">2 valigie</option>
+                    <option value="3 bags">3 valigie</option>
+                    <option value="4 bags">4 valigie</option>
+                    <option value="5+ bags">5 valigie</option>
+                    <option value="6">6 valigie</option>
+                    <option value="7">7 valigie</option>
+                    <option value="8">8 valigie</option>
+                    <option value="more-than-8">Più di 8 valigie</option>
+                  </select>
+                  <p class="suitcase-note">Solo valigie grandi. Il bagaglio a mano non è conteggiato.</p>
+                  <div class="capacity-notice" id="luggageContactHint" role="status" aria-live="polite" hidden>
+                    <strong>Un transfer su misura per il Suo gruppo</strong>
+                    <p>Per più di 8 passeggeri o valigie grandi, ci contatti per organizzare una soluzione di veicolo adatta.</p>
+                    <a href="/it/contatti">Ci contatti per un preventivo <span aria-hidden="true">&rarr;</span></a>
+                  </div>
+                  <div class="field-error">
+                    <i class="fa-solid fa-circle-exclamation"></i> Selezioni il numero di valigie
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── VEHICLE SELECTION ── -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <i class="fa-solid fa-car" style="color: var(--secondary)"></i> Scelta del veicolo
+              </h3>
+              <div class="form-group" id="fg-vehicle">
+                <p class="vehicle-intro">Il veicolo viene selezionato automaticamente in base alle dimensioni del gruppo.</p>
+                <select id="vehicle-type" name="vehicle_type" class="automatic-vehicle-value" hidden aria-hidden="true" tabindex="-1">
+                  <option value="">Selezioni un veicolo</option>
+                  <option value="Premium Sedan">Berlina privata (1–2 passeggeri)</option>
+                  <option value="Luxury Van 7 seats">Van privato (1–8 passeggeri, autista escluso)</option>
+                </select>
+                <div class="vehicle-card" id="vehicleHint" role="status" aria-live="polite" aria-atomic="true">
+                  <i class="fa-solid fa-car" aria-hidden="true"></i>
+                  <div>
+                    <strong id="vehicleHintText">Il Suo veicolo privato</strong> <span id="vehicleCapacityText">Indichi passeggeri e valigie per vedere il Suo veicolo.</span>
+                  </div>
+                </div>
+                <details class="vehicle-guidance">
+                  <summary>Indicazioni su veicolo e bagagli</summary>
+                  <p>Berlina privata: 1–2 passeggeri e fino a 3 valigie grandi. Van privato: fino a 8 passeggeri, autista escluso, e fino a 8 valigie grandi, bagaglio a mano escluso. La capienza dipende dalla combinazione di passeggeri, seggiolini per bambini e bagagli; non tutte le combinazioni sono possibili. Indichi bagagli a mano, passeggini e oggetti ingombranti in Richieste particolari per permetterci di confermare la configurazione. Per più di 8 passeggeri ci contatti per organizzare due veicoli; per più di 8 valigie grandi ci contatti per una soluzione di trasporto adatta.</p>
+                </details>
+                <div class="field-error">
+                  <i class="fa-solid fa-circle-exclamation"></i> Selezioni un veicolo
+                </div>
+              </div>
+            </div>
+
+            <!-- ── FLIGHT INFORMATION ── -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <i
+                  class="fa-solid fa-plane"
+                  style="color: var(--secondary)"
+                ></i> Informazioni sul volo
+              </h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="flight">Numero di volo</label>
+                  <input
+                    type="text"
+                    id="flight"
+                    name="flight"
+                    placeholder="Es.: AF1234"
+                  />
+                  <small style="color: var(--text-light)"
+                    >Seguiremo il Suo volo in tempo reale</small
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="terminal">Terminal</label>
+                  <input
+                    type="text"
+                    id="terminal"
+                    name="terminal"
+                    placeholder="Es.: Terminal 2E"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- ── ADDITIONAL OPTIONS ── -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <i class="fa-solid fa-star" style="color: var(--secondary)"></i> Opzioni aggiuntive
+              </h3>
+
+              <div class="seat-options-grid">
+                <!-- Baby Seat -->
+                <div class="seat-option-card">
+                  <div class="seat-option-icon">
+                    <i
+                      class="fa-solid fa-baby"
+                      style="color: var(--secondary)"
+                    ></i>
+                  </div>
+                  <div class="seat-option-info">
+                    <strong>Ovetto per neonati</strong>
+                    <p>1 mese – 2 anni</p>
+                  </div>
+                  <div class="seat-counter">
+                    <button
+                      type="button"
+                      class="seat-btn minus"
+                      onclick="changeSeat('baby', -1)"
+                      aria-label="Diminuisci"
+                    >
+                      −
+                    </button>
+                    <span class="seat-count" id="baby-count">0</span>
+                    <button
+                      type="button"
+                      class="seat-btn plus"
+                      onclick="changeSeat('baby', 1)"
+                      aria-label="Aumenta"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <input
+                    type="hidden"
+                    id="baby-seat-input"
+                    name="baby_seat"
+                    value="0"
+                  />
+                </div>
+
+                <!-- Child Seat -->
+                <div class="seat-option-card">
+                  <div class="seat-option-icon">
+                    <i
+                      class="fa-solid fa-child"
+                      style="color: var(--secondary)"
+                    ></i>
+                  </div>
+                  <div class="seat-option-info">
+                    <strong>Seggiolino / Rialzo</strong>
+                    <p>3 anni – 6 anni</p>
+                  </div>
+                  <div class="seat-counter">
+                    <button
+                      type="button"
+                      class="seat-btn minus"
+                      onclick="changeSeat('child-seat', -1)"
+                      aria-label="Diminuisci"
+                    >
+                      −
+                    </button>
+                    <span class="seat-count" id="child-seat-count">0</span>
+                    <button
+                      type="button"
+                      class="seat-btn plus"
+                      onclick="changeSeat('child-seat', 1)"
+                      aria-label="Aumenta"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <input
+                    type="hidden"
+                    id="child-seat-input"
+                    name="child_seat"
+                    value="0"
+                  />
+                </div>
+              </div>
+
+              <p class="seat-notice">
+                Massimo 4 per tipo. Ovetti e seggiolini per bambini sono disponibili gratuitamente su richiesta. Indichi l’età dei bambini e i seggiolini necessari al momento della prenotazione.
+              </p>
+            </div>
+
+            <!-- ── SPECIAL REQUESTS ── -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <i
+                  class="fa-solid fa-comment"
+                  style="color: var(--secondary)"
+                ></i> Richieste particolari
+              </h3>
+              <div class="form-group">
+                <label for="notes">Informazioni aggiuntive</label>
+                <textarea
+                  id="notes"
+                  name="notes"
+                  rows="4"
+                  placeholder="Esempio: assistenza per sedia a rotelle, numero ed età dei bambini, bagagli ingombranti…"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- ── PRICE SUMMARY ── -->
+            <div class="price-summary" id="priceSummary">
+              <h4><i class="fa-solid fa-receipt"></i> Riepilogo del prezzo</h4>
+              <div class="price-line" id="summaryBase">
+                <span class="label">Tariffa base</span> <span class="value" id="summaryBaseVal">—</span>
+              </div>
+              <div
+                class="price-line"
+                id="summaryPassengers"
+                style="display: none"
+              >
+                <span class="label"
+                  ><i
+                    class="fa-solid fa-users"
+                    style="
+                      margin-right: 0.4rem;
+                      color: rgba(255, 255, 255, 0.5);
+                      font-size: 0.8rem;
+                    "
+                  ></i
+                  >Numero di passeggeri</span
+                > <span class="value" id="summaryPassengersVal">—</span>
+              </div>
+              <div class="price-line" id="summarySuitcases" style="display: none">
+                <span class="label">Valigie</span> <span class="value" id="summarySuitcasesVal">—</span>
+              </div>
+              <div
+                class="price-line"
+                id="summaryRoundtrip"
+                style="display: none"
+              >
+                <span class="label">Andata e ritorno (×2)</span> <span class="value" id="summaryRoundtripVal">—</span>
+              </div>
+              <div
+                class="price-line night"
+                id="summaryNight"
+                style="display: none"
+              >
+                <span class="label"> <i class="fa-solid fa-moon" style="margin-right: 0.4rem"></i
+                  >Supplemento notturno (22:00–06:00) </span> <span class="value" id="summaryNightVal">+10€</span>
+              </div>
+              <div class="price-line" id="summaryLuggageVehicleFee" style="display: none">
+                <span class="label">Supplemento veicolo per bagagli extra <small>(una volta per prenotazione)</small></span> <span class="value" id="summaryLuggageVehicleFeeVal">+5€</span>
+              </div>
+              <div
+                class="price-line discount"
+                id="summaryDiscount"
+                style="display: none"
+              >
+                <span class="label"> <i class="fa-solid fa-tag" style="margin-right: 0.4rem"></i> <span id="summaryDiscountLabel">Sconto</span> </span> <span class="value" id="summaryDiscountVal">—</span>
+              </div>
+              <div class="price-line total">
+                <span class="label">Totale (IVA inclusa)</span> <span class="value" id="summaryTotal">—</span>
+              </div>
+              <div class="night-warning" id="nightWarning">
+                <i class="fa-solid fa-moon"></i> <span
+                  >Ritiro tra le 22:00 e le 06:00 — supplemento notturno di 10 € applicato automaticamente</span
+                >
+              </div>
+            </div>
+
+            <!-- ── PAYMENT METHOD ── -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <i
+                  class="fa-solid fa-credit-card"
+                  style="color: var(--secondary)"
+                ></i> Metodo di pagamento
+              </h3>
+
+              <div class="payment-options">
+                <!-- Cash payment -->
+                <label class="payment-option">
+                  <input
+                    type="radio"
+                    name="payment"
+                    value="Cash to driver"
+                    checked
+                  />
+                  <div class="payment-content">
+                    <strong> <i
+                        class="fa-solid fa-money-bill-wave"
+                        style="color: var(--secondary)"
+                      ></i> Pagamento in contanti </strong>
+                    <p>Pagamento diretto all’autista</p>
+                  </div>
+                </label>
+
+                <!-- Card payment -->
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="Card to driver" />
+                  <div class="payment-content">
+                    <strong> <i
+                        class="fa-solid fa-credit-card"
+                        style="color: var(--secondary)"
+                      ></i> Pagamento con carta </strong>
+                    <p>Pagamento diretto all’autista</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- ── TERMS ACCEPTANCE ── -->
+            <div class="form-section">
+              <div class="form-group" id="fg-cgv">
+                <label class="checkbox-label terms-label">
+                  <input type="checkbox" id="cgv" name="cgv" required />
+                  <span> Accetto le <a href="/it/condizioni-generali" target="_blank"
+                      >condizioni generali</a
+                    > e l’<a href="/it/privacy" target="_blank"
+                      >informativa sulla privacy</a
+                    > * </span>
+                </label>
+                <div class="field-error">
+                  <i class="fa-solid fa-circle-exclamation"></i> Deve accettare le condizioni per continuare
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="submit-btn submit-btn-large"
+              id="submitBtn"
+            >
+              <span>Invia la richiesta di prenotazione</span>
+            </button>
+
+            <div class="form-footer-info">
+              <p>
+                ✓ Il numero di riferimento appare non appena riceviamo la richiesta
+              </p>
+              <p>✓ Confermi la prenotazione con il link ricevuto via e-mail</p>
+              <p>✓ Modifica gratuita fino a 12 ore prima della partenza</p>
+              <p>✓ Cancellazione gratuita fino a 24 ore prima della partenza</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         RÉASSURANCE
+    ════════════════════════════════════ -->
+    <section class="reassurance-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Perché prenotare con Paris Private Airport Transfer?</h2>
+        </div>
+        <div class="reassurance-grid">
+          <div class="reassurance-item">
+            <div class="reassurance-icon">
+              <i class="fa-solid fa-bolt" style="color: var(--secondary)"></i>
+            </div>
+            <h3>Conferma via e-mail necessaria</h3>
+            <p>
+              Dopo l’invio della richiesta, apra il link dell’e-mail di conferma e clicchi per confermare nella pagina che si apre.
+            </p>
+          </div>
+          <div class="reassurance-item">
+            <div class="reassurance-icon">
+              <i class="fa-solid fa-lock" style="color: var(--secondary)"></i>
+            </div>
+            <h3>Dati protetti</h3>
+            <p>I Suoi dati personali sono trattati in modo riservato</p>
+          </div>
+          <div class="reassurance-item">
+            <div class="reassurance-icon">
+              <i
+                class="fa-solid fa-sack-dollar"
+                style="color: var(--secondary)"
+              ></i>
+            </div>
+            <h3>Prezzi trasparenti</h3>
+            <p>
+              Prezzi tutto compreso senza costi nascosti: autista, carburante, pedaggi e assicurazione inclusi
+            </p>
+          </div>
+          <div class="reassurance-item">
+            <div class="reassurance-icon">
+              <i
+                class="fa-solid fa-arrows-rotate"
+                style="color: var(--secondary)"
+              ></i>
+            </div>
+            <h3>Massima flessibilità</h3>
+            <p>
+              Modifiche gratuite fino a 12 ore prima della partenza, cancellazione gratuita fino a 24 ore prima
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2>Le serve aiuto con la prenotazione?</h2>
+          <p>Il nostro team è disponibile 24/7 per assisterLa</p>
+          <div
+            style="
+              display: flex;
+              gap: 1.5rem;
+              justify-content: center;
+              flex-wrap: wrap;
+            "
+          >
+            <a href="tel:0767737309" class="btn-primary btn-large"> <i class="fa-solid fa-phone"></i> Chiami ora </a> <a href="/it/contatti" class="btn-secondary btn-large"> <i class="fa-solid fa-envelope"></i> Ci contatti </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         FOOTER
+    ════════════════════════════════════ -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <!-- Footer Brand -->
+          <div class="footer-section">
+            <h3>Paris Private Airport Transfer</h3>
+
+            <p>
+              Servizi premium con autista da Parigi verso aeroporti, Disneyland, Normandia e oltre.
+            </p>
+
+            <p style="margin-top: 1rem">Servizio disponibile 24/7</p>
+          </div>
+
+          <!-- Footer Services -->
+          <div class="footer-section">
+            <h3>Servizi</h3>
+
+            <a href="/it/servizi#aeroports"> Transfer aeroportuali </a> <a href="/it/servizi#disneyland"> Esperienza Disneyland </a> <a href="/it/servizi#longue-distance"> Lunga distanza </a> <a href="/it/autista-a-ore"> Servizio a ore </a> <a href="/it/flotta"> I nostri veicoli </a>
+          </div>
+
+          <!-- Footer Infos -->
+          <div class="footer-section">
+            <h3>Informazioni</h3>
+
+            <a href="/it/contatti">Contatti</a> <a href="/it/condizioni-generali"> Condizioni generali </a> <a href="/it/privacy"> Privacy </a>
+          </div>
+
+          <div class="footer-section payment-footer-section">
+            <h3>Metodi di pagamento</h3>
+
+            <div class="payment-options-footer">
+              <span class="payment-option-item">
+                <img
+                  src="/assets/payment/visa.svg"
+                  alt="Visa"
+                  width="1000"
+                  height="324"
+                />
+              </span>
+              <span class="payment-option-item">
+                <img
+                  src="/assets/payment/mastercard.svg"
+                  alt="Mastercard"
+                  width="96"
+                  height="32"
+                />
+              </span>
+              <span class="payment-option-item cash">
+                <img
+                  src="/assets/payment/cash.svg"
+                  alt="Pagamento in contanti"
+                  width="32"
+                  height="32"
+                />
+              </span>
+            </div>
+
+            <p class="payment-footer-note">Pagamento con carta o in contanti</p>
+          </div>
+
+          <!-- Footer Contact -->
+          <div class="footer-section footer-contact-section">
+            <h3>Contatti</h3>
+
+            <div class="footer-contact-items">
+              <p>
+                <i class="fa-solid fa-phone"></i>
+                <a href="tel:+33767737309"> +33 7 67 73 73 09 </a>
+              </p>
+
+              <p>
+                <i class="fa-solid fa-envelope"></i>
+
+                <a href="mailto:parisprivateairporttransfer@gmail.com">
+                  parisprivateairporttransfer@gmail.com
+                </a>
+              </p>
+
+              <p>
+                <i class="fa-brands fa-whatsapp"></i>
+                <a
+                  href="https://wa.me/message/PLPEMCJHSZ6CD1"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  WhatsApp
+                </a>
+              </p>
+
+              <p>
+                <i class="fa-brands fa-instagram"></i>
+                <a
+                  href="https://www.instagram.com/parisprivateairporttransfer?igsh=MXA4bnpkbXlnNDVpaA%3D%3D&utm_source=qr"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Instagram
+                </a>
+              </p>
+
+              <p>
+                <i class="fa-brands fa-facebook-f"></i>
+                <a
+                  href="https://www.facebook.com/share/1BnehF98e9/?mibextid=wwXIfr"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Facebook
+                </a>
+              </p>
+
+              <p>
+                <i class="fa-brands fa-tiktok"></i>
+                <a
+                  href="http://www.tiktok.com/@parisprivatetransfer"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  TikTok
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 Paris Private Airport Transfer. Tutti i diritti riservati.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=20261025-phone-v2" defer></script>
+    <!-- <script src="/js/forms.js"></script> -->
+    <script src="/js/email-operation.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="/js/supabase.js" defer></script>
+    <script src="/js/libphonenumber-max.js" defer></script>
+    <script src="/js/phone-validation.js" defer></script>
+    <script src="/js/phone-input.js?v=20261026-mobile-1" defer></script>
+    <script src="/js/reservation-phone-v2.js?v=20261120-van-threshold4-1" defer></script>
+    <script src="/js/marketing-attribution.js"></script>
+  </body>
+</html>

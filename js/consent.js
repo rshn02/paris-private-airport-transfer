@@ -4,7 +4,7 @@
   const KEY = 'ppat_consent_v1';
   const LEGACY = 'ppat_marketing_attribution_v1';
   const TTL = 180 * 24 * 60 * 60 * 1000;
-  const sensitive = /^\/(confirm|manage-booking|admin)(?:\.html)?\/?$/.test(window.location.pathname);
+  const sensitive = /^\/(confirm|manage-booking|admin|es\/gestionar-reserva|it\/gestisci-prenotazione)(?:\.html)?\/?$/.test(window.location.pathname);
   const futureAnalytics = Object.freeze({ measurementId: 'G-83LVJPDG1N', enabled: true });
   let choice = null;
   function valid(value) {

@@ -5,7 +5,9 @@
 })(typeof globalThis === 'object' ? globalThis : this, function (lib) {
   const messages = {
     en: 'Please enter a valid phone number and check the selected country calling code.',
-    fr: 'Veuillez saisir un numéro de téléphone valide et vérifier l’indicatif du pays sélectionné.'
+    fr: 'Veuillez saisir un numéro de téléphone valide et vérifier l’indicatif du pays sélectionné.',
+    es: 'Introduzca un número de teléfono válido y compruebe el prefijo del país seleccionado.',
+    it: 'Inserisca un numero di telefono valido e verifichi il prefisso del paese selezionato.'
   };
   function message(language = 'en') {
     return messages[String(language).toLowerCase().split('-')[0]] || messages.en;

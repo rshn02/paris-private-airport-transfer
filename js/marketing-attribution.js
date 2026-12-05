@@ -30,7 +30,13 @@
     const SERVICE_BY_PATH = {
         '/paris-to-normandy': 'normandy',
         '/paris-to-champagne': 'champagne',
-        '/paris-to-loire-valley': 'loire-valley'
+        '/paris-to-loire-valley': 'loire-valley',
+        '/es/traslado-paris-normandia': 'normandy',
+        '/es/traslado-paris-champagne': 'champagne',
+        '/es/traslado-paris-valle-del-loira': 'loire-valley',
+        '/it/transfer-parigi-normandia': 'normandy',
+        '/it/transfer-parigi-champagne': 'champagne',
+        '/it/transfer-parigi-valle-della-loira': 'loire-valley'
     };
     const ROUTE_BY_PATH = {
         '/cdg-to-paris': 'cdg-paris',
@@ -39,7 +45,21 @@
         '/cdg-to-disneyland': 'cdg-disneyland',
         '/orly-to-disneyland': 'orly-disneyland',
         '/beauvais-to-disneyland': 'beauvais-disneyland',
-        '/paris-to-disneyland': 'paris-disneyland'
+        '/paris-to-disneyland': 'paris-disneyland',
+        '/es/traslado-aeropuerto-cdg-paris': 'cdg-paris',
+        '/es/traslado-aeropuerto-orly-paris': 'orly-paris',
+        '/es/traslado-aeropuerto-beauvais-paris': 'beauvais-paris',
+        '/es/traslado-cdg-disneyland': 'cdg-disneyland',
+        '/es/traslado-orly-disneyland': 'orly-disneyland',
+        '/es/traslado-beauvais-disneyland': 'beauvais-disneyland',
+        '/es/traslado-paris-disneyland': 'paris-disneyland',
+        '/it/transfer-aeroporto-cdg-parigi': 'cdg-paris',
+        '/it/transfer-aeroporto-orly-parigi': 'orly-paris',
+        '/it/transfer-aeroporto-beauvais-parigi': 'beauvais-paris',
+        '/it/transfer-cdg-disneyland': 'cdg-disneyland',
+        '/it/transfer-orly-disneyland': 'orly-disneyland',
+        '/it/transfer-beauvais-disneyland': 'beauvais-disneyland',
+        '/it/transfer-parigi-disneyland': 'paris-disneyland'
     };
 
     let memoryAttribution = null;
@@ -285,7 +305,15 @@
     const GA_ID = 'G-83LVJPDG1N';
     const PUBLIC_PAGES = new Set(['/', '/airport', '/disneyland', '/long-distance', '/hourly',
         '/services', '/flotte', '/contact', '/reservation', '/links', '/pages/cgv',
-        '/pages/confidentialite', ...Object.keys(ROUTE_BY_PATH), ...Object.keys(SERVICE_BY_PATH)]);
+        '/pages/confidentialite',
+        // Spanish and Italian equivalents of the pages above.
+        '/es', '/es/traslado-aeropuerto', '/es/traslado-disneyland', '/es/traslado-larga-distancia',
+        '/es/chofer-por-horas', '/es/servicios', '/es/flota', '/es/contacto', '/es/reserva',
+        '/es/condiciones-generales', '/es/privacidad',
+        '/it', '/it/transfer-aeroporto', '/it/transfer-disneyland', '/it/transfer-lunga-distanza',
+        '/it/autista-a-ore', '/it/servizi', '/it/flotta', '/it/contatti', '/it/prenotazione',
+        '/it/condizioni-generali', '/it/privacy',
+        ...Object.keys(ROUTE_BY_PATH), ...Object.keys(SERVICE_BY_PATH)]);
     const measurementPath = () => publicPath(window.location.pathname.replace(/\/$/, '') || '/');
     const audienceAllowed = () => window.PPATConsent?.allows('audience') === true && PUBLIC_PAGES.has(measurementPath());
     let googleScript = null, ready = false, pageViewed = false, expiryTimer;

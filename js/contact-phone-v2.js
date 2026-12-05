@@ -39,6 +39,17 @@ function trackContactSubmitSuccess() {
     contactSubmitSuccessTracked = trackContactEvent("contact_submit_success", { success: true });
 }
 
+// Visible texts follow <html lang>; the submitted fields keep their values.
+const CONTACT_LANG = (() => {
+    const lang = String(document.documentElement?.lang || 'en').toLowerCase().split('-')[0];
+    return lang === 'es' || lang === 'it' ? lang : 'en';
+})();
+const CONTACT_TEXT = {
+    es: {"Please enter your full name.": "Indique su nombre completo.", "Please enter a valid email address.": "Indique una dirección de correo válida.", "Please enter your phone number.": "Indique su número de teléfono.", "Please select a subject.": "Seleccione un asunto.", "Please enter your message.": "Escriba su mensaje.", "Send Message": "Enviar mensaje", "Sending...": "Enviando...", "Message could not be sent.": "No se pudo enviar el mensaje.", "Your message has been sent successfully. We will contact you shortly.": "Su mensaje se ha enviado correctamente. Nos pondremos en contacto con usted en breve.", "An unexpected error occurred.": "Se ha producido un error inesperado.", "Hello, I would like to request a quote for a Paris to Normandy Private Chauffeur journey.\n\nDate:\nNumber of passengers:\nPickup location:\nDesired destinations or stops:\nOne-way, round trip or day trip:": "Hola, me gustaría solicitar un presupuesto para un viaje con chófer privado de París a Normandía.\n\nFecha:\nNúmero de pasajeros:\nLugar de recogida:\nDestinos o paradas deseados:\nSolo ida, ida y vuelta o excursión de un día:", "Hello, I would like to request a quote for a Paris to Champagne Private Chauffeur journey.\n\nDate:\nNumber of passengers:\nPickup location:\nDesired destinations or stops:\nOne-way, round trip or day trip:": "Hola, me gustaría solicitar un presupuesto para un viaje con chófer privado de París a Champaña.\n\nFecha:\nNúmero de pasajeros:\nLugar de recogida:\nDestinos o paradas deseados:\nSolo ida, ida y vuelta o excursión de un día:", "Hello, I would like to request a quote for a Paris to Loire Valley Private Chauffeur journey.\n\nDate:\nNumber of passengers:\nPickup location:\nChâteaux or destinations:\nOne-way, round trip or day trip:": "Hola, me gustaría solicitar un presupuesto para un viaje con chófer privado de París al Valle del Loira.\n\nFecha:\nNúmero de pasajeros:\nLugar de recogida:\nCastillos o destinos:\nSolo ida, ida y vuelta o excursión de un día:"},
+    it: {"Please enter your full name.": "Inserisca nome e cognome.", "Please enter a valid email address.": "Inserisca un indirizzo e-mail valido.", "Please enter your phone number.": "Inserisca il Suo numero di telefono.", "Please select a subject.": "Selezioni un oggetto.", "Please enter your message.": "Scriva il Suo messaggio.", "Send Message": "Invia messaggio", "Sending...": "Invio in corso...", "Message could not be sent.": "Non è stato possibile inviare il messaggio.", "Your message has been sent successfully. We will contact you shortly.": "Il Suo messaggio è stato inviato correttamente. La contatteremo a breve.", "An unexpected error occurred.": "Si è verificato un errore imprevisto.", "Hello, I would like to request a quote for a Paris to Normandy Private Chauffeur journey.\n\nDate:\nNumber of passengers:\nPickup location:\nDesired destinations or stops:\nOne-way, round trip or day trip:": "Buongiorno, vorrei richiedere un preventivo per un viaggio con autista privato da Parigi alla Normandia.\n\nData:\nNumero di passeggeri:\nLuogo di ritiro:\nDestinazioni o tappe desiderate:\nSola andata, andata e ritorno o gita in giornata:", "Hello, I would like to request a quote for a Paris to Champagne Private Chauffeur journey.\n\nDate:\nNumber of passengers:\nPickup location:\nDesired destinations or stops:\nOne-way, round trip or day trip:": "Buongiorno, vorrei richiedere un preventivo per un viaggio con autista privato da Parigi allo Champagne.\n\nData:\nNumero di passeggeri:\nLuogo di ritiro:\nDestinazioni o tappe desiderate:\nSola andata, andata e ritorno o gita in giornata:", "Hello, I would like to request a quote for a Paris to Loire Valley Private Chauffeur journey.\n\nDate:\nNumber of passengers:\nPickup location:\nChâteaux or destinations:\nOne-way, round trip or day trip:": "Buongiorno, vorrei richiedere un preventivo per un viaggio con autista privato da Parigi alla Valle della Loira.\n\nData:\nNumero di passeggeri:\nLuogo di ritiro:\nCastelli o destinazioni:\nSola andata, andata e ritorno o gita in giornata:"}
+};
+function contactT(text) { return CONTACT_TEXT[CONTACT_LANG]?.[text] || text; }
+
 const contactPhone = window.PPATPhoneInput.create({
     input: 'contact-phone', hidden: 'contact-phone-full', trigger: 'contactCountryFlagDisplay',
     dropdown: 'contactCountryDropdown', list: 'contactCountryList', flag: 'contactSelectedFlag',
@@ -58,7 +69,7 @@ if (contactParams.get("service") === "normandy") {
 
     if (subjectField) subjectField.value = "quote";
     if (messageField && !messageField.value) {
-        messageField.value = "Hello, I would like to request a quote for a Paris to Normandy Private Chauffeur journey.\n\nDate:\nNumber of passengers:\nPickup location:\nDesired destinations or stops:\nOne-way, round trip or day trip:";
+        messageField.value = contactT("Hello, I would like to request a quote for a Paris to Normandy Private Chauffeur journey.\n\nDate:\nNumber of passengers:\nPickup location:\nDesired destinations or stops:\nOne-way, round trip or day trip:");
     }
 } else if (contactParams.get("service") === "champagne") {
     const subjectField = document.getElementById("contact-subject");
@@ -66,7 +77,7 @@ if (contactParams.get("service") === "normandy") {
 
     if (subjectField) subjectField.value = "quote";
     if (messageField && !messageField.value) {
-        messageField.value = "Hello, I would like to request a quote for a Paris to Champagne Private Chauffeur journey.\n\nDate:\nNumber of passengers:\nPickup location:\nDesired destinations or stops:\nOne-way, round trip or day trip:";
+        messageField.value = contactT("Hello, I would like to request a quote for a Paris to Champagne Private Chauffeur journey.\n\nDate:\nNumber of passengers:\nPickup location:\nDesired destinations or stops:\nOne-way, round trip or day trip:");
     }
 } else if (contactParams.get("service") === "loire-valley") {
     const subjectField = document.getElementById("contact-subject");
@@ -74,7 +85,7 @@ if (contactParams.get("service") === "normandy") {
 
     if (subjectField) subjectField.value = "quote";
     if (messageField && !messageField.value) {
-        messageField.value = "Hello, I would like to request a quote for a Paris to Loire Valley Private Chauffeur journey.\n\nDate:\nNumber of passengers:\nPickup location:\nChâteaux or destinations:\nOne-way, round trip or day trip:";
+        messageField.value = contactT("Hello, I would like to request a quote for a Paris to Loire Valley Private Chauffeur journey.\n\nDate:\nNumber of passengers:\nPickup location:\nChâteaux or destinations:\nOne-way, round trip or day trip:");
     }
 }
 
@@ -93,11 +104,11 @@ function isValidContactEmail(value) {
 
 
 const contactRequiredMessages = {
-    "contact-name": "Please enter your full name.",
-    "contact-email": "Please enter a valid email address.",
-    "contact-phone": "Please enter your phone number.",
-    "contact-subject": "Please select a subject.",
-    "contact-message": "Please enter your message."
+    "contact-name": contactT("Please enter your full name."),
+    "contact-email": contactT("Please enter a valid email address."),
+    "contact-phone": contactT("Please enter your phone number."),
+    "contact-subject": contactT("Please select a subject."),
+    "contact-message": contactT("Please enter your message.")
 };
 
 function validateContactField(field) {
@@ -184,7 +195,7 @@ form.addEventListener("submit", async (e) => {
     hideMessages();
     if (!validateContactForm()) {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Send Message";
+        submitBtn.textContent = contactT("Send Message");
         return;
     }
 
@@ -202,7 +213,7 @@ form.addEventListener("submit", async (e) => {
     };
 
     submitBtn.disabled = true;
-    submitBtn.textContent = "Sending...";
+    submitBtn.textContent = contactT("Sending...");
 
     try {
 
@@ -222,14 +233,14 @@ form.addEventListener("submit", async (e) => {
         const result = await response.json();
 
         if (!response.ok || !result.success) {
-            throw new Error(result.error || result.message || "Message could not be sent.");
+            throw new Error(result.error || result.message || contactT("Message could not be sent."));
         }
 
         window.PPATEmailOperations.complete("contact");
         if (!data.website) trackContactSubmitSuccess();
 
         showSuccess(
-            "Your message has been sent successfully. We will contact you shortly."
+            contactT("Your message has been sent successfully. We will contact you shortly.")
         );
 
         form.reset();
@@ -239,12 +250,12 @@ form.addEventListener("submit", async (e) => {
         console.error(err);
 
         showError(
-            err.message || "An unexpected error occurred."
+            err.message || contactT("An unexpected error occurred.")
         );
 
     }
 
     submitBtn.disabled = false;
-    submitBtn.textContent = "Send Message";
+    submitBtn.textContent = contactT("Send Message");
 
 });
