@@ -16,8 +16,8 @@ const isEs=url=>url===base+'/es'||url.includes('/es/');
 const isIt=url=>url===base+'/it'||url.includes('/it/');
 const langOf=url=>isEs(url)?'es':isIt(url)?'it':'en';
 const plain=html=>html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
-test('sitemap has 66 unique, canonical, indexable English, Spanish and Italian pages with complete unique metadata',()=>{
- assert.equal(sitemap.length,66);assert.equal(new Set(sitemap).size,66);assert.equal(sitemap.filter(isEs).length,22);assert.equal(sitemap.filter(isIt).length,22);const titles=new Set(),descriptions=new Set();
+test('sitemap has 75 unique, canonical, indexable English, Spanish and Italian pages with complete unique metadata',()=>{
+ assert.equal(sitemap.length,75);assert.equal(new Set(sitemap).size,75);assert.equal(sitemap.filter(isEs).length,25);assert.equal(sitemap.filter(isIt).length,25);const titles=new Set(),descriptions=new Set();
  for(const url of sitemap){assert.ok(url.startsWith(base+'/'));assert.ok(!url.endsWith('.html'));const html=read(resolve(url));assert.deepEqual(canonical(html),[url]);assert.ok(!/noindex/i.test(meta(html,'robots')||''));assert.match(html,new RegExp('<html lang="'+langOf(url)+'">'));if(isIt(url))assert.equal(meta(html,'og:locale'),'it_IT',url+' og:locale');assert.equal((html.match(/<h1\b/g)||[]).length,1);
  const title=plain(html.match(/<title>([\s\S]*?)<\/title>/)[1]);const desc=meta(html,'description');assert.ok(title.length>=20&&title.length<=70,title);assert.ok(desc?.length>=80&&desc.length<=175,desc);assert.ok(!titles.has(title));assert.ok(!descriptions.has(desc));titles.add(title);descriptions.add(desc);
  assert.equal(meta(html,'og:url'),url);for(const field of ['og:title','og:description','og:image','og:type','twitter:card','twitter:title','twitter:description','twitter:image'])assert.ok(meta(html,field),url+' '+field);
@@ -40,7 +40,7 @@ test('JSON-LD parses, FAQ text is visible, business IDs agree and no ratings are
  if(x['@type']==='Question'){questions++;assert.ok(compact(visible).includes(compact(x.name)),file+' question');assert.ok(compact(visible).includes(compact(x.acceptedAnswer.text)),file+' answer');}
  Object.values(x).forEach(walk);}
  for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))walk(JSON.parse(match[1]));
- }assert.equal(questions,432);
+ }assert.equal(questions,489);
 });
 test('home targets airport transfers and links contextually to every main route',()=>{
  const html=read('index.html');const main=html.split('<main>')[1].split('</main>')[0];assert.match(plain(main.match(/<h1>([\s\S]*?)<\/h1>/)[1]),/Paris Airport Transfer/);
@@ -61,14 +61,14 @@ test('commercial navigation includes airport route links in source HTML',()=>{
 });
 test('hreflang alternates are reciprocal between English, Spanish and Italian pages',()=>{
  const alts=html=>Object.fromEntries([...html.matchAll(/<link\b[^>]*>/g)].map(m=>attrs(m[0])).filter(a=>a.rel==='alternate'&&a.hreflang).map(a=>[a.hreflang,a.href]));
- const spanish=sitemap.filter(isEs),italian=sitemap.filter(isIt);assert.equal(spanish.length,22);assert.equal(italian.length,22);
+ const spanish=sitemap.filter(isEs),italian=sitemap.filter(isIt);assert.equal(spanish.length,25);assert.equal(italian.length,25);
  const groups=new Set();
  for(const url of [...spanish,...italian]){const a=alts(read(resolve(url)));const lang=langOf(url);
   assert.deepEqual(Object.keys(a).sort(),['en','es','it','x-default'],url);assert.equal(a[lang],url);assert.ok(sitemap.includes(a.en)&&sitemap.includes(a.es)&&sitemap.includes(a.it),url);assert.equal(a['x-default'],a.en);
   groups.add(JSON.stringify(a));
   for(const other of ['en','es','it']){const b=alts(read(resolve(a[other])));assert.deepEqual(b,a,url+' <-> '+a[other]);}
   for(const other of ['en','es','it'])for(const target of ['en','es','it'])assert.ok(read(resolve(a[other])).includes('href="'+new URL(a[target]).pathname+'" hreflang="'+target+'"'),a[other]+' language switch to '+target);}
- assert.equal(groups.size,22);
+ assert.equal(groups.size,25);
 });
 const LABELS={en:'Change language',es:'Cambiar idioma',it:'Cambia lingua'};
 test('every public page has an accessible three-language switcher with valid, reciprocal links',()=>{
