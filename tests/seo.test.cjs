@@ -59,6 +59,19 @@ test('existing alias redirects remain permanent and terminate at their canonical
 test('commercial navigation includes airport route links in source HTML',()=>{
  for(const url of sitemap){if(['/reservation','/es/reserva','/it/prenotazione'].includes(new URL(url).pathname))continue;const html=read(resolve(url));const nav=html.match(/<nav\b[\s\S]*?<\/nav>/)?.[0];assert.ok(nav,url);const routes=isEs(url)?['es/traslado-aeropuerto-cdg-paris','es/traslado-aeropuerto-orly-paris','es/traslado-aeropuerto-beauvais-paris']:isIt(url)?['it/transfer-aeroporto-cdg-parigi','it/transfer-aeroporto-orly-parigi','it/transfer-aeroporto-beauvais-parigi']:['cdg-to-paris','orly-to-paris','beauvais-to-paris'];for(const route of routes)assert.ok(nav.includes('href="/'+route+'"'),url+' '+route);}
 });
+test('navigation submenu links to the seven Normandy pages of the same language on every public page',()=>{
+ const normandy={
+  en:['/paris-to-normandy','/paris-to-bayeux','/cdg-to-bayeux','/paris-to-le-havre','/paris-to-mont-saint-michel','/paris-to-honfleur','/d-day-beaches-private-tour-from-paris'],
+  es:['/es/traslado-paris-normandia','/es/traslado-paris-bayeux','/es/traslado-cdg-bayeux','/es/traslado-paris-le-havre','/es/traslado-paris-mont-saint-michel','/es/traslado-paris-honfleur','/es/tour-privado-playas-desembarco-desde-paris'],
+  it:['/it/transfer-parigi-normandia','/it/transfer-parigi-bayeux','/it/transfer-cdg-bayeux','/it/transfer-parigi-le-havre','/it/transfer-parigi-mont-saint-michel','/it/transfer-parigi-honfleur','/it/tour-privato-spiagge-sbarco-da-parigi']};
+ const missing=[];
+ for(const url of sitemap){const nav=read(resolve(url)).match(/<nav\b[\s\S]*?<\/nav>/)?.[0];assert.ok(nav,url);
+  // The language switcher links to the current page, so it must not count as a menu entry.
+  const menu=nav.replace(/<li class="lang-menu">[\s\S]*?<\/ul><\/li>/,'');assert.ok(!menu.includes('lang-menu'),url+' switcher not removed');
+  const hrefs=new Set([...menu.matchAll(/<a\b[^>]*>/g)].map(m=>attrs(m[0]).href));
+  for(const route of normandy[langOf(url)])if(!hrefs.has(route))missing.push(new URL(url).pathname+' -> '+route);}
+ assert.deepEqual(missing,[]);
+});
 test('hreflang alternates are reciprocal between English, Spanish and Italian pages',()=>{
  const alts=html=>Object.fromEntries([...html.matchAll(/<link\b[^>]*>/g)].map(m=>attrs(m[0])).filter(a=>a.rel==='alternate'&&a.hreflang).map(a=>[a.hreflang,a.href]));
  const spanish=sitemap.filter(isEs),italian=sitemap.filter(isIt);assert.equal(spanish.length,25);assert.equal(italian.length,25);
