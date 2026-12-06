@@ -3,3 +3,6 @@
 
 # Generated public artifact; Vercel's outputDirectory controls publication.
 /dist/
+
+# Original JPEG sources; only the generated WebP files are published.
+/images/nouvelles/
