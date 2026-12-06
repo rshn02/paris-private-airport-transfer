@@ -4447,7 +4447,8 @@ textarea {
 }
 
 /* ====================================
-   NORMANDY ROUTE PAGES (Bayeux, CDG to Bayeux, Le Havre)
+   NORMANDY ROUTE PAGES (Bayeux, CDG to Bayeux, Le Havre,
+   Mont-Saint-Michel, Honfleur, D-Day beaches day tour)
    Same hero as .normandy-page-header; each modifier only swaps the
    photo and its focal point, in the same media queries, so the
    Normandy photo never shows at any width.
@@ -4473,6 +4474,27 @@ textarea {
     background-position: center;
 }
 
+.normandy-page-header.mont-saint-michel-page-header {
+    background-image:
+        linear-gradient(90deg, rgba(10, 10, 10, 0.76) 0%, rgba(10, 10, 10, 0.55) 48%, rgba(10, 10, 10, 0.28) 100%),
+        url('../images/services/normandy/mont-saint-michel-normandy-1376.webp');
+    background-position: center;
+}
+
+.normandy-page-header.honfleur-page-header {
+    background-image:
+        linear-gradient(90deg, rgba(10, 10, 10, 0.76) 0%, rgba(10, 10, 10, 0.55) 48%, rgba(10, 10, 10, 0.28) 100%),
+        url('../images/services/normandy/normandy-coast-etretat-1376.webp');
+    background-position: center;
+}
+
+.normandy-page-header.d-day-tour-page-header {
+    background-image:
+        linear-gradient(90deg, rgba(10, 10, 10, 0.76) 0%, rgba(10, 10, 10, 0.55) 48%, rgba(10, 10, 10, 0.28) 100%),
+        url('../images/services/normandy/omaha-beach-normandy-1376.webp');
+    background-position: center;
+}
+
 @media (max-width: 1024px) {
     .normandy-page-header.bayeux-page-header {
         background-position: 62% center;
@@ -4494,6 +4516,27 @@ textarea {
             linear-gradient(90deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.58) 52%, rgba(10, 10, 10, 0.3) 100%),
             url('../images/services/paris-to-le-havre/le-havre-cruise-port-private-van-1376.webp');
     }
+
+    .normandy-page-header.mont-saint-michel-page-header {
+        background-position: 38% center;
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.58) 52%, rgba(10, 10, 10, 0.3) 100%),
+            url('../images/services/normandy/mont-saint-michel-normandy-1376.webp');
+    }
+
+    .normandy-page-header.honfleur-page-header {
+        background-position: 72% center;
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.58) 52%, rgba(10, 10, 10, 0.3) 100%),
+            url('../images/services/normandy/normandy-coast-etretat-1376.webp');
+    }
+
+    .normandy-page-header.d-day-tour-page-header {
+        background-position: 45% center;
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.58) 52%, rgba(10, 10, 10, 0.3) 100%),
+            url('../images/services/normandy/omaha-beach-normandy-1376.webp');
+    }
 }
 
 @media (min-width: 481px) and (max-width: 1024px) and (min-resolution: 2dppx) {
@@ -4514,6 +4557,24 @@ textarea {
             linear-gradient(90deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.58) 52%, rgba(10, 10, 10, 0.3) 100%),
             url('../images/services/paris-to-le-havre/le-havre-cruise-port-private-van-1376.webp');
     }
+
+    .normandy-page-header.mont-saint-michel-page-header {
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.58) 52%, rgba(10, 10, 10, 0.3) 100%),
+            url('../images/services/normandy/mont-saint-michel-normandy-1376.webp');
+    }
+
+    .normandy-page-header.honfleur-page-header {
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.58) 52%, rgba(10, 10, 10, 0.3) 100%),
+            url('../images/services/normandy/normandy-coast-etretat-1376.webp');
+    }
+
+    .normandy-page-header.d-day-tour-page-header {
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.58) 52%, rgba(10, 10, 10, 0.3) 100%),
+            url('../images/services/normandy/omaha-beach-normandy-1376.webp');
+    }
 }
 
 @media (max-width: 768px) {
@@ -4527,6 +4588,18 @@ textarea {
 
     .normandy-page-header.le-havre-page-header {
         background-position: 66% center;
+    }
+
+    .normandy-page-header.mont-saint-michel-page-header {
+        background-position: 38% center;
+    }
+
+    .normandy-page-header.honfleur-page-header {
+        background-position: 72% center;
+    }
+
+    .normandy-page-header.d-day-tour-page-header {
+        background-position: 45% center;
     }
 }
 
@@ -4551,6 +4624,27 @@ textarea {
             linear-gradient(90deg, rgba(10, 10, 10, 0.84) 0%, rgba(10, 10, 10, 0.63) 68%, rgba(10, 10, 10, 0.38) 100%),
             url('../images/services/paris-to-le-havre/le-havre-cruise-port-private-van-1376.webp');
     }
+
+    .normandy-page-header.mont-saint-michel-page-header {
+        background-position: 38% center;
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.84) 0%, rgba(10, 10, 10, 0.63) 68%, rgba(10, 10, 10, 0.38) 100%),
+            url('../images/services/normandy/mont-saint-michel-normandy-1376.webp');
+    }
+
+    .normandy-page-header.honfleur-page-header {
+        background-position: 72% center;
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.84) 0%, rgba(10, 10, 10, 0.63) 68%, rgba(10, 10, 10, 0.38) 100%),
+            url('../images/services/normandy/normandy-coast-etretat-1376.webp');
+    }
+
+    .normandy-page-header.d-day-tour-page-header {
+        background-position: 45% center;
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.84) 0%, rgba(10, 10, 10, 0.63) 68%, rgba(10, 10, 10, 0.38) 100%),
+            url('../images/services/normandy/omaha-beach-normandy-1376.webp');
+    }
 }
 
 @media (min-width: 481px) and (max-width: 599px) {
@@ -4559,6 +4653,12 @@ textarea {
     .normandy-page-header.cdg-bayeux-page-header { background-position: 74% center; }
 
     .normandy-page-header.le-havre-page-header { background-position: 66% center; }
+
+    .normandy-page-header.mont-saint-michel-page-header { background-position: 38% center; }
+
+    .normandy-page-header.honfleur-page-header { background-position: 72% center; }
+
+    .normandy-page-header.d-day-tour-page-header { background-position: 45% center; }
 }
 
 @media (min-width: 600px) and (max-width: 699px) {
@@ -4567,6 +4667,12 @@ textarea {
     .normandy-page-header.cdg-bayeux-page-header { background-position: 74% center; }
 
     .normandy-page-header.le-havre-page-header { background-position: 66% center; }
+
+    .normandy-page-header.mont-saint-michel-page-header { background-position: 38% center; }
+
+    .normandy-page-header.honfleur-page-header { background-position: 72% center; }
+
+    .normandy-page-header.d-day-tour-page-header { background-position: 45% center; }
 }
 
 @media (min-width: 769px) and (max-width: 819px) {
@@ -4575,6 +4681,12 @@ textarea {
     .normandy-page-header.cdg-bayeux-page-header { background-position: 70% center; }
 
     .normandy-page-header.le-havre-page-header { background-position: 62% center; }
+
+    .normandy-page-header.mont-saint-michel-page-header { background-position: 38% center; }
+
+    .normandy-page-header.honfleur-page-header { background-position: 72% center; }
+
+    .normandy-page-header.d-day-tour-page-header { background-position: 45% center; }
 }
 
 @media (min-width: 820px) and (max-width: 899px) {
@@ -4583,6 +4695,12 @@ textarea {
     .normandy-page-header.cdg-bayeux-page-header { background-position: 70% center; }
 
     .normandy-page-header.le-havre-page-header { background-position: 62% center; }
+
+    .normandy-page-header.mont-saint-michel-page-header { background-position: 38% center; }
+
+    .normandy-page-header.honfleur-page-header { background-position: 72% center; }
+
+    .normandy-page-header.d-day-tour-page-header { background-position: 45% center; }
 }
 
 @media (min-width: 900px) and (max-width: 1024px) {
@@ -4591,6 +4709,12 @@ textarea {
     .normandy-page-header.cdg-bayeux-page-header { background-position: 70% center; }
 
     .normandy-page-header.le-havre-page-header { background-position: 62% center; }
+
+    .normandy-page-header.mont-saint-michel-page-header { background-position: 38% center; }
+
+    .normandy-page-header.honfleur-page-header { background-position: 72% center; }
+
+    .normandy-page-header.d-day-tour-page-header { background-position: 45% center; }
 }
 
 @media (min-width: 1025px) and (max-width: 1159px) {
@@ -4599,6 +4723,12 @@ textarea {
     .normandy-page-header.cdg-bayeux-page-header { background-position: 70% center; }
 
     .normandy-page-header.le-havre-page-header { background-position: 62% center; }
+
+    .normandy-page-header.mont-saint-michel-page-header { background-position: 38% center; }
+
+    .normandy-page-header.honfleur-page-header { background-position: 72% center; }
+
+    .normandy-page-header.d-day-tour-page-header { background-position: 45% center; }
 }
 
 @media (min-width: 1160px) and (max-width: 1279px) {
@@ -4607,6 +4737,12 @@ textarea {
     .normandy-page-header.cdg-bayeux-page-header { background-position: 70% center; }
 
     .normandy-page-header.le-havre-page-header { background-position: 62% center; }
+
+    .normandy-page-header.mont-saint-michel-page-header { background-position: 38% center; }
+
+    .normandy-page-header.honfleur-page-header { background-position: 72% center; }
+
+    .normandy-page-header.d-day-tour-page-header { background-position: 45% center; }
 }
 
 @media (max-width: 480px) and (min-resolution: 2dppx) {
@@ -4626,6 +4762,24 @@ textarea {
         background-image:
             linear-gradient(90deg, rgba(10, 10, 10, 0.84) 0%, rgba(10, 10, 10, 0.63) 68%, rgba(10, 10, 10, 0.38) 100%),
             url('../images/services/paris-to-le-havre/le-havre-cruise-port-private-van-1376.webp');
+    }
+
+    .normandy-page-header.mont-saint-michel-page-header {
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.84) 0%, rgba(10, 10, 10, 0.63) 68%, rgba(10, 10, 10, 0.38) 100%),
+            url('../images/services/normandy/mont-saint-michel-normandy-1376.webp');
+    }
+
+    .normandy-page-header.honfleur-page-header {
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.84) 0%, rgba(10, 10, 10, 0.63) 68%, rgba(10, 10, 10, 0.38) 100%),
+            url('../images/services/normandy/normandy-coast-etretat-1376.webp');
+    }
+
+    .normandy-page-header.d-day-tour-page-header {
+        background-image:
+            linear-gradient(90deg, rgba(10, 10, 10, 0.84) 0%, rgba(10, 10, 10, 0.63) 68%, rgba(10, 10, 10, 0.38) 100%),
+            url('../images/services/normandy/omaha-beach-normandy-1376.webp');
     }
 }
 
@@ -8228,6 +8382,10 @@ textarea {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem 1.5rem;
+}
+.route-stops-list li {
+  color: var(--text-dark);
+  font-weight: 500;
 }
 .route-links-list a {
   color: var(--secondary);
