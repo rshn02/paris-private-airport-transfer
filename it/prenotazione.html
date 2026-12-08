@@ -124,7 +124,7 @@
     />
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/css/reservation.bundle.min.css?v=20261118-auto-vehicle-1" />
+    <link rel="stylesheet" href="/css/reservation.bundle.min.css?v=20261208-group-quote-1" />
     <noscript>
       <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
@@ -826,6 +826,14 @@
                   <option value="6">6 persone</option>
                   <option value="7">7 persone</option>
                   <option value="8">8 persone</option>
+                  <option value="9">9 persone</option>
+                  <option value="10">10 persone</option>
+                  <option value="11">11 persone</option>
+                  <option value="12">12 persone</option>
+                  <option value="13">13 persone</option>
+                  <option value="14">14 persone</option>
+                  <option value="15">15 persone</option>
+                  <option value="16">16 persone</option>
                 </select>
               </div>
             </div>
@@ -1240,11 +1248,23 @@
                     <option value="6">6 adulti</option>
                     <option value="7">7 adulti</option>
                     <option value="8">8 adulti</option>
+                    <option value="9">9 adulti</option>
+                    <option value="10">10 adulti</option>
+                    <option value="11">11 adulti</option>
+                    <option value="12">12 adulti</option>
+                    <option value="13">13 adulti</option>
+                    <option value="14">14 adulti</option>
+                    <option value="15">15 adulti</option>
+                    <option value="16">16 adulti</option>
                   </select>
+                  <input type="number" id="adminPassengers" class="admin-quantity" min="1" step="1" inputmode="numeric" autocomplete="off" aria-label="Numero di adulti (inserimento libero)" hidden />
                   <div class="capacity-notice" id="passengerContactHint" role="status" aria-live="polite" hidden>
                     <strong>Un transfer su misura per il Suo gruppo</strong>
-                    <p>Per più di 8 passeggeri o valigie grandi, ci contatti per organizzare una soluzione di veicolo adatta.</p>
-                    <a href="/it/contatti">Ci contatti per un preventivo <span aria-hidden="true">&rarr;</span></a>
+                    <p>Per più di 8 passeggeri, il transfer viene organizzato con più veicoli e la tariffa è su richiesta. Ci contatti.</p>
+                    <div class="quote-actions">
+                      <a class="quote-whatsapp" id="passengerWhatsApp" href="https://wa.me/33767737309" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Richiedere un preventivo su WhatsApp</a>
+                      <a class="quote-contact" href="/it/contatti">Ci contatti per un preventivo <span aria-hidden="true">&rarr;</span></a>
+                    </div>
                   </div>
                   <div class="field-error">
                     <i class="fa-solid fa-circle-exclamation"></i> Indichi il numero di adulti
@@ -1262,7 +1282,15 @@
                     <option value="6">6 bambini</option>
                     <option value="7">7 bambini</option>
                     <option value="8">8 bambini</option>
+                    <option value="9">9 bambini</option>
+                    <option value="10">10 bambini</option>
+                    <option value="11">11 bambini</option>
+                    <option value="12">12 bambini</option>
+                    <option value="13">13 bambini</option>
+                    <option value="14">14 bambini</option>
+                    <option value="15">15 bambini</option>
                   </select>
+                  <input type="number" id="adminChildren" class="admin-quantity" min="0" step="1" inputmode="numeric" autocomplete="off" aria-label="Numero di bambini (inserimento libero)" hidden />
                 </div>
                 <div class="form-group" id="fg-luggage">
                   <label for="luggage">Numero di valigie *</label>
@@ -1279,11 +1307,15 @@
                     <option value="8">8 valigie</option>
                     <option value="more-than-8">Più di 8 valigie</option>
                   </select>
+                  <input type="number" id="adminLuggage" class="admin-quantity" min="0" step="1" inputmode="numeric" autocomplete="off" aria-label="Numero di valigie (inserimento libero)" hidden />
                   <p class="suitcase-note">Solo valigie grandi. Il bagaglio a mano non è conteggiato.</p>
                   <div class="capacity-notice" id="luggageContactHint" role="status" aria-live="polite" hidden>
                     <strong>Un transfer su misura per il Suo gruppo</strong>
-                    <p>Per più di 8 passeggeri o valigie grandi, ci contatti per organizzare una soluzione di veicolo adatta.</p>
-                    <a href="/it/contatti">Ci contatti per un preventivo <span aria-hidden="true">&rarr;</span></a>
+                    <p id="luggageContactText">Per 7 o 8 passeggeri con 8 o più valigie grandi, Le prepariamo una tariffa su misura. Ci contatti.</p>
+                    <div class="quote-actions">
+                      <a class="quote-whatsapp" id="luggageWhatsApp" href="https://wa.me/33767737309" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Richiedere un preventivo su WhatsApp</a>
+                      <a class="quote-contact" href="/it/contatti">Ci contatti per un preventivo <span aria-hidden="true">&rarr;</span></a>
+                    </div>
                   </div>
                   <div class="field-error">
                     <i class="fa-solid fa-circle-exclamation"></i> Selezioni il numero di valigie
@@ -1312,7 +1344,7 @@
                 </div>
                 <details class="vehicle-guidance">
                   <summary>Indicazioni su veicolo e bagagli</summary>
-                  <p>Berlina privata: 1–2 passeggeri e fino a 3 valigie grandi. Van privato: fino a 8 passeggeri, autista escluso, e fino a 8 valigie grandi, bagaglio a mano escluso. La capienza dipende dalla combinazione di passeggeri, seggiolini per bambini e bagagli; non tutte le combinazioni sono possibili. Indichi bagagli a mano, passeggini e oggetti ingombranti in Richieste particolari per permetterci di confermare la configurazione. Per più di 8 passeggeri ci contatti per organizzare due veicoli; per più di 8 valigie grandi ci contatti per una soluzione di trasporto adatta.</p>
+                  <p>Berlina privata: 1–2 passeggeri e fino a 3 valigie grandi. Van privato: fino a 8 passeggeri, autista escluso, e fino a 8 valigie grandi, bagaglio a mano escluso. La capienza dipende dalla combinazione di passeggeri, seggiolini per bambini e bagagli; non tutte le combinazioni sono possibili. Indichi bagagli a mano, passeggini e oggetti ingombranti in Richieste particolari per permetterci di confermare la configurazione. Per 7 o 8 passeggeri, le tariffe online si applicano con un massimo di 7 valigie grandi; con 8 o più, la tariffa è su preventivo. I gruppi di più di 8 passeggeri (fino a 16 nella richiesta online, oltre su richiesta) viaggiano in più veicoli, su preventivo. Per più di 8 valigie grandi ci contatti per una soluzione di trasporto adatta.</p>
                 </details>
                 <div class="field-error">
                   <i class="fa-solid fa-circle-exclamation"></i> Selezioni un veicolo
@@ -1524,6 +1556,17 @@
               </div>
             </div>
 
+            <!-- ── QUOTE REQUEST: replaces the price, payment and submit steps ── -->
+            <div class="capacity-notice quote-panel" id="quotePanel" hidden>
+              <strong>Un transfer su misura per il Suo gruppo</strong>
+              <p id="quotePanelText">Per più di 8 passeggeri, il transfer viene organizzato con più veicoli e la tariffa è su richiesta. Ci contatti.</p>
+              <div class="quote-actions">
+                <a class="quote-whatsapp" id="quoteWhatsApp" href="https://wa.me/33767737309" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Richiedere un preventivo su WhatsApp</a>
+                <a class="quote-contact" href="/it/contatti">Ci contatti per un preventivo <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </div>
+
+            <div id="bookingFinalSteps">
             <!-- ── PAYMENT METHOD ── -->
             <div class="form-section">
               <h3 class="form-section-title">
@@ -1597,6 +1640,7 @@
               <p>✓ Confermi la prenotazione con il link ricevuto via e-mail</p>
               <p>✓ Modifica gratuita fino a 12 ore prima della partenza</p>
               <p>✓ Cancellazione gratuita fino a 24 ore prima della partenza</p>
+            </div>
             </div>
           </form>
         </div>
@@ -1823,7 +1867,7 @@
     <script src="/js/libphonenumber-max.js" defer></script>
     <script src="/js/phone-validation.js" defer></script>
     <script src="/js/phone-input.js?v=20261026-mobile-1" defer></script>
-    <script src="/js/reservation-phone-v2.js?v=20261120-van-threshold4-1" defer></script>
+    <script src="/js/reservation-phone-v2.js?v=20261208-group-quote-1" defer></script>
     <script src="/js/marketing-attribution.js"></script>
   </body>
 </html>

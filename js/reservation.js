@@ -5,6 +5,9 @@
 const NIGHT_SURCHARGE = 10;
 const ANALYTICS_FORM_VERSION = 'reservation_main_v1';
 
+// English-only legacy page: same helper name as the live script, without translations.
+function resT(text) { return text; }
+
 let bookingFormStartedTracked = false;
 let bookingSubmitSuccessTracked = false;
 
@@ -155,7 +158,7 @@ function getBasePrice(source = 'form') {
         parseInt(
             (useCalc
                 ? document.getElementById('calc-passengers')?.value
-                : document.getElementById('passengers')?.value) ||
+                : readAdults()) ||
             '1'
         ) || 1;
 
@@ -163,7 +166,7 @@ function getBasePrice(source = 'form') {
         parseInt(
             (useCalc
                 ? document.getElementById('calc-child')?.value
-                : document.getElementById('child')?.value) ||
+                : readChildren()) ||
             '0'
         ) || 0;
 
@@ -290,6 +293,44 @@ function applyAdminPrice() {
     updatePriceSummary();
 }
 
+// Typing the price is enough: a forgotten click on Apply must not send another amount.
+function syncAdminPrice() {
+    if (!state.adminMode) return;
+    const value = Number(document.getElementById('adminCustomPrice')?.value);
+    state.customPrice = Number.isFinite(value) && value > 0 ? value : null;
+    if (state.customPrice === null) document.getElementById('adminOverrideNotice')?.classList.remove('show');
+    updatePriceSummary();
+}
+
+const ADMIN_QUANTITIES = { adminPassengers: 'passengers', adminChildren: 'child', adminLuggage: 'luggage' };
+const SUITCASE_VALUES = ['No bags', '1 bag', '2 bags', '3 bags', '4 bags', '5+ bags', '6', '7', '8'];
+
+// Keep the hidden customer selector aligned, so an emptied admin field never
+// falls back to a previous quantity.
+function syncAdminQuantity(id) {
+    if (!state.adminMode) return;
+    const typed = (document.getElementById(id)?.value || '').trim();
+    const select = document.getElementById(ADMIN_QUANTITIES[id]);
+    if (select) select.value = id === 'adminLuggage' ? (SUITCASE_VALUES[typed === '' ? -1 : Number(typed)] || '') : typed;
+    clearError(id === 'adminLuggage' ? 'fg-luggage' : 'fg-passengers');
+    autoSelectVehicle();
+}
+
+// Administrators type any quantity; customers keep the selectors.
+function setAdminQuantityFields(enabled) {
+    Object.entries(ADMIN_QUANTITIES).forEach(([id, selectId]) => {
+        const input = document.getElementById(id);
+        const select = document.getElementById(selectId);
+        if (!input || !select) return;
+        if (enabled && input.hidden && select.value && select.value !== 'more-than-8') {
+            input.value = id === 'adminLuggage' ? String(readSuitcaseCount(select.value)) : select.value;
+        }
+        if (!enabled) input.value = '';
+        input.hidden = !enabled;
+        select.hidden = enabled;
+    });
+}
+
 function resetAdminPrice() {
     if (!requireAdminUi()) return;
     state.customPrice = null;
@@ -369,23 +410,27 @@ function getNightSurchargeTotal() {
     return outboundNight + returnNight;
 }
 
+// The indicative fare exists only within the published passenger grid.
+function hasCalculatedFare() {
+    const serviceKey = document.getElementById('service')?.value || 'cdg-paris';
+    const { total } = reservationCapacity();
+    return Boolean(PRICING[serviceKey]?.default || total <= (SERVICE_MAX[serviceKey] || 0));
+}
+
 function updatePriceSummary() {
+    const { total: nbTot, suitcases, quoteRequired } = reservationCapacity();
+    const onRequest = quoteRequired && !state.adminMode;
     const calculated = document.getElementById('adminCalculatedPrice');
     const isOther = document.getElementById('service')?.value === 'other';
-    if (calculated) calculated.textContent = isOther ? 'No automatic fare — enter a custom price' : (getBasePrice('form') * (state.isRoundTrip ? 2 : 1) + getNightSurchargeTotal() + getLuggageVehicleSurcharge()) + '€';
+    if (calculated) calculated.textContent = isOther || (quoteRequired && !hasCalculatedFare()) ? 'No automatic fare — enter a custom price' : (getBasePrice('form') * (state.isRoundTrip ? 2 : 1) + getNightSurchargeTotal() + getLuggageVehicleSurcharge()) + '€';
     const priceError = document.getElementById('adminServicePriceError');
-    if (priceError && (!isOther || state.customPrice > 0)) priceError.hidden = true;
+    if (priceError && (!(isOther || quoteRequired) || state.customPrice > 0)) priceError.hidden = true;
     const p      = getTotalPrice();
     const fmt    = v => v + '€';
-    const adults = parseInt(document.getElementById('passengers')?.value) || 0;
-    const kids   = parseInt(document.getElementById('child')?.value)      || 0;
-    const nbTot  = adults + kids;
-
-    const suitcases = readSuitcaseCount();
     const suitcaseRow = document.getElementById('summarySuitcases');
     const suitcaseValue = document.getElementById('summarySuitcasesVal');
     if (suitcaseRow) suitcaseRow.style.display = Number.isFinite(suitcases) ? 'flex' : 'none';
-    if (suitcaseValue) suitcaseValue.textContent = suitcases > 8 ? 'Contact us' : String(suitcases);
+    if (suitcaseValue) suitcaseValue.textContent = String(suitcases);
 
     // Base fare.
     const baseEl = document.getElementById('summaryBaseVal');
@@ -395,7 +440,7 @@ function updatePriceSummary() {
     const paxRow = document.getElementById('summaryPassengers');
     const paxVal = document.getElementById('summaryPassengersVal');
     if (paxRow) {
-        paxRow.style.display = (nbTot > 0 && state.customPrice === null) ? 'flex' : 'none';
+        paxRow.style.display = (nbTot > 0 && (state.customPrice === null || state.adminMode)) ? 'flex' : 'none';
         if (paxVal && nbTot > 0) paxVal.textContent = `${nbTot} passenger${nbTot > 1 ? 's' : ''}`;
     }
 
@@ -435,30 +480,25 @@ function updatePriceSummary() {
 
     // Final total.
     const totalEl = document.getElementById('summaryTotal');
-    if (totalEl) totalEl.textContent = isOther && state.customPrice === null ? 'Custom price required' : fmt(p.total);
+    if (totalEl) totalEl.textContent = (isOther || quoteRequired) && state.customPrice === null ? 'Custom price required' : fmt(p.total);
 
     // Keep the hero calculator in sync with its own inputs.
     if (state.customPrice === null) {
         const base2  = getBasePrice('calc');
         const total2 = (state.isRoundTrip ? base2 * 2 : base2) + getNightSurchargeTotal();
+        const calcPassengers = parseInt(document.getElementById('calc-passengers')?.value) || 1;
         const calcEl = document.getElementById('calcPrice');
-        if (calcEl) calcEl.textContent = total2 + '€';
+        if (calcEl) calcEl.textContent = calcPassengers > 8 ? resT('Fare on request') : total2 + '€';
         const subEl = document.getElementById('calcPriceSub');
-        if (subEl) subEl.textContent = state.isRoundTrip ? `Outbound ${base2}€ + Return ${base2}€` : '';
+        if (subEl) subEl.textContent = calcPassengers > 8
+            ? resT('Groups of more than 8 travel in several vehicles: the fare is on request.')
+            : [state.isRoundTrip ? `Outbound ${base2}€ + Return ${base2}€` : '',
+                calcPassengers >= 7 ? resT('Up to 7 large suitcases for 7–8 passengers; beyond that, on quote.') : ''].filter(Boolean).join(' · ');
     }
 
-    // Do not present a historical large-group estimate as a single-vehicle offer.
-    if (nbTot > 8) {
-        if (baseEl) baseEl.textContent = 'Contact us';
-        if (totalEl) totalEl.textContent = 'Contact us for two vehicles';
-        if (calculated) calculated.textContent = 'Contact us for two vehicles';
-        [rtRow, nightRow, discRow, luggageFeeRow].forEach(row => { if (row) row.style.display = 'none'; });
-    }
-
-    if (suitcases > 8) {
-        if (baseEl) baseEl.textContent = 'Contact us';
-        if (totalEl) totalEl.textContent = 'Contact us';
-        if (calculated) calculated.textContent = 'Contact us';
+    // Never present a grid estimate for a trip that the team must quote.
+    if (onRequest) {
+        [baseEl, totalEl, calculated].forEach(el => { if (el) el.textContent = resT('Fare on request'); });
         [rtRow, nightRow, discRow, luggageFeeRow].forEach(row => { if (row) row.style.display = 'none'; });
     }
 
@@ -494,8 +534,23 @@ function setTripMode(rt) {
 }
 
 
+// Free admin quantities replace the customer selectors; they are ignored unless
+// the server has verified the administrator session.
+function adminQuantity(id) {
+    return state.adminMode ? (document.getElementById(id)?.value || '').trim() : '';
+}
+
+function readQuantity(adminId, selectId) {
+    const typed = adminQuantity(adminId);
+    if (typed) return /^\d+$/.test(typed) ? Number(typed) : NaN;
+    return parseInt(document.getElementById(selectId)?.value) || 0;
+}
+
+const readAdults = () => readQuantity('adminPassengers', 'passengers');
+const readChildren = () => readQuantity('adminChildren', 'child');
+
 // Preserve legacy UI values while sending an exact numeric luggage count.
-function readSuitcaseCount(value = document.getElementById('luggage')?.value || '') {
+function readSuitcaseCount(value = adminQuantity('adminLuggage') || document.getElementById('luggage')?.value || '') {
     const legacy = { 'No bags': 0, '1 bag': 1, '2 bags': 2, '3 bags': 3, '4 bags': 4, '5+ bags': 5 };
     if (Object.prototype.hasOwnProperty.call(legacy, value)) return legacy[value];
     if (value === 'more-than-8') return 9; // Contact-only sentinel, never submitted.
@@ -506,18 +561,23 @@ function readSuitcaseCount(value = document.getElementById('luggage')?.value || 
     return NaN;
 }
 
+// "More than 8" is not an exact count, so an administrator must type the number.
+function suitcaseCountIsExact() {
+    return Boolean(adminQuantity('adminLuggage')) || document.getElementById('luggage')?.value !== 'more-than-8';
+}
+
 function validateSuitcaseCapacity() {
-    const suitcases = readSuitcaseCount();
-    if (!Number.isFinite(suitcases)) {
-        showError('fg-luggage', 'Please select the number of suitcases.');
+    const { suitcases, excessSuitcases, total } = reservationCapacity();
+    if (!Number.isFinite(suitcases) || (state.adminMode && !suitcaseCountIsExact())) {
+        showError('fg-luggage', resT('Please select the number of suitcases.'));
         return false;
     }
-    if (suitcases > 8) {
-        showError('fg-luggage', 'This suitcase count needs a tailored arrangement. Please <a href="/contact">contact us</a> before booking.');
+    if (excessSuitcases && !state.adminMode) {
+        showError('fg-luggage', quoteMessage(total, suitcases));
         return false;
     }
     if (suitcases > 3 && document.getElementById('vehicle-type')?.value === 'Premium Sedan') {
-        showError('fg-vehicle', 'The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability.');
+        showError('fg-vehicle', resT('The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability.'));
         return false;
     }
     return true;
@@ -529,50 +589,105 @@ function updateLuggageSelection() {
 
 // Keep existing API vehicle identifiers and fare tables; this is a frontend capacity guard.
 function validatePassengerCapacity() {
-    const total = (parseInt(document.getElementById('passengers')?.value) || 0)
-        + (parseInt(document.getElementById('child')?.value) || 0);
-    if (total > 8) {
-        showError('fg-passengers', 'Travelling with more than 8 passengers? Please <a href="/contact">contact us</a> to arrange transportation with two vehicles.');
+    const { total, suitcases, excessPassengers } = reservationCapacity();
+    if (!(readAdults() >= 1) || !Number.isSafeInteger(total)) {
+        showError('fg-passengers', resT(Number.isNaN(total) ? 'Please enter whole numbers for passengers and suitcases.' : 'Please indicate the number of adults.'));
+        return false;
+    }
+    if (excessPassengers && !state.adminMode) {
+        showError('fg-passengers', quoteMessage(total, suitcases));
         return false;
     }
     if (total > 2 && document.getElementById('vehicle-type')?.value === 'Premium Sedan') {
-        showError('fg-vehicle', 'The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability.');
+        showError('fg-vehicle', resT('The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability.'));
         return false;
     }
     return true;
 }
 
-// Match the existing adult/child counting and keep the API vehicle identifiers.
+// Online fares cover up to 8 passengers, with at most 7 large suitcases for 7–8
+// passengers. Everything above is quoted by the team. The server applies the same rule.
 function reservationCapacity() {
-    const total = (parseInt(document.getElementById('passengers')?.value) || 0)
-        + (parseInt(document.getElementById('child')?.value) || 0);
+    const total = readAdults() + readChildren();
     const suitcases = readSuitcaseCount();
-    return { total, suitcases, excessPassengers: total > 8, excessSuitcases: suitcases > 8 };
+    const excessPassengers = total > 8;
+    const excessSuitcases = suitcases > 8 || (total >= 7 && total <= 8 && suitcases >= 8);
+    return { total, suitcases, excessPassengers, excessSuitcases, quoteRequired: excessPassengers || excessSuitcases };
+}
+
+function quoteMessage(total, suitcases) {
+    if (total > 8) return resT('For more than 8 passengers, your transfer is arranged with several vehicles and the fare is on request. Please contact us.');
+    if (total >= 7 && suitcases >= 8) return resT('For 7 or 8 passengers with 8 or more large suitcases, we prepare a tailored fare for you. Please contact us.');
+    return resT('For more than 8 large suitcases, we arrange a suitable vehicle solution and prepare a tailored fare for you. Please contact us.');
+}
+
+// Prefill only trip details: never the customer's name, e-mail or phone number.
+function quoteWhatsAppUrl() {
+    const field = id => (document.getElementById(id)?.value || '').trim();
+    const { total, suitcases } = reservationCapacity();
+    const service = document.getElementById('service');
+    const serviceLabel = service?.value ? (service.selectedOptions?.[0]?.textContent || service.value).replace(/\s+/g, ' ').trim() : '';
+    const route = [field('pickup'), field('destination')].filter(Boolean).join(' → ');
+    const children = readChildren();
+    const lines = [resT('Hello, I would like a quote for a private transfer.')];
+    if (serviceLabel) lines.push(`${resT('Service')}: ${serviceLabel}`);
+    if (route) lines.push(`${resT('Route')}: ${route}`);
+    if (field('date')) lines.push(`${resT('Date')}: ${[field('date'), field('time')].filter(Boolean).join(' ')}`);
+    if (state.isRoundTrip && field('return-date')) lines.push(`${resT('Return')}: ${[field('return-date'), field('return-time')].filter(Boolean).join(' ')}`);
+    if (total > 0) lines.push(`${resT('Passengers')}: ${total}${children > 0 ? ` (${resT('children included')}: ${children})` : ''}`);
+    if (Number.isFinite(suitcases)) lines.push(`${resT('Large suitcases')}: ${suitcaseCountIsExact() ? suitcases : resT('more than 8')}`);
+    return 'https://wa.me/33767737309?text=' + encodeURIComponent(lines.join('\n'));
+}
+
+function updateQuoteLinks() {
+    const url = quoteWhatsAppUrl();
+    ['passengerWhatsApp', 'luggageWhatsApp', 'quoteWhatsApp'].forEach(id => {
+        const link = document.getElementById(id);
+        if (link) link.href = url;
+    });
 }
 
 let bookingSubmissionPending = false;
 
 // Keep the visible action and notifications consistent, including during async submission.
 function updateCapacityState() {
-    const { excessPassengers, excessSuitcases } = reservationCapacity();
-    const passengerNotice = document.getElementById('passengerContactHint');
-    const suitcaseNotice = document.getElementById('luggageContactHint');
-    if (passengerNotice) passengerNotice.hidden = !excessPassengers;
-    if (suitcaseNotice) suitcaseNotice.hidden = !excessSuitcases;
+    const { total, suitcases, excessPassengers, excessSuitcases, quoteRequired } = reservationCapacity();
+    const blocked = quoteRequired && !state.adminMode;
+    const toggle = (id, hidden) => {
+        const element = document.getElementById(id);
+        if (element) element.hidden = hidden;
+    };
+    toggle('passengerContactHint', !(blocked && excessPassengers));
+    toggle('luggageContactHint', !(blocked && excessSuitcases));
+    toggle('quotePanel', !blocked);
+    toggle('priceSummary', blocked);
+    toggle('bookingFinalSteps', blocked);
+    toggle('submitBtn', blocked);
+    if (blocked) {
+        const luggageText = document.getElementById('luggageContactText');
+        if (luggageText) luggageText.textContent = quoteMessage(total > 8 ? 0 : total, suitcases);
+        const panelText = document.getElementById('quotePanelText');
+        if (panelText) panelText.textContent = quoteMessage(total, suitcases);
+        updateQuoteLinks();
+    }
     const button = document.getElementById('submitBtn');
-    if (button) button.disabled = bookingSubmissionPending || excessPassengers || excessSuitcases;
-    return excessPassengers || excessSuitcases;
+    if (button) button.disabled = bookingSubmissionPending || blocked;
+    return blocked;
 }
 
 function autoSelectVehicle() {
-    const { total, suitcases, excessPassengers, excessSuitcases } = reservationCapacity();
+    const { total, suitcases, excessPassengers, quoteRequired } = reservationCapacity();
     const vehicle = document.getElementById('vehicle-type');
     const title = document.getElementById('vehicleHintText');
     const detail = document.getElementById('vehicleCapacityText');
     let value = '', name = 'Your private vehicle';
     let description = 'Add your passengers and suitcases to see your vehicle.';
 
-    if (excessPassengers || excessSuitcases) {
+    if (quoteRequired && state.adminMode) {
+        value = 'Luxury Van 7 seats';
+        name = resT(excessPassengers ? 'Several vehicles' : 'Private Van');
+        description = resT('Arranged by our team for this booking');
+    } else if (quoteRequired) {
         name = 'A tailored transfer for your group';
         description = 'Please contact us for a quote.';
     } else if (total > 0 && Number.isFinite(suitcases)) {
@@ -631,11 +746,14 @@ function isValidPhone(p) { return p.replace(/[\s\-\(\)\.]/g, '').length >= 7; }
 
 function validateAdminService() {
     const isOther = document.getElementById('service')?.value === 'other';
-    const valid = !isOther || (state.adminMode && Number.isFinite(state.customPrice) && state.customPrice > 0);
+    const needsCustomPrice = isOther || (state.adminMode && reservationCapacity().quoteRequired);
+    const valid = !needsCustomPrice || (state.adminMode && Number.isFinite(state.customPrice) && state.customPrice > 0);
     const error = document.getElementById('adminServicePriceError');
     if (error) {
         error.hidden = valid;
-        error.textContent = valid ? '' : 'Please enter and apply a custom price greater than 0 for Other.';
+        error.textContent = valid ? '' : resT(isOther
+            ? 'Please enter and apply a custom price greater than 0 for Other.'
+            : 'Please enter a custom price greater than 0 for this group or luggage count.');
     }
     if (!valid) document.getElementById('adminCustomPrice')?.focus();
     return valid;
@@ -658,7 +776,7 @@ function validateForm() {
         document.getElementById('phoneWrapper')?.classList.remove('error');
     }
 
-    ['fg-service','fg-passengers','fg-luggage','fg-vehicle'].forEach(id => {
+    ['fg-service','fg-vehicle'].forEach(id => {
         if (!document.querySelector(`#${id} select`)?.value) { showError(id); ok = false; }
     });
     ['fg-pickup','fg-destination','fg-date','fg-time'].forEach(id => {
@@ -711,6 +829,7 @@ function setAdminUi(enabled) {
     if (!enabled && document.getElementById('service')?.value === 'other') {
         document.getElementById('service').value = '';
     }
+    setAdminQuantityFields(enabled);
     const panel = document.getElementById('adminPanel');
     if (panel) {
         panel.hidden = !enabled;
@@ -732,7 +851,7 @@ function setAdminUi(enabled) {
         if (type) type.value = 'fixed';
         document.getElementById('adminOverrideNotice')?.classList.remove('show');
     }
-    updatePriceSummary();
+    autoSelectVehicle();
 }
 
 async function getVerifiedAdminToken() {
@@ -819,7 +938,7 @@ async function handleFormSubmit(e) {
     // Recheck after the async session lookup in case the passenger selection changed.
     const passengersValid = validatePassengerCapacity();
     const suitcasesValid = validateSuitcaseCapacity();
-    if (!passengersValid || !suitcasesValid) {
+    if (!passengersValid || !suitcasesValid || !validateAdminService()) {
         bookingSubmissionPending = false;
         updateCapacityState();
         if (btn) btn.innerHTML = originalButtonHtml;
@@ -844,8 +963,8 @@ async function handleFormSubmit(e) {
 
         vehicle_type: document.getElementById('vehicle-type')?.value,
 
-        passengers: parseInt(document.getElementById('passengers')?.value) || 1,
-        children: parseInt(document.getElementById('child')?.value) || 0,
+        passengers: readAdults(),
+        children: readChildren(),
 
         luggage: readSuitcaseCount(),
 
@@ -1062,6 +1181,21 @@ document.addEventListener('DOMContentLoaded', () => {
     // Live validation bindings.
     bindLiveValidation();
     document.getElementById('luggage')?.addEventListener('change', updateLuggageSelection);
+
+    // Free admin entry.
+    document.getElementById('adminCustomPrice')?.addEventListener('input', syncAdminPrice);
+    Object.keys(ADMIN_QUANTITIES).forEach(id => {
+        document.getElementById(id)?.addEventListener('input', () => syncAdminQuantity(id));
+    });
+
+    // Keep the WhatsApp quote message in step with the trip details.
+    ['pickup','destination','date','time','return-date','return-time','service'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', updateQuoteLinks);
+        document.getElementById(id)?.addEventListener('change', updateQuoteLinks);
+    });
+    ['calcOneWayBtn','calcRoundTripBtn','roundtrip'].forEach(id => {
+        document.getElementById(id)?.addEventListener('click', updateQuoteLinks);
+    });
 
     // Booking form submission.
     bookingForm?.addEventListener('submit', handleFormSubmit);

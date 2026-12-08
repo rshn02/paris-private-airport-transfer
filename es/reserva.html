@@ -124,7 +124,7 @@
     />
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/css/reservation.bundle.min.css?v=20261118-auto-vehicle-1" />
+    <link rel="stylesheet" href="/css/reservation.bundle.min.css?v=20261208-group-quote-1" />
     <noscript>
       <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
@@ -826,6 +826,14 @@
                   <option value="6">6 personas</option>
                   <option value="7">7 personas</option>
                   <option value="8">8 personas</option>
+                  <option value="9">9 personas</option>
+                  <option value="10">10 personas</option>
+                  <option value="11">11 personas</option>
+                  <option value="12">12 personas</option>
+                  <option value="13">13 personas</option>
+                  <option value="14">14 personas</option>
+                  <option value="15">15 personas</option>
+                  <option value="16">16 personas</option>
                 </select>
               </div>
             </div>
@@ -1240,11 +1248,23 @@
                     <option value="6">6 adultos</option>
                     <option value="7">7 adultos</option>
                     <option value="8">8 adultos</option>
+                    <option value="9">9 adultos</option>
+                    <option value="10">10 adultos</option>
+                    <option value="11">11 adultos</option>
+                    <option value="12">12 adultos</option>
+                    <option value="13">13 adultos</option>
+                    <option value="14">14 adultos</option>
+                    <option value="15">15 adultos</option>
+                    <option value="16">16 adultos</option>
                   </select>
+                  <input type="number" id="adminPassengers" class="admin-quantity" min="1" step="1" inputmode="numeric" autocomplete="off" aria-label="Número de adultos (entrada libre)" hidden />
                   <div class="capacity-notice" id="passengerContactHint" role="status" aria-live="polite" hidden>
                     <strong>Un traslado a medida para su grupo</strong>
-                    <p>Para más de 8 pasajeros o maletas grandes, contáctenos para que podamos organizar una solución de vehículo adecuada.</p>
-                    <a href="/es/contacto">Contáctenos para un presupuesto <span aria-hidden="true">&rarr;</span></a>
+                    <p>Para más de 8 pasajeros, su traslado se organiza con varios vehículos y la tarifa es a consultar. Contáctenos.</p>
+                    <div class="quote-actions">
+                      <a class="quote-whatsapp" id="passengerWhatsApp" href="https://wa.me/33767737309" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pedir presupuesto por WhatsApp</a>
+                      <a class="quote-contact" href="/es/contacto">Contáctenos para un presupuesto <span aria-hidden="true">&rarr;</span></a>
+                    </div>
                   </div>
                   <div class="field-error">
                     <i class="fa-solid fa-circle-exclamation"></i> Indique el número de adultos
@@ -1262,7 +1282,15 @@
                     <option value="6">6 niños</option>
                     <option value="7">7 niños</option>
                     <option value="8">8 niños</option>
+                    <option value="9">9 niños</option>
+                    <option value="10">10 niños</option>
+                    <option value="11">11 niños</option>
+                    <option value="12">12 niños</option>
+                    <option value="13">13 niños</option>
+                    <option value="14">14 niños</option>
+                    <option value="15">15 niños</option>
                   </select>
+                  <input type="number" id="adminChildren" class="admin-quantity" min="0" step="1" inputmode="numeric" autocomplete="off" aria-label="Número de niños (entrada libre)" hidden />
                 </div>
                 <div class="form-group" id="fg-luggage">
                   <label for="luggage">Número de maletas *</label>
@@ -1279,11 +1307,15 @@
                     <option value="8">8 maletas</option>
                     <option value="more-than-8">Más de 8 maletas</option>
                   </select>
+                  <input type="number" id="adminLuggage" class="admin-quantity" min="0" step="1" inputmode="numeric" autocomplete="off" aria-label="Número de maletas (entrada libre)" hidden />
                   <p class="suitcase-note">Solo maletas grandes. El equipaje de mano no se cuenta.</p>
                   <div class="capacity-notice" id="luggageContactHint" role="status" aria-live="polite" hidden>
                     <strong>Un traslado a medida para su grupo</strong>
-                    <p>Para más de 8 pasajeros o maletas grandes, contáctenos para que podamos organizar una solución de vehículo adecuada.</p>
-                    <a href="/es/contacto">Contáctenos para un presupuesto <span aria-hidden="true">&rarr;</span></a>
+                    <p id="luggageContactText">Para 7 u 8 pasajeros con 8 o más maletas grandes, le preparamos una tarifa a medida. Contáctenos.</p>
+                    <div class="quote-actions">
+                      <a class="quote-whatsapp" id="luggageWhatsApp" href="https://wa.me/33767737309" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pedir presupuesto por WhatsApp</a>
+                      <a class="quote-contact" href="/es/contacto">Contáctenos para un presupuesto <span aria-hidden="true">&rarr;</span></a>
+                    </div>
                   </div>
                   <div class="field-error">
                     <i class="fa-solid fa-circle-exclamation"></i> Seleccione el número de maletas
@@ -1312,7 +1344,7 @@
                 </div>
                 <details class="vehicle-guidance">
                   <summary>Orientación sobre vehículo y equipaje</summary>
-                  <p>Sedán privado: 1–2 pasajeros y hasta 3 maletas grandes. Van privada: hasta 8 pasajeros, sin contar al chófer, y hasta 8 maletas grandes, sin contar el equipaje de mano. La capacidad depende de la combinación de pasajeros, sillas infantiles y equipaje; no todas las combinaciones caben. Indique el equipaje de mano, los cochecitos y los objetos voluminosos en Peticiones especiales para que podamos confirmar la configuración. Para más de 8 pasajeros, contáctenos para organizar dos vehículos; para más de 8 maletas grandes, contáctenos para una solución de transporte adecuada.</p>
+                  <p>Sedán privado: 1–2 pasajeros y hasta 3 maletas grandes. Van privada: hasta 8 pasajeros, sin contar al chófer, y hasta 8 maletas grandes, sin contar el equipaje de mano. La capacidad depende de la combinación de pasajeros, sillas infantiles y equipaje; no todas las combinaciones caben. Indique el equipaje de mano, los cochecitos y los objetos voluminosos en Peticiones especiales para que podamos confirmar la configuración. Para 7 u 8 pasajeros, las tarifas en línea se aplican con un máximo de 7 maletas grandes; con 8 o más, la tarifa es con presupuesto. Los grupos de más de 8 pasajeros (hasta 16 en la solicitud en línea, más bajo petición) viajan en varios vehículos, con presupuesto. Para más de 8 maletas grandes, contáctenos para una solución de transporte adecuada.</p>
                 </details>
                 <div class="field-error">
                   <i class="fa-solid fa-circle-exclamation"></i> Seleccione un vehículo
@@ -1524,6 +1556,17 @@
               </div>
             </div>
 
+            <!-- ── QUOTE REQUEST: replaces the price, payment and submit steps ── -->
+            <div class="capacity-notice quote-panel" id="quotePanel" hidden>
+              <strong>Un traslado a medida para su grupo</strong>
+              <p id="quotePanelText">Para más de 8 pasajeros, su traslado se organiza con varios vehículos y la tarifa es a consultar. Contáctenos.</p>
+              <div class="quote-actions">
+                <a class="quote-whatsapp" id="quoteWhatsApp" href="https://wa.me/33767737309" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pedir presupuesto por WhatsApp</a>
+                <a class="quote-contact" href="/es/contacto">Contáctenos para un presupuesto <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </div>
+
+            <div id="bookingFinalSteps">
             <!-- ── PAYMENT METHOD ── -->
             <div class="form-section">
               <h3 class="form-section-title">
@@ -1597,6 +1640,7 @@
               <p>✓ Confirme su reserva con el enlace de su correo</p>
               <p>✓ Cambio gratuito hasta 12 h antes de la salida</p>
               <p>✓ Cancelación gratuita hasta 24 h antes de la salida</p>
+            </div>
             </div>
           </form>
         </div>
@@ -1807,7 +1851,7 @@
     <script src="/js/libphonenumber-max.js" defer></script>
     <script src="/js/phone-validation.js" defer></script>
     <script src="/js/phone-input.js?v=20261026-mobile-1" defer></script>
-    <script src="/js/reservation-phone-v2.js?v=20261120-van-threshold4-1" defer></script>
+    <script src="/js/reservation-phone-v2.js?v=20261208-group-quote-1" defer></script>
     <script src="/js/marketing-attribution.js"></script>
   </body>
 </html>

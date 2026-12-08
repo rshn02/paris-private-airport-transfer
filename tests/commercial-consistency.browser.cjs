@@ -37,8 +37,9 @@ test('commercial capacity, form payloads, prefills and all public pages at six w
   await p.goto(base+'/reservation?route=cdg-paris');
   assert.equal(await p.locator('#pickup').inputValue(),'Charles de Gaulle Airport (CDG)');
   for(const [id,v] of [['name','Synthetic Customer'],['email','synthetic@example.test'],['destination','Paris test address'],['date','2027-12-01'],['time','12:00'],['phone-number','+14165550123']])await p.locator('#'+id).fill(v);
+  await p.locator('#cgv').check(); // Terms are hidden once a trip becomes quote-only.
   await p.locator('#passengers').selectOption(String(adults));await p.locator('#child').selectOption(String(kids));
-  await p.locator('#luggage').selectOption(['No bags','1 bag','2 bags','3 bags','4 bags','5+ bags','6','7','8'][suitcases]);await p.locator('#cgv').check();
+  await p.locator('#luggage').selectOption(['No bags','1 bag','2 bags','3 bags','4 bags','5+ bags','6','7','8'][suitcases]);
  }
  for(const [adults,kids,suitcases] of [[8,0,5],[6,2,5],[2,0,2],[2,0,5]]){
   await prepare(adults,kids,suitcases);const before=posts.length;
@@ -53,11 +54,11 @@ test('commercial capacity, form payloads, prefills and all public pages at six w
   await prepare(8,kids);const before=posts.length;
   await p.evaluate(()=>setTripMode(true));await p.locator('#return-date').fill('2027-12-02');await p.locator('#return-time').fill('23:00');
   assert.equal(await p.locator('#summaryRoundtrip').isVisible(),false);assert.equal(await p.locator('#summaryNight').isVisible(),false);
-  assert.match(await p.locator('#summaryTotal').textContent(),/Contact us/);
+  assert.equal(await p.locator('#priceSummary').isVisible(),false);assert.equal(await p.locator('#submitBtn').isVisible(),false);assert.doesNotMatch(await p.locator('#summaryTotal').textContent(),/\d/);
   assert.equal(await p.locator('#submitBtn').isDisabled(),true);
   await p.locator('#bookingForm').evaluate(f=>f.requestSubmit());assert.equal(posts.length,before);
   assert.equal(await p.locator('#passengerContactHint').isVisible(),true);
-  assert.equal(await p.locator('#passengerContactHint a').getAttribute('href'),'/contact');
+  assert.equal(await p.locator('#passengerContactHint a.quote-contact').getAttribute('href'),'/contact');
  }
  await prepare(3,0,0);await p.locator('#vehicle-type').evaluate(e=>{e.value='Premium Sedan';});const before=posts.length;
  await p.locator('#submitBtn').click();assert.equal(posts.length,before);assert.match(await p.locator('#fg-vehicle .field-error').innerText(),/up to 2/);
@@ -72,12 +73,13 @@ test('commercial capacity, form payloads, prefills and all public pages at six w
   assert.equal(posts.length,count+1);assert.equal(posts.at(-1).body.luggage,bags);
   assert.match(posts.at(-1).body.notes,/Two cabin bags/);
  }
- await prepare(8,0,8);let suitcaseCount=posts.length;await p.locator('#submitBtn').click();await p.waitForFunction(()=>!document.querySelector('#submitBtn').disabled);assert.equal(posts.length,suitcaseCount+1);assert.equal(posts.at(-1).body.luggage,8);
+ await prepare(8,0,8);let suitcaseCount=posts.length;assert.equal(await p.locator('#submitBtn').isVisible(),false);await p.locator('#bookingForm').evaluate(f=>f.requestSubmit());assert.equal(posts.length,suitcaseCount);
+ await prepare(8,0,7);await p.locator('#submitBtn').click();await p.waitForFunction(()=>!document.querySelector('#submitBtn').disabled);assert.equal(posts.length,suitcaseCount+1);assert.equal(posts.at(-1).body.luggage,7);
  await prepare(2,0,2);await p.locator('#luggage').selectOption('more-than-8');
- assert.equal(await p.locator('#luggageContactHint').isVisible(),true);assert.equal(await p.locator('#luggageContactHint a').getAttribute('href'),'/contact');
- assert.match(await p.locator('#luggageContactHint').innerText(),/A tailored transfer for your group.*more than 8 passengers or large suitcases.*suitable vehicle solution/s);
+ assert.equal(await p.locator('#luggageContactHint').isVisible(),true);assert.equal(await p.locator('#luggageContactHint a.quote-contact').getAttribute('href'),'/contact');
+ assert.match(await p.locator('#luggageContactHint').innerText(),/A tailored transfer for your group.*more than 8 large suitcases.*suitable vehicle solution/s);
  await p.locator('#vehicle-type').evaluate(e=>{e.value='Luxury Van 7 seats';});
- suitcaseCount=posts.length;assert.equal(await p.locator('#submitBtn').isDisabled(),true);await p.locator('#bookingForm').evaluate(f=>f.requestSubmit());assert.equal(posts.length,suitcaseCount);assert.equal(await p.locator('#summaryTotal').textContent(),'Contact us');assert.equal(await p.locator('#luggageContactHint').isVisible(),true);
+ suitcaseCount=posts.length;assert.equal(await p.locator('#submitBtn').isDisabled(),true);await p.locator('#bookingForm').evaluate(f=>f.requestSubmit());assert.equal(posts.length,suitcaseCount);assert.equal(await p.locator('#summaryTotal').textContent(),'Fare on request');assert.equal(await p.locator('#priceSummary').isVisible(),false);assert.equal(await p.locator('#luggageContactHint').isVisible(),true);
  await prepare(2,0,4);await p.locator('#vehicle-type').evaluate(e=>{e.value='Premium Sedan';});await p.locator('#submitBtn').click();assert.equal(posts.length,suitcaseCount);assert.match(await p.locator('#fg-vehicle .field-error').innerText(),/3 large suitcases/);
  // Existing booking modifications use the same capacity guard and retained API identifier.
  await p.goto(base+'/manage-booking');await p.locator('#refInput').fill('SYNTHETIC');await p.locator('#emailInput').fill('synthetic@example.test');
@@ -86,13 +88,14 @@ test('commercial capacity, form payloads, prefills and all public pages at six w
   await p.locator('#modPassengers').selectOption('8');await p.locator('#modChildren').selectOption(String(kids));
   const count=posts.filter(x=>x.url.endsWith('/modify')).length;
   await p.locator('#modifyForm').evaluate(f=>f.requestSubmit());
-  if(kids){assert.equal(posts.filter(x=>x.url.endsWith('/modify')).length,count);assert.match(await p.locator('#searchError').textContent(),/two vehicles/);}
+  if(kids){assert.equal(posts.filter(x=>x.url.endsWith('/modify')).length,count);assert.match(await p.locator('#searchError').textContent(),/several vehicles/);}
   else {await p.waitForFunction(()=>document.querySelector('#searchError').textContent.includes('success'));assert.equal(posts.filter(x=>x.url.endsWith('/modify')).length,count+1);assert.equal(posts.at(-1).body.vehicle_type,'Luxury Van 7 seats');}
  }
  assert.equal(await p.locator('#legacyLuggageNote').isVisible(),false); // Editing section closed after save.
  for(let bags=0;bags<=8;bags++){
   if(!await p.locator('#modLuggage').isVisible())await p.locator('#modifyBtn').click();
   await p.locator('#modPassengers').selectOption('8');await p.locator('#modChildren').selectOption('0');await p.locator('#modLuggage').selectOption(String(bags));
+  if(bags===8){const count=posts.length;await p.locator('#modifyForm').evaluate(f=>f.requestSubmit());assert.equal(posts.length,count);assert.match(await p.locator('#searchError').textContent(),/7 or 8 passengers with 8 or more/);assert.equal(await p.locator('#manageSummaryTotal').textContent(),'Contact us');await p.locator('#modPassengers').selectOption('6');}
   assert.equal(await p.locator('#manageSummarySuitcases').textContent(),String(bags));
   const count=posts.filter(x=>x.url.endsWith('/modify')).length;
   await p.locator('#modifyForm').evaluate(f=>f.requestSubmit());await p.waitForFunction(()=>document.querySelector('#modifySection').hidden);

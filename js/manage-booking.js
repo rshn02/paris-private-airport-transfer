@@ -12,8 +12,8 @@ const MANAGE_LANG = (() => {
   return lang === "es" || lang === "it" ? lang : "en";
 })();
 const MANAGE_TEXT = {
-  es: {"Pending confirmation": "Pendiente de confirmación", "Confirmed": "Confirmada", "Modified": "Modificada", "Cancelled": "Cancelada", "Completed": "Completada", "Pending": "Pendiente", "Please enter a valid email and booking reference.": "Indique un correo electrónico y una referencia de reserva válidos.", "Searching reservation...": "Buscando la reserva...", "Booking not found.": "Reserva no encontrada.", "Reservation found successfully.": "Reserva encontrada.", "Server error. Please try again.": "Error del servidor. Inténtelo de nuevo.", "Customer": "Cliente", "Email": "Correo electrónico", "Phone": "Teléfono", "Service": "Servicio", "Trip Type": "Tipo de trayecto", "Round Trip": "Ida y vuelta", "One Way": "Solo ida", "Pickup": "Recogida", "Destination": "Destino", "Date": "Fecha", "Time": "Hora", "Return": "Vuelta", "Vehicle": "Vehículo", "Private van (1–8 passengers, excluding the chauffeur)": "Van privada (1–8 pasajeros, sin contar al chófer)", "Passengers": "Pasajeros", "{a} adult(s), {c} child(ren)": "{a} adulto(s), {c} niño(s)", "Suitcases": "Maletas", "Not specified": "No indicado", "Seats": "Sillas", "Baby: {b} · Child: {c}": "Bebé: {b} · Niño: {c}", "Flight": "Vuelo", "Terminal": "Terminal", "Extra luggage vehicle surcharge (included)": "Suplemento de vehículo por equipaje adicional (incluido)", "Total": "Total", "More than 8 passengers require two vehicles. Please contact us.": "Más de 8 pasajeros requieren dos vehículos. Contáctenos.", "More than 8 suitcases need a suitable vehicle solution. Please contact us.": "Más de 8 maletas requieren una solución de vehículo adecuada. Contáctenos.", "{n} passenger — Premium Sedan selected.": "{n} pasajero — Sedán premium seleccionado.", "{n} passengers — Premium Sedan selected.": "{n} pasajeros — Sedán premium seleccionado.", "{n} passengers — Private van selected (up to 8 passengers, excluding the chauffeur).": "{n} pasajeros — Van privada seleccionada (hasta 8 pasajeros, sin contar al chófer).", "Contact us": "Contáctenos", "{n} passenger": "{n} pasajero", "{n} passengers": "{n} pasajeros", "The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability.": "El sedán admite hasta 2 pasajeros. Seleccione una van y compruebe que se adapta al equipaje y a las sillas infantiles.", "Travelling with more than 8 suitcases? Please contact us to arrange a suitable vehicle solution for your group.": "¿Viaja con más de 8 maletas? Contáctenos para organizar una solución de vehículo adecuada para su grupo.", "Please select the number of suitcases.": "Seleccione el número de maletas.", "The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability.": "El sedán admite hasta 3 maletas grandes. Seleccione una van y compruebe que se adapta a los pasajeros, las sillas infantiles y el equipaje.", "Saving...": "Guardando...", "Saving your changes...": "Guardando sus cambios...", "Unable to update your booking.": "No se pudo actualizar su reserva.", "Your booking has been successfully updated.": "Su reserva se ha actualizado correctamente.", "Server error. Please try again later.": "Error del servidor. Inténtelo más tarde.", "Save Changes": "Guardar cambios", "Please load a booking first.": "Primero cargue una reserva.", "Cancelling...": "Cancelando...", "Cancellation failed.": "La cancelación no se ha podido realizar.", "Booking cancelled successfully. Emails have been sent.": "Reserva cancelada correctamente. Se han enviado los correos.", "Yes, Cancel Booking": "Sí, cancelar la reserva"},
-  it: {"Pending confirmation": "In attesa di conferma", "Confirmed": "Confermata", "Modified": "Modificata", "Cancelled": "Annullata", "Completed": "Completata", "Pending": "In attesa", "Please enter a valid email and booking reference.": "Inserisca un indirizzo e-mail e un riferimento di prenotazione validi.", "Searching reservation...": "Ricerca della prenotazione...", "Booking not found.": "Prenotazione non trovata.", "Reservation found successfully.": "Prenotazione trovata.", "Server error. Please try again.": "Errore del server. Riprovi.", "Customer": "Cliente", "Email": "E-mail", "Phone": "Telefono", "Service": "Servizio", "Trip Type": "Tipo di viaggio", "Round Trip": "Andata e ritorno", "One Way": "Solo andata", "Pickup": "Ritiro", "Destination": "Destinazione", "Date": "Data", "Time": "Ora", "Return": "Ritorno", "Vehicle": "Veicolo", "Private van (1–8 passengers, excluding the chauffeur)": "Van privato (1–8 passeggeri, autista escluso)", "Passengers": "Passeggeri", "{a} adult(s), {c} child(ren)": "{a} adulto/i, {c} bambino/i", "Suitcases": "Valigie", "Not specified": "Non indicato", "Seats": "Seggiolini", "Baby: {b} · Child: {c}": "Neonato: {b} · Bambino: {c}", "Flight": "Volo", "Terminal": "Terminal", "Extra luggage vehicle surcharge (included)": "Supplemento veicolo per bagagli extra (incluso)", "Total": "Totale", "More than 8 passengers require two vehicles. Please contact us.": "Più di 8 passeggeri richiedono due veicoli. Ci contatti.", "More than 8 suitcases need a suitable vehicle solution. Please contact us.": "Più di 8 valigie richiedono una soluzione di veicolo adatta. Ci contatti.", "{n} passenger — Premium Sedan selected.": "{n} passeggero — Berlina premium selezionata.", "{n} passengers — Premium Sedan selected.": "{n} passeggeri — Berlina premium selezionata.", "{n} passengers — Private van selected (up to 8 passengers, excluding the chauffeur).": "{n} passeggeri — Van privato selezionato (fino a 8 passeggeri, autista escluso).", "Contact us": "Ci contatti", "{n} passenger": "{n} passeggero", "{n} passengers": "{n} passeggeri", "The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability.": "La berlina accoglie fino a 2 passeggeri. Selezioni un van e verifichi che sia adatto a bagagli e seggiolini per bambini.", "Travelling with more than 8 suitcases? Please contact us to arrange a suitable vehicle solution for your group.": "Viaggia con più di 8 valigie? Ci contatti per organizzare una soluzione di veicolo adatta al Suo gruppo.", "Please select the number of suitcases.": "Selezioni il numero di valigie.", "The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability.": "La berlina accoglie fino a 3 valigie grandi. Selezioni un van e verifichi che sia adatto a passeggeri, seggiolini per bambini e bagagli.", "Saving...": "Salvataggio...", "Saving your changes...": "Salvataggio delle modifiche...", "Unable to update your booking.": "Impossibile aggiornare la prenotazione.", "Your booking has been successfully updated.": "La prenotazione è stata aggiornata correttamente.", "Server error. Please try again later.": "Errore del server. Riprovi più tardi.", "Save Changes": "Salva le modifiche", "Please load a booking first.": "Carichi prima una prenotazione.", "Cancelling...": "Annullamento...", "Cancellation failed.": "L’annullamento non è riuscito.", "Booking cancelled successfully. Emails have been sent.": "Prenotazione annullata correttamente. Le e-mail sono state inviate.", "Yes, Cancel Booking": "Sì, annulla la prenotazione"}
+  es: {"Pending confirmation": "Pendiente de confirmación", "Confirmed": "Confirmada", "Modified": "Modificada", "Cancelled": "Cancelada", "Completed": "Completada", "Pending": "Pendiente", "Please enter a valid email and booking reference.": "Indique un correo electrónico y una referencia de reserva válidos.", "Searching reservation...": "Buscando la reserva...", "Booking not found.": "Reserva no encontrada.", "Reservation found successfully.": "Reserva encontrada.", "Server error. Please try again.": "Error del servidor. Inténtelo de nuevo.", "Customer": "Cliente", "Email": "Correo electrónico", "Phone": "Teléfono", "Service": "Servicio", "Trip Type": "Tipo de trayecto", "Round Trip": "Ida y vuelta", "One Way": "Solo ida", "Pickup": "Recogida", "Destination": "Destino", "Date": "Fecha", "Time": "Hora", "Return": "Vuelta", "Vehicle": "Vehículo", "Private van (1–8 passengers, excluding the chauffeur)": "Van privada (1–8 pasajeros, sin contar al chófer)", "Passengers": "Pasajeros", "{a} adult(s), {c} child(ren)": "{a} adulto(s), {c} niño(s)", "Suitcases": "Maletas", "Not specified": "No indicado", "Seats": "Sillas", "Baby: {b} · Child: {c}": "Bebé: {b} · Niño: {c}", "Flight": "Vuelo", "Terminal": "Terminal", "Extra luggage vehicle surcharge (included)": "Suplemento de vehículo por equipaje adicional (incluido)", "Total": "Total", "Groups of more than 8 passengers travel in several vehicles, on quote. Please contact us.": "Los grupos de más de 8 pasajeros viajan en varios vehículos, con presupuesto. Contáctenos.", "For 7 or 8 passengers with 8 or more large suitcases, we prepare a tailored fare. Please contact us.": "Para 7 u 8 pasajeros con 8 o más maletas grandes, preparamos una tarifa a medida. Contáctenos.", "Vehicles arranged by our team for your group": "Vehículos organizados por nuestro equipo para su grupo", "Your group and luggage arrangement is kept as agreed.": "Se mantiene la organización acordada para su grupo y equipaje.", "{n} passenger — Premium Sedan selected.": "{n} pasajero — Sedán premium seleccionado.", "{n} passengers — Premium Sedan selected.": "{n} pasajeros — Sedán premium seleccionado.", "{n} passengers — Private van selected (up to 8 passengers, excluding the chauffeur).": "{n} pasajeros — Van privada seleccionada (hasta 8 pasajeros, sin contar al chófer).", "Contact us": "Contáctenos", "{n} passenger": "{n} pasajero", "{n} passengers": "{n} pasajeros", "The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability.": "El sedán admite hasta 2 pasajeros. Seleccione una van y compruebe que se adapta al equipaje y a las sillas infantiles.", "Travelling with more than 8 suitcases? Please contact us to arrange a suitable vehicle solution for your group.": "¿Viaja con más de 8 maletas? Contáctenos para organizar una solución de vehículo adecuada para su grupo.", "Please select the number of suitcases.": "Seleccione el número de maletas.", "The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability.": "El sedán admite hasta 3 maletas grandes. Seleccione una van y compruebe que se adapta a los pasajeros, las sillas infantiles y el equipaje.", "Saving...": "Guardando...", "Saving your changes...": "Guardando sus cambios...", "Unable to update your booking.": "No se pudo actualizar su reserva.", "Your booking has been successfully updated.": "Su reserva se ha actualizado correctamente.", "Server error. Please try again later.": "Error del servidor. Inténtelo más tarde.", "Save Changes": "Guardar cambios", "Please load a booking first.": "Primero cargue una reserva.", "Cancelling...": "Cancelando...", "Cancellation failed.": "La cancelación no se ha podido realizar.", "Booking cancelled successfully. Emails have been sent.": "Reserva cancelada correctamente. Se han enviado los correos.", "Yes, Cancel Booking": "Sí, cancelar la reserva"},
+  it: {"Pending confirmation": "In attesa di conferma", "Confirmed": "Confermata", "Modified": "Modificata", "Cancelled": "Annullata", "Completed": "Completata", "Pending": "In attesa", "Please enter a valid email and booking reference.": "Inserisca un indirizzo e-mail e un riferimento di prenotazione validi.", "Searching reservation...": "Ricerca della prenotazione...", "Booking not found.": "Prenotazione non trovata.", "Reservation found successfully.": "Prenotazione trovata.", "Server error. Please try again.": "Errore del server. Riprovi.", "Customer": "Cliente", "Email": "E-mail", "Phone": "Telefono", "Service": "Servizio", "Trip Type": "Tipo di viaggio", "Round Trip": "Andata e ritorno", "One Way": "Solo andata", "Pickup": "Ritiro", "Destination": "Destinazione", "Date": "Data", "Time": "Ora", "Return": "Ritorno", "Vehicle": "Veicolo", "Private van (1–8 passengers, excluding the chauffeur)": "Van privato (1–8 passeggeri, autista escluso)", "Passengers": "Passeggeri", "{a} adult(s), {c} child(ren)": "{a} adulto/i, {c} bambino/i", "Suitcases": "Valigie", "Not specified": "Non indicato", "Seats": "Seggiolini", "Baby: {b} · Child: {c}": "Neonato: {b} · Bambino: {c}", "Flight": "Volo", "Terminal": "Terminal", "Extra luggage vehicle surcharge (included)": "Supplemento veicolo per bagagli extra (incluso)", "Total": "Totale", "Groups of more than 8 passengers travel in several vehicles, on quote. Please contact us.": "I gruppi di più di 8 passeggeri viaggiano in più veicoli, su preventivo. Ci contatti.", "For 7 or 8 passengers with 8 or more large suitcases, we prepare a tailored fare. Please contact us.": "Per 7 o 8 passeggeri con 8 o più valigie grandi, prepariamo una tariffa su misura. Ci contatti.", "Vehicles arranged by our team for your group": "Veicoli organizzati dal nostro team per il Suo gruppo", "Your group and luggage arrangement is kept as agreed.": "L’organizzazione concordata per il Suo gruppo e i bagagli resta invariata.", "{n} passenger — Premium Sedan selected.": "{n} passeggero — Berlina premium selezionata.", "{n} passengers — Premium Sedan selected.": "{n} passeggeri — Berlina premium selezionata.", "{n} passengers — Private van selected (up to 8 passengers, excluding the chauffeur).": "{n} passeggeri — Van privato selezionato (fino a 8 passeggeri, autista escluso).", "Contact us": "Ci contatti", "{n} passenger": "{n} passeggero", "{n} passengers": "{n} passeggeri", "The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability.": "La berlina accoglie fino a 2 passeggeri. Selezioni un van e verifichi che sia adatto a bagagli e seggiolini per bambini.", "Travelling with more than 8 suitcases? Please contact us to arrange a suitable vehicle solution for your group.": "Viaggia con più di 8 valigie? Ci contatti per organizzare una soluzione di veicolo adatta al Suo gruppo.", "Please select the number of suitcases.": "Selezioni il numero di valigie.", "The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability.": "La berlina accoglie fino a 3 valigie grandi. Selezioni un van e verifichi che sia adatto a passeggeri, seggiolini per bambini e bagagli.", "Saving...": "Salvataggio...", "Saving your changes...": "Salvataggio delle modifiche...", "Unable to update your booking.": "Impossibile aggiornare la prenotazione.", "Your booking has been successfully updated.": "La prenotazione è stata aggiornata correttamente.", "Server error. Please try again later.": "Errore del server. Riprovi più tardi.", "Save Changes": "Salva le modifiche", "Please load a booking first.": "Carichi prima una prenotazione.", "Cancelling...": "Annullamento...", "Cancellation failed.": "L’annullamento non è riuscito.", "Booking cancelled successfully. Emails have been sent.": "Prenotazione annullata correttamente. Le e-mail sono state inviate.", "Yes, Cancel Booking": "Sì, annulla la prenotazione"}
 };
 function mbT(text, vars = {}) {
   let out = MANAGE_TEXT[MANAGE_LANG]?.[text] || text;
@@ -162,7 +162,7 @@ function renderBooking(booking) {
           ? `${booking.return_date || "-"} ${booking.return_time || ""}`
           : "-"
       }</div>
-      <div class="booking-item"><span>${mbT("Vehicle")}</span>${booking.vehicle_type === "Luxury Van 7 seats" ? mbT("Private van (1–8 passengers, excluding the chauffeur)") : (booking.vehicle_type || "-")}</div>
+      <div class="booking-item"><span>${mbT("Vehicle")}</span>${(Number(booking.passengers) || 0) + (Number(booking.children) || 0) > 8 || Number(booking.luggage) > 8 ? mbT("Vehicles arranged by our team for your group") : booking.vehicle_type === "Luxury Van 7 seats" ? mbT("Private van (1–8 passengers, excluding the chauffeur)") : (booking.vehicle_type || "-")}</div>
       <div class="booking-item"><span>${mbT("Passengers")}</span>${mbT("{a} adult(s), {c} child(ren)", { a: booking.passengers || "0", c: booking.children || "0" })}</div>
       <div class="booking-item"><span>${mbT("Suitcases")}</span>${booking.luggage ?? mbT("Not specified")}</div>
       <div class="booking-item"><span>${mbT("Seats")}</span>${mbT("Baby: {b} · Child: {c}", { b: booking.baby_seats || "0", c: booking.child_seats || "0" })}</div>
@@ -190,9 +190,42 @@ function readManageSuitcases() {
   return /^\d+$/.test(value) && Number.isSafeInteger(Number(value)) ? Number(value) : NaN;
 }
 
+// Same rule as the reservation form. A booking keeps the quantities it was accepted
+// with: those agreed with our team, or those booked online within the 8/8 limits.
+function manageCapacity() {
+  const adults = Number(getValue("modPassengers")) || 0;
+  const children = Number(getValue("modChildren")) || 0;
+  const total = adults + children;
+  const suitcases = readManageSuitcases();
+  const quoteRequired = total > 8 || suitcases > 8 || (total >= 7 && suitcases >= 8);
+  const unchanged = Boolean(currentBooking)
+    && adults === (Number(currentBooking.passengers) || 0)
+    && children === (Number(currentBooking.children) || 0)
+    && suitcases === Number(currentBooking.luggage);
+  const accepted = quoteRequired && unchanged
+    && (Boolean(currentBooking.has_agreed_total) || (total <= 8 && suitcases <= 8));
+  return { total, suitcases, accepted, needsContact: quoteRequired && !accepted };
+}
+
+function manageQuoteMessage(total, suitcases) {
+  if (total > 8) return mbT("Groups of more than 8 passengers travel in several vehicles, on quote. Please contact us.");
+  if (total >= 7 && suitcases >= 8) return mbT("For 7 or 8 passengers with 8 or more large suitcases, we prepare a tailored fare. Please contact us.");
+  return mbT("Travelling with more than 8 suitcases? Please contact us to arrange a suitable vehicle solution for your group.");
+}
+
 function updateManageLuggageHint() {
   const hint = document.getElementById("manageLuggageContactHint");
-  if (hint) hint.hidden = !(readManageSuitcases() > 8);
+  const { suitcases, needsContact } = manageCapacity();
+  if (hint) hint.hidden = !(needsContact && suitcases >= 8);
+}
+
+// Quantities agreed with our team may exceed the standard choices: show them exactly.
+function setQuantity(id, value) {
+  const select = document.getElementById(id);
+  if (select?.options && Number(value) > 8 && ![...select.options].some(option => option.value === String(value))) {
+    select.add(new Option(String(value), String(value)));
+  }
+  setValue(id, value);
 }
 
 // Prefill the editable form with the latest stored booking values.
@@ -209,9 +242,10 @@ function fillModifyForm(booking) {
 
   setValue("modVehicle", booking.vehicle_type || "");
 
-  setValue("modPassengers", booking.passengers || "");
-  setValue("modChildren", booking.children || "0");
-  setValue("modLuggage", Number(booking.luggage) > 8 ? "more-than-8" : (booking.luggage ?? ""));
+  setQuantity("modPassengers", booking.passengers || "");
+  setQuantity("modChildren", booking.children || "0");
+  if (Number(booking.luggage) > 8 && !booking.has_agreed_total) setValue("modLuggage", "more-than-8");
+  else setQuantity("modLuggage", booking.luggage ?? "");
   const legacyNote = document.getElementById("legacyLuggageNote");
   if (legacyNote) legacyNote.hidden = Number(booking.luggage) !== 5;
   updateManageLuggageHint();
@@ -275,6 +309,12 @@ function calculateManagePrice() {
     result.total = Number(currentBooking.price || 0);
     result.vehicleSurcharge = Number(currentBooking.luggage_vehicle_surcharge) === 5 ? 5 : 0;
     result.night = Number(currentBooking.night_surcharge || 0);
+    // An agreed total is all-inclusive: the grid fare behind it is not part of the offer.
+    if (currentBooking.has_agreed_total) {
+      result.base = result.total;
+      result.night = 0;
+      result.roundtrip = false;
+    }
   }
 
   manageState.estimatedBase = result.base;
@@ -287,10 +327,7 @@ function calculateManagePrice() {
 
 // Match the vehicle suggestion logic used on the reservation page.
 function autoSelectManageVehicle() {
-  const adults = Number(getValue("modPassengers")) || 0;
-  const children = Number(getValue("modChildren")) || 0;
-  const total = adults + children;
-  const suitcases = readManageSuitcases();
+  const { total, suitcases, accepted, needsContact } = manageCapacity();
   updateManageLuggageHint();
   const vehicleEl = document.getElementById("modVehicle");
   const hintEl = document.getElementById("modVehicleHint");
@@ -303,12 +340,12 @@ function autoSelectManageVehicle() {
     return;
   }
 
-  if (total > 8) {
+  if (needsContact) {
     vehicleEl.value = "";
-    if (hintText) hintText.textContent = mbT("More than 8 passengers require two vehicles. Please contact us.");
-  } else if (suitcases > 8) {
-    vehicleEl.value = "";
-    if (hintText) hintText.textContent = mbT("More than 8 suitcases need a suitable vehicle solution. Please contact us.");
+    if (hintText) hintText.textContent = manageQuoteMessage(total, suitcases);
+  } else if (accepted) {
+    vehicleEl.value = currentBooking.vehicle_type || "Luxury Van 7 seats";
+    if (hintText) hintText.textContent = mbT("Your group and luggage arrangement is kept as agreed.");
   } else if (total <= 2 && (!Number.isFinite(suitcases) || suitcases <= 3)) {
     vehicleEl.value = "Premium Sedan";
     if (hintText) hintText.textContent = mbT(total > 1 ? "{n} passengers — Premium Sedan selected." : "{n} passenger — Premium Sedan selected.", { n: total });
@@ -334,13 +371,11 @@ function updateManagePriceSummary() {
   const nightVal = document.getElementById("manageSummaryNight");
   const feeRow = document.getElementById("manageSummaryLuggageFeeRow");
   if (feeRow) feeRow.style.display = manageState.estimatedVehicleSurcharge > 0 ? "flex" : "none";
-  const totalPassengers = (Number(getValue("modPassengers")) || 0) + (Number(getValue("modChildren")) || 0);
-  const suitcases = readManageSuitcases();
-  const needsContact = totalPassengers > 8 || suitcases > 8;
+  const { total: totalPassengers, suitcases, needsContact } = manageCapacity();
   const suitcaseRow = document.getElementById("manageSummarySuitcasesRow");
   const suitcaseValue = document.getElementById("manageSummarySuitcases");
   if (suitcaseRow) suitcaseRow.style.display = Number.isFinite(suitcases) ? "flex" : "none";
-  if (suitcaseValue) suitcaseValue.textContent = suitcases > 8 ? mbT("Contact us") : String(suitcases);
+  if (suitcaseValue) suitcaseValue.textContent = needsContact && suitcases > 8 ? mbT("Contact us") : String(suitcases);
 
   if (feeRow && needsContact) feeRow.style.display = "none";
   if (baseEl) baseEl.textContent = needsContact ? mbT("Contact us") : formatPrice(manageState.estimatedBase);
@@ -351,7 +386,7 @@ function updateManagePriceSummary() {
     passengersVal.textContent = mbT(totalPassengers > 1 ? "{n} passengers" : "{n} passenger", { n: totalPassengers });
   }
 
-  if (roundRow) roundRow.style.display = !needsContact && manageState.isRoundTrip ? "flex" : "none";
+  if (roundRow) roundRow.style.display = !needsContact && manageState.isRoundTrip && manageState.estimatedRoundtrip > 0 ? "flex" : "none";
   if (roundVal) roundVal.textContent = formatPrice(manageState.estimatedRoundtrip);
 
   if (nightRow) nightRow.style.display = !needsContact && manageState.isNight ? "flex" : "none";
@@ -367,9 +402,9 @@ async function saveModification(e) {
     return;
   }
 
-  const people = (Number(getValue("modPassengers")) || 0) + (Number(getValue("modChildren")) || 0);
-  if (people > 8) {
-    showMessage('Travelling with more than 8 passengers? Please contact us to arrange transportation with two vehicles.', "error");
+  const { total: people, suitcases, needsContact } = manageCapacity();
+  if (needsContact && people > 8) {
+    showMessage(manageQuoteMessage(people, suitcases), "error");
     return;
   }
   if (people > 2 && getValue("modVehicle") === "Premium Sedan") {
@@ -377,12 +412,9 @@ async function saveModification(e) {
     return;
   }
 
-  const suitcases = readManageSuitcases();
   updateManageLuggageHint();
-  if (!Number.isFinite(suitcases) || suitcases > 8) {
-    showMessage(suitcases > 8
-      ? mbT("Travelling with more than 8 suitcases? Please contact us to arrange a suitable vehicle solution for your group.")
-      : mbT("Please select the number of suitcases."), "error");
+  if (!Number.isFinite(suitcases) || needsContact) {
+    showMessage(needsContact ? manageQuoteMessage(people, suitcases) : mbT("Please select the number of suitcases."), "error");
     document.getElementById("modLuggage")?.focus();
     return;
   }

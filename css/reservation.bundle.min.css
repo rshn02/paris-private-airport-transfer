@@ -22,3 +22,14 @@
 .capacity-notice p { margin: 0.35rem 0 0.5rem; font-size: 0.8rem; line-height: 1.5; }
 .capacity-notice a { display: inline-block; font-size: 0.8rem; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 #submitBtn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* Trips quoted by the team replace the price and submit steps. */
+#priceSummary[hidden], #bookingFinalSteps[hidden], #submitBtn[hidden], .admin-quantity[hidden], .form-group select[hidden] { display: none !important; }
+.quote-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
+.capacity-notice .quote-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 44px; padding: 0.6rem 1rem; border-radius: 8px; text-align: center; text-decoration: none; }
+.capacity-notice .quote-whatsapp { background: #0b6b5d; color: #fff; }
+.capacity-notice .quote-whatsapp i { color: #fff; }
+.capacity-notice .quote-contact { border: 1px solid var(--primary); color: var(--primary); }
+.quote-panel { margin: 0 0 2rem; padding: 1.5rem; }
+.quote-panel strong { font-size: 1.1rem; }
+.quote-panel p { font-size: 0.95rem; }
