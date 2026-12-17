@@ -28,7 +28,7 @@ test('public build excludes unlisted and stale internal files without deleting s
 });
 
 test('public build rejects traversal, internal extensions and duplicate paths', t => {
-  for (const files of [['../outside.html'], ['/index.html'], ['docs/report.html'], ['config.php'], ['database.sql'], ['preview.html'], ['index.html', 'index.html']]) {
+  for (const files of [['../outside.html'], ['/index.html'], ['docs/report.html'], ['config.php'], ['database.sql'], ['preview.html'], ['notes.txt'], ['ABCDEF0123456789ABCDEF0123456789.txt'], ['index.html', 'index.html']]) {
     assert.throws(() => buildPublicSite(fixture(t, files)));
   }
 });
