@@ -8406,3 +8406,39 @@ textarea {
     line-height: 1.35;
   }
 }
+
+/* Company identification line in the footer (SIRET, VTC registration) */
+.footer-section p.footer-legal {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+/* About page */
+.about-section { padding: 4rem 0; }
+.about-section .container { max-width: 900px; }
+.about-section h2 { margin: 2.5rem 0 1rem; }
+.about-section p, .about-section li { line-height: 1.7; }
+.about-section ul { padding-left: 1.25rem; }
+.about-facts { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: 0.5rem 1.5rem; margin: 1rem 0 0; }
+.about-facts dt { font-weight: 600; }
+.about-facts dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .about-facts { grid-template-columns: 1fr; gap: 0.15rem; }
+  .about-facts dd { margin-bottom: 0.75rem; }
+}
+
+/* The CDG comparison table is reused on the Orly and Beauvais pages */
+.orly-paris-page .cdg-paris-compare-section,
+.beauvais-paris-page .cdg-paris-compare-section,
+#orly-paris-compare,
+#beauvais-paris-compare {
+  --cdg-paris-navy: #162633;
+  --cdg-paris-mist: #edf3f5;
+}
+
+.about-section a { color: var(--accent); text-decoration: underline; }
+.about-section .btn-primary { text-decoration: none; }
+.about-section .about-facts + p,
+.about-section ul + p { margin-top: 1.25rem; }
+.about-section .normandy-actions { margin-top: 2.5rem; }
