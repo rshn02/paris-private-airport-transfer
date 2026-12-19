@@ -95,6 +95,9 @@
             "email": "parisprivateairporttransfer@gmail.com",
             "address": {
               "@type": "PostalAddress",
+              "addressLocality": "Saint-Leu-d'Esserent",
+              "postalCode": "60340",
+              "addressRegion": "Hauts-de-France",
               "addressCountry": "FR"
             },
             "description": "Private airport transfers between Paris, CDG, Orly and Beauvais, Disneyland Paris transfers, hourly chauffeur bookings and long-distance journeys.",
@@ -204,7 +207,36 @@
               "https://www.instagram.com/parisprivateairporttransfer/",
               "http://www.tiktok.com/@parisprivatetransfer"
             ],
-            "@id": "https://www.parisprivateairporttransfer.com/#business"
+            "@id": "https://www.parisprivateairporttransfer.com/#business",
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ],
+              "opens": "00:00",
+              "closes": "23:59"
+            },
+            "priceRange": "€75–€180",
+            "currenciesAccepted": "EUR",
+            "paymentAccepted": "Cash, Credit Card",
+            "identifier": [
+              {
+                "@type": "PropertyValue",
+                "propertyID": "SIRET",
+                "value": "82204384000013"
+              },
+              {
+                "@type": "PropertyValue",
+                "propertyID": "Registre VTC",
+                "value": "EVTC060166519"
+              }
+            ]
           },
           {
             "@type": "WebSite",
@@ -229,6 +261,76 @@
             "about": {
               "@id": "https://www.parisprivateairporttransfer.com/#business"
             }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://www.parisprivateairporttransfer.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How much does a private airport transfer in Paris cost?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Prices are fixed per vehicle and shown before you confirm. Charles de Gaulle (CDG) to Paris costs from €80 for 1–2 passengers to €130 for 8 passengers. Orly to Paris costs from €75 to €120, and Beauvais to Paris from €160 to €180. Tolls and fuel are included. Pickups between 22:00 and 06:00 add €10."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the price per person or per vehicle?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The price is for the whole vehicle, not per person. Children count as passengers. The same fares apply in both directions between Paris and the airport."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How many passengers and suitcases can you take?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A premium sedan carries 1–2 passengers and a Mercedes V-Class van carries up to 8 passengers, excluding the chauffeur. For 7 and 8 passengers, fares apply with 7 large suitcases or fewer; beyond that, on quote. Groups of more than 8 travel in several vehicles, on quote."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are baby seats and child seats free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Baby seats and child seats are free on request. Add them to your booking so the right seats are fitted before pickup."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How will I find my chauffeur at the airport?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Your chauffeur meets you at the agreed airport pickup point with a name sign. Add your flight number when booking so we can prepare your pickup around your arrival time."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I pay for my transfer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You pay your chauffeur by cash or card at the end of the journey. The price shown in the booking form is the price you pay, including tolls and fuel."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I book and confirm a transfer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose your route, date and pickup time in the booking form, then add your destination, flight details, passengers and luggage. After you submit, open the link in your confirmation email to confirm. Your booking request is not final until you confirm it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who operates Paris Private Airport Transfer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Paris Private Airport Transfer is a private chauffeur (VTC) company registered in France and based in Saint-Leu-d'Esserent, north of Paris. SIRET 822 043 840 00013, VTC registration EVTC060166519. The service is available 24/7."
+                }
+              }
+            ]
           }
         ]
       }
@@ -638,6 +740,97 @@
         </div>
       </section>
 
+      <section class="faq-section" id="faq">
+        <div class="container">
+          <div class="section-header">
+            <h2>Paris Airport Transfer FAQ</h2>
+            <p>Quick answers about prices, vehicles and booking.</p>
+          </div>
+          <div class="normandy-faq">
+            <article class="normandy-faq-item">
+              <h3>
+                <button type="button" aria-expanded="false" aria-controls="home-faq-1">
+                  <span>How much does a private airport transfer in Paris cost?</span><i class="fa-solid fa-plus" aria-hidden="true"></i>
+                </button>
+              </h3>
+              <div class="normandy-faq-answer" id="home-faq-1">
+                <p>Prices are fixed per vehicle and shown before you confirm. Charles de Gaulle (CDG) to Paris costs from €80 for 1–2 passengers to €130 for 8 passengers. Orly to Paris costs from €75 to €120, and Beauvais to Paris from €160 to €180. Tolls and fuel are included. Pickups between 22:00 and 06:00 add €10.</p>
+              </div>
+            </article>
+            <article class="normandy-faq-item">
+              <h3>
+                <button type="button" aria-expanded="false" aria-controls="home-faq-2">
+                  <span>Is the price per person or per vehicle?</span><i class="fa-solid fa-plus" aria-hidden="true"></i>
+                </button>
+              </h3>
+              <div class="normandy-faq-answer" id="home-faq-2">
+                <p>The price is for the whole vehicle, not per person. Children count as passengers. The same fares apply in both directions between Paris and the airport.</p>
+              </div>
+            </article>
+            <article class="normandy-faq-item">
+              <h3>
+                <button type="button" aria-expanded="false" aria-controls="home-faq-3">
+                  <span>How many passengers and suitcases can you take?</span><i class="fa-solid fa-plus" aria-hidden="true"></i>
+                </button>
+              </h3>
+              <div class="normandy-faq-answer" id="home-faq-3">
+                <p>A premium sedan carries 1–2 passengers and a Mercedes V-Class van carries up to 8 passengers, excluding the chauffeur. For 7 and 8 passengers, fares apply with 7 large suitcases or fewer; beyond that, on quote. Groups of more than 8 travel in several vehicles, on quote.</p>
+              </div>
+            </article>
+            <article class="normandy-faq-item">
+              <h3>
+                <button type="button" aria-expanded="false" aria-controls="home-faq-4">
+                  <span>Are baby seats and child seats free?</span><i class="fa-solid fa-plus" aria-hidden="true"></i>
+                </button>
+              </h3>
+              <div class="normandy-faq-answer" id="home-faq-4">
+                <p>Yes. Baby seats and child seats are free on request. Add them to your booking so the right seats are fitted before pickup.</p>
+              </div>
+            </article>
+            <article class="normandy-faq-item">
+              <h3>
+                <button type="button" aria-expanded="false" aria-controls="home-faq-5">
+                  <span>How will I find my chauffeur at the airport?</span><i class="fa-solid fa-plus" aria-hidden="true"></i>
+                </button>
+              </h3>
+              <div class="normandy-faq-answer" id="home-faq-5">
+                <p>Your chauffeur meets you at the agreed airport pickup point with a name sign. Add your flight number when booking so we can prepare your pickup around your arrival time.</p>
+              </div>
+            </article>
+            <article class="normandy-faq-item">
+              <h3>
+                <button type="button" aria-expanded="false" aria-controls="home-faq-6">
+                  <span>How do I pay for my transfer?</span><i class="fa-solid fa-plus" aria-hidden="true"></i>
+                </button>
+              </h3>
+              <div class="normandy-faq-answer" id="home-faq-6">
+                <p>You pay your chauffeur by cash or card at the end of the journey. The price shown in the booking form is the price you pay, including tolls and fuel.</p>
+              </div>
+            </article>
+            <article class="normandy-faq-item">
+              <h3>
+                <button type="button" aria-expanded="false" aria-controls="home-faq-7">
+                  <span>How do I book and confirm a transfer?</span><i class="fa-solid fa-plus" aria-hidden="true"></i>
+                </button>
+              </h3>
+              <div class="normandy-faq-answer" id="home-faq-7">
+                <p>Choose your route, date and pickup time in the booking form, then add your destination, flight details, passengers and luggage. After you submit, open the link in your confirmation email to confirm. Your booking request is not final until you confirm it.</p>
+              </div>
+            </article>
+            <article class="normandy-faq-item">
+              <h3>
+                <button type="button" aria-expanded="false" aria-controls="home-faq-8">
+                  <span>Who operates Paris Private Airport Transfer?</span><i class="fa-solid fa-plus" aria-hidden="true"></i>
+                </button>
+              </h3>
+              <div class="normandy-faq-answer" id="home-faq-8">
+                <p>Paris Private Airport Transfer is a private chauffeur (VTC) company registered in France and based in Saint-Leu-d'Esserent, north of Paris. SIRET 822 043 840 00013, VTC registration EVTC060166519. The service is available 24/7.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- CTA -->
       <section class="cta-section">
         <div class="container">
@@ -672,6 +865,8 @@
             </p>
 
             <p style="margin-top: 1rem">Service available 24/7</p>
+
+            <p class="footer-legal">SIRET 822 043 840 00013 · VTC registration EVTC060166519 · Saint-Leu-d'Esserent, France</p>
           </div>
 
           <!-- Footer Services -->
@@ -693,7 +888,7 @@
           <div class="footer-section">
             <h3>Information</h3>
 
-            <a href="/contact">Contact</a>
+            <a href="/about">About us</a><a href="/contact">Contact</a>
 
             <a href="/pages/cgv"> Terms and Conditions </a>
 
@@ -809,6 +1004,19 @@
 
     <!-- JS -->
     <script src="js/main.js?v=20261204-1"></script>
+    <script>
+      document.querySelectorAll(".normandy-faq-item").forEach(function (item) {
+        var button = item.querySelector("button");
+        var answer = item.querySelector(".normandy-faq-answer");
+        answer.hidden = true;
+        button.addEventListener("click", function () {
+          var open = button.getAttribute("aria-expanded") === "true";
+          button.setAttribute("aria-expanded", String(!open));
+          answer.hidden = open;
+          item.classList.toggle("is-open", !open);
+        });
+      });
+    </script>
     <script src="js/marketing-attribution.js"></script>
   </body>
 </html>

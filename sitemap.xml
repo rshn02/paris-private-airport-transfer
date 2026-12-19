@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.parisprivateairporttransfer.com/</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -17,6 +17,12 @@
     <lastmod>2026-09-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.parisprivateairporttransfer.com/about</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parisprivateairporttransfer.com/contact</loc>
@@ -86,13 +92,13 @@
   </url>
   <url>
     <loc>https://www.parisprivateairporttransfer.com/orly-to-paris</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.parisprivateairporttransfer.com/beauvais-to-paris</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -173,13 +179,13 @@
   </url>
   <url>
     <loc>https://www.parisprivateairporttransfer.com/es/traslado-aeropuerto-orly-paris</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.parisprivateairporttransfer.com/es/traslado-aeropuerto-beauvais-paris</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -209,7 +215,7 @@
   </url>
   <url>
     <loc>https://www.parisprivateairporttransfer.com/es</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -283,6 +289,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.parisprivateairporttransfer.com/es/sobre-nosotros</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.parisprivateairporttransfer.com/es/contacto</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -332,7 +344,7 @@
   </url>
   <url>
     <loc>https://www.parisprivateairporttransfer.com/it</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -344,13 +356,13 @@
   </url>
   <url>
     <loc>https://www.parisprivateairporttransfer.com/it/transfer-aeroporto-orly-parigi</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.parisprivateairporttransfer.com/it/transfer-aeroporto-beauvais-parigi</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -446,6 +458,12 @@
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.parisprivateairporttransfer.com/it/chi-siamo</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parisprivateairporttransfer.com/it/contatti</loc>
