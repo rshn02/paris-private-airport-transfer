@@ -8450,3 +8450,24 @@ textarea {
 .about-section .about-facts + p,
 .about-section ul + p { margin-top: 1.25rem; }
 .about-section .normandy-actions { margin-top: 2.5rem; }
+
+/* Quick answers (prices and journey times) on the airport and Disneyland hubs */
+.quick-answers-section {
+  --cdg-paris-navy: #162633;
+  padding: 3.5rem 0 2.5rem;
+  background: var(--white);
+}
+.quick-answers-section .cdg-paris-table a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.quick-answers-note {
+  max-width: 960px;
+  margin: 0 auto;
+  color: var(--text-light);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+@media (max-width: 768px) {
+  .quick-answers-section { padding: 2.5rem 0 2rem; }
+  .quick-answers-section .cdg-paris-table th,
+  .quick-answers-section .cdg-paris-table td { padding: 0.55rem 0.45rem; font-size: 0.82rem; }
+  .quick-answers-section .cdg-paris-table tbody th { white-space: normal; }
+}

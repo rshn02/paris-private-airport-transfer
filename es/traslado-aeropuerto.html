@@ -175,6 +175,63 @@
   ]
 }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": "https://www.parisprivateairporttransfer.com/es/traslado-aeropuerto#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cuánto cuesta un traslado privado del aeropuerto a París?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Desde 80 € desde CDG, 75 € desde Orly y 160 € desde Beauvais para 1–2 pasajeros, y hasta 130 €, 120 € y 180 € para 8 pasajeros. El precio es por vehículo, con peajes y combustible incluidos. Las recogidas entre las 22:00 y las 06:00 tienen un suplemento de 10 €."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuánto dura el trayecto hasta París?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Normalmente 45–60 minutos desde CDG, 30–45 minutos desde Orly y de 1 h 15 a 1 h 30 desde Beauvais, según el tráfico y su dirección en París."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué ocurre si mi vuelo se retrasa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Indique su número de vuelo al reservar: seguimos su vuelo y ajustamos la hora de recogida a su llegada real."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Dónde me espera mi chófer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En la sala de llegadas, con un cartel con su nombre. Su chófer le ayuda con el equipaje hasta el vehículo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuántos pasajeros y maletas caben?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Un sedán premium para 1–2 pasajeros y una Mercedes Clase V para hasta 8 pasajeros, sin contar al chófer. Para 7 y 8 pasajeros, las tarifas se aplican con 7 maletas grandes o menos. Los grupos más grandes viajan en varios vehículos, bajo presupuesto."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo reservo y pago?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Reserve en línea en nuestra página de reserva y confirme con el enlace del correo que le enviamos. Paga a su chófer en efectivo o con tarjeta. Las mismas tarifas se aplican de París al aeropuerto."
+            }
+          }
+        ]
+      }
+    </script>
     <link rel="stylesheet" href="/css/header-logo.css" />
     <link rel="stylesheet" href="/css/consent.css" />
     <script src="/js/consent.js"></script>
@@ -309,9 +366,28 @@
         <div class="container">
           <p class="normandy-eyebrow">Traslados privados al aeropuerto</p>
           <h1>Elija su traslado al aeropuerto de París</h1>
-          <p>
-            Servicio de chófer privado premium desde y hacia los aeropuertos Charles de Gaulle, Orly y Beauvais.
-          </p>
+          <p>Chófer privado desde y hacia Charles de Gaulle (CDG), Orly y Beauvais. Precio fijo por vehículo hasta París: desde 80 € desde CDG, 75 € desde Orly y 160 € desde Beauvais.</p>
+        </div>
+      </section>
+
+      <section class="quick-answers-section" aria-labelledby="airport-quick-answers-title">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="airport-quick-answers-title">Precios y duración de los traslados al aeropuerto de París</h2>
+            <p>Una tarifa fija para todo el vehículo, igual en ambos sentidos.</p>
+          </div>
+          <div class="cdg-paris-table-wrap">
+            <table class="cdg-paris-table">
+              <caption>Tarifas de ida hasta el centro de París, por vehículo</caption>
+              <thead><tr><th scope="col">Aeropuerto</th><th scope="col">Duración</th><th scope="col">1–2 pasajeros</th><th scope="col">8 pasajeros</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><a href="/es/traslado-aeropuerto-cdg-paris">Charles de Gaulle (CDG)</a></th><td>Normalmente 45–60 minutos</td><td class="cdg-paris-price">80 €</td><td class="cdg-paris-price">130 €</td></tr>
+                <tr><th scope="row"><a href="/es/traslado-aeropuerto-orly-paris">Orly (ORY)</a></th><td>Normalmente 30–45 minutos</td><td class="cdg-paris-price">75 €</td><td class="cdg-paris-price">120 €</td></tr>
+                <tr><th scope="row"><a href="/es/traslado-aeropuerto-beauvais-paris">Beauvais (BVA)</a></th><td>Normalmente 1&nbsp;h&nbsp;15 – 1&nbsp;h&nbsp;30</td><td class="cdg-paris-price">160 €</td><td class="cdg-paris-price">180 €</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="quick-answers-note">Peajes y combustible incluidos. Las recogidas entre las 22:00 y las 06:00 tienen un suplemento de 10 €. Los asientos para bebés y las sillas infantiles son gratuitos.</p>
         </div>
       </section>
 
@@ -616,7 +692,7 @@
         </div>
       </section>
 
-      <section class="faq-section">
+      <section class="faq-section" id="faq">
         <div class="container">
           <div class="section-header">
             <h2>Preguntas frecuentes sobre traslados al aeropuerto</h2>
@@ -624,40 +700,28 @@
           </div>
           <div class="faq-grid">
             <article class="faq-item">
-              <h3>¿Qué aeropuertos de París cubren?</h3>
-              <p>
-                Cubrimos los aeropuertos Charles de Gaulle (CDG), Orly y Beauvais para traslados desde o hacia París.
-              </p>
+              <h3>¿Cuánto cuesta un traslado privado del aeropuerto a París?</h3>
+              <p>Desde 80 € desde CDG, 75 € desde Orly y 160 € desde Beauvais para 1–2 pasajeros, y hasta 130 €, 120 € y 180 € para 8 pasajeros. El precio es por vehículo, con peajes y combustible incluidos. Las recogidas entre las 22:00 y las 06:00 tienen un suplemento de 10 €.</p>
+            </article>
+            <article class="faq-item">
+              <h3>¿Cuánto dura el trayecto hasta París?</h3>
+              <p>Normalmente 45–60 minutos desde CDG, 30–45 minutos desde Orly y de 1 h 15 a 1 h 30 desde Beauvais, según el tráfico y su dirección en París.</p>
             </article>
             <article class="faq-item">
               <h3>¿Qué ocurre si mi vuelo se retrasa?</h3>
-              <p>
-                Seguimos su vuelo y ajustamos la hora de recogida si es necesario.
-              </p>
+              <p>Indique su número de vuelo al reservar: seguimos su vuelo y ajustamos la hora de recogida a su llegada real.</p>
             </article>
             <article class="faq-item">
               <h3>¿Dónde me espera mi chófer?</h3>
-              <p>
-                Su chófer le recibe en llegadas con un cartel con su nombre y le ayuda con el equipaje.
-              </p>
+              <p>En la sala de llegadas, con un cartel con su nombre. Su chófer le ayuda con el equipaje hasta el vehículo.</p>
             </article>
             <article class="faq-item">
-              <h3>¿Puedo reservar un traslado de París al aeropuerto?</h3>
-              <p>
-                Sí. Reserve un traslado privado entre París y CDG, Orly o Beauvais con nuestro formulario de reserva en línea.
-              </p>
+              <h3>¿Cuántos pasajeros y maletas caben?</h3>
+              <p>Un sedán premium para 1–2 pasajeros y una Mercedes Clase V para hasta 8 pasajeros, sin contar al chófer. Para 7 y 8 pasajeros, las tarifas se aplican con 7 maletas grandes o menos. Los grupos más grandes viajan en varios vehículos, bajo presupuesto.</p>
             </article>
             <article class="faq-item">
-              <h3>¿Pueden atender a grupos o equipaje adicional?</h3>
-              <p>
-                Sí. Nuestros sedanes y vans de lujo se adaptan a particulares, familias, grupos y distintas necesidades de equipaje.
-              </p>
-            </article>
-            <article class="faq-item">
-              <h3>¿Cómo puedo solicitar un traslado al aeropuerto especial?</h3>
-              <p>
-                Reserve en línea en nuestra <a href="/es/reserva">página de reserva</a> o contacte con el equipo desde la <a href="/es/contacto">página de contacto</a> para una solicitud a medida.
-              </p>
+              <h3>¿Cómo reservo y pago?</h3>
+              <p>Reserve en línea en nuestra <a href="/es/reserva">página de reserva</a> y confirme con el enlace del correo que le enviamos. Paga a su chófer en efectivo o con tarjeta. Las mismas tarifas se aplican de París al aeropuerto.</p>
             </article>
           </div>
         </div>
