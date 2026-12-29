@@ -45,6 +45,7 @@ test('every LocalBusiness node has a PostalAddress and the main entity is comple
         assert.equal(node.address.addressCountry, 'FR', file);
         for (const field of ['name', 'url', 'logo', 'telephone', 'email', 'areaServed']) assert.ok(node[field], `${file} ${field}`);
         assert.ok(Array.isArray(node.sameAs) && node.sameAs.length, `${file} sameAs`);
+        assert.ok(node.sameAs.includes('https://www.google.com/maps?cid=7743122784723586184'), `${file} Google Business Profile`);
       });
     }
   }
