@@ -48,6 +48,13 @@ test('changed bookings show the promo discount once',()=>{
  vm.runInContext('currentBooking=booking;renderBooking(booking);fillModifyForm(booking);updateManagePriceSummary();',c);
  assert.equal(node('manageSummaryTotal').textContent,'72€');assert.equal(node('manageSummaryDiscount').textContent,'−8€');
  node('modPassengers').value='4';vm.runInContext('updateManagePriceSummary()',c);assert.equal(node('manageSummaryTotal').textContent,'90€');assert.equal(node('manageSummaryDiscount').textContent,'−10€');
+ // Administrator discount: same euros on the new fare, never on an agreed total.
+ c.booking={...c.booking,promo:undefined,passengers:4,price:80,original_price:100,discount_amount:20};
+ vm.runInContext('currentBooking=booking;renderBooking(booking);fillModifyForm(booking);updateManagePriceSummary();',c);
+ assert.equal(node('manageSummaryTotal').textContent,'80€');assert.equal(node('manageSummaryDiscount').textContent,'−20€');assert.match(node('bookingDetails').innerHTML,/Discount<\/span>−20€/);
+ node('modPassengers').value='7';vm.runInContext('updateManagePriceSummary()',c);assert.equal(node('manageSummaryTotal').textContent,'100€');assert.equal(node('manageSummaryDiscount').textContent,'−20€');
+ c.booking={...c.booking,has_agreed_total:true};vm.runInContext('currentBooking=booking;renderBooking(booking);updateManagePriceSummary();',c);
+ assert.equal(node('manageSummaryTotal').textContent,'80€');assert.doesNotMatch(node('bookingDetails').innerHTML,/Discount<\/span>/);
 });
 test('every language has the field and the admin page stays private',()=>{
  for(const file of ['reservation.html','es/reserva.html','it/prenotazione.html'])for(const id of ['promoField','promoCode','promoApplyBtn','promoRemoveBtn','promoStatus'])assert.equal(read(file).split(`id="${id}"`).length,2,file+id);
