@@ -53,7 +53,7 @@ test('free-seat policy, van seating and luggage caveat remain visible',()=>{
  for(const file of ['index.html','flotte.html','reservation.html','manage-booking.html','pages/cgv.html','cdg-to-paris.html','cdg-to-disneyland.html','orly-to-disneyland.html','beauvais-to-disneyland.html','paris-to-disneyland.html','beauvais-to-paris.html','disneyland-transfer.html']){
   assert.match(fs.readFileSync(path.join(root,file),'utf8'),file==='index.html' ? /Free baby and child seats on request/ : /Baby seats and child seats are available free of charge upon request/);
  }
- for(const file of ['reservation.html','manage-booking.html'])assert.match(fs.readFileSync(path.join(root,file),'utf8'),/value="Luxury Van 7 seats">\s*Private Van \(1–8 passengers, excluding the chauffeur\)/);
+ for(const file of ['reservation.html','manage-booking.html'])assert.match(fs.readFileSync(path.join(root,file),'utf8'),/value="Luxury Van 7 seats">\s*Private Van \(families and groups\)/);
  const fleet=fs.readFileSync(path.join(root,'flotte.html'),'utf8');assert.match(fleet,/8 large suitcases/);assert.match(fleet,/depends on passenger numbers and child-seat configuration/);
 });
 test('fare tables and surcharges match the pre-batch fixture; seats add no charge',()=>{
@@ -94,7 +94,7 @@ test('CDG to Paris page: only verified commercial claims',()=>{
  assert.match(page,/Meet &amp; Greet is included in your fare/);
  assert.match(page,/Mercedes V-Class/);
  assert.match(page,/24\/7 Service/);
- assert.match(page,/up to 8 passengers, excluding the chauffeur, and 8 large suitcases, excluding hand luggage/);
+ assert.match(page,/up to 8 large suitcases, excluding hand luggage/);
  assert.match(page,/You pay your chauffeur by cash or card/);
  assert.match(page,/Your booking request is not final until you confirm it/);
  assert.doesNotMatch(page,/cancel|refund|AggregateRating|"Review"/i);
@@ -104,4 +104,13 @@ test('CDG to Paris page: only verified commercial claims',()=>{
  const cgv=fs.readFileSync(path.join(root,'pages/cgv.html'),'utf8');
  assert.match(cgv,/Meet &amp; Greet is included in the fare and is not charged separately/);
  assert.doesNotMatch(cgv,/meet-and-greet, etc\./);
+});
+
+test('public pages and scripts never present eight passengers as a maximum',()=>{
+ const files=require('../scripts/public-files.json').files.filter(f=>/\.(html|js|txt)$/.test(f)&&!f.includes('libphonenumber'));
+ const limit=/(?:van )?(?:for )?up to 8 (?:passengers|people)|\b[13]–8 (?:passengers|pasajeros|passeggeri)|more than 8 (?:passengers|travel)|hasta 8 (?:pasajeros|personas)|más de 8 (?:pasajeros|personas|viajan)|fino a 8 (?:passeggeri|persone)|più di 8 (?:passeggeri|persone)|van for up to 8\./i;
+ for(const file of files){
+  const text=fs.readFileSync(path.join(root,file),'utf8').replace(/^\s*\/\/.*$/gm,'').replace(/\s+/g,' ');
+  assert.equal(text.match(limit)?.[0],undefined,file);
+ }
 });

@@ -101,7 +101,7 @@ test('every quote message of both scripts is translated in Spanish and Italian',
 test('public pages no longer promise two vehicles and state both quote cases',()=>{
  const pages=require('../scripts/public-files.json').files.filter(f=>f.endsWith('.html'));
  for(const file of pages)assert.doesNotMatch(read(file),/two vehicles|dos veh[ií]culos|due veicoli/i,file);
- for(const [file,several,quote] of [['cdg-to-paris.html',/more than 8 passengers travel in several vehicles, on quote/,/with 7 large suitcases or fewer; beyond that, on quote/g],['es/traslado-aeropuerto-cdg-paris.html',/más de 8 pasajeros viajan en varios vehículos, con presupuesto/,/con 7 maletas grandes o menos; a partir de ahí, con presupuesto/g],['it/transfer-aeroporto-cdg-parigi.html',/più di 8 passeggeri viaggiano in più veicoli, su preventivo/,/con 7 valigie grandi o meno; oltre, su preventivo/g]]){
+ for(const [file,several,quote] of [['cdg-to-paris.html',/Larger groups travel in several vehicles, on quote/,/with 7 large suitcases or fewer; beyond that, on quote/g],['es/traslado-aeropuerto-cdg-paris.html',/Los grupos más grandes viajan en varios vehículos, con presupuesto/,/con 7 maletas grandes o menos; a partir de ahí, con presupuesto/g],['it/transfer-aeroporto-cdg-parigi.html',/I gruppi più numerosi viaggiano in più veicoli, su preventivo/,/con 7 valigie grandi o meno; oltre, su preventivo/g]]){
   const html=read(file);assert.match(html,several);assert.ok(html.match(quote).length>=4,file+' table notes, visible FAQ and JSON-LD');
  }
 });
@@ -117,7 +117,7 @@ function manage(booking){
 const stored={booking_number:'TEST',customer_email:'client@example.com',service_type:'cdg-paris',trip_type:'one_way',booking_date:'2027-12-01',booking_time:'23:00',vehicle_type:'Luxury Van 7 seats',children:0,status:'confirmed'};
 test('manage-booking shows and keeps the quantities and price agreed with the admin',async()=>{
  const m=manage({...stored,passengers:20,luggage:12,price:900,original_price:120,night_surcharge:10,has_agreed_total:true});
- assert.match(m.node('bookingDetails').innerHTML,/20 adult\(s\)/);assert.match(m.node('bookingDetails').innerHTML,/<span>Suitcases<\/span>12/);assert.match(m.node('bookingDetails').innerHTML,/900/);assert.doesNotMatch(m.node('bookingDetails').innerHTML,/1–8 passengers/);
+ assert.match(m.node('bookingDetails').innerHTML,/20 adult\(s\)/);assert.match(m.node('bookingDetails').innerHTML,/<span>Suitcases<\/span>12/);assert.match(m.node('bookingDetails').innerHTML,/900/);assert.doesNotMatch(m.node('bookingDetails').innerHTML,/Private van \(families and groups\)/);
  assert.equal(String(m.node('modPassengers').value),'20');assert.equal(String(m.node('modLuggage').value),'12');
  for(const id of ['manageSummaryBase','manageSummaryTotal'])assert.match(m.node(id).textContent,/900/);assert.equal(m.node('manageSummaryNightRow').style.display,'none');
  await m.save();assert.equal(m.requests.length,1);assert.equal(m.requests[0].passengers,20);assert.equal(m.requests[0].luggage,12);assert.equal(m.requests[0].price,undefined);

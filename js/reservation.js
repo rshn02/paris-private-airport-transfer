@@ -491,7 +491,7 @@ function updatePriceSummary() {
         if (calcEl) calcEl.textContent = calcPassengers > 8 ? resT('Fare on request') : total2 + '€';
         const subEl = document.getElementById('calcPriceSub');
         if (subEl) subEl.textContent = calcPassengers > 8
-            ? resT('Groups of more than 8 travel in several vehicles: the fare is on request.')
+            ? resT('Larger groups travel in several vehicles: the fare is on request.')
             : [state.isRoundTrip ? `Outbound ${base2}€ + Return ${base2}€` : '',
                 calcPassengers >= 7 ? resT('Up to 7 large suitcases for 7–8 passengers; beyond that, on quote.') : ''].filter(Boolean).join(' · ');
     }
@@ -616,7 +616,7 @@ function reservationCapacity() {
 }
 
 function quoteMessage(total, suitcases) {
-    if (total > 8) return resT('For more than 8 passengers, your transfer is arranged with several vehicles and the fare is on request. Please contact us.');
+    if (total > 8) return resT('For larger groups, your transfer is arranged with several vehicles and the fare is on request. Please contact us.');
     if (total >= 7 && suitcases >= 8) return resT('For 7 or 8 passengers with 8 or more large suitcases, we prepare a tailored fare for you. Please contact us.');
     return resT('For more than 8 large suitcases, we arrange a suitable vehicle solution and prepare a tailored fare for you. Please contact us.');
 }
@@ -696,7 +696,7 @@ function autoSelectVehicle() {
         name = sedan ? 'Private Sedan' : 'Private Van';
         description = sedan
             ? '1–2 passengers · Up to 3 large suitcases'
-            : 'Up to 8 passengers, excluding the chauffeur · Configuration to confirm';
+            : 'Ideal for families and groups · Configuration to confirm';
     }
     if (vehicle) vehicle.value = value;
     if (title) title.textContent = name;
