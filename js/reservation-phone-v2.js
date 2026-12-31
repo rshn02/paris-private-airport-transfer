@@ -11,8 +11,8 @@ const RES_LANG = (() => {
     return lang === 'es' || lang === 'it' ? lang : 'en';
 })();
 const RES_TEXT = {
-    es: {"Fare on request": "Tarifa a consultar", "Several vehicles": "Varios vehículos", "Arranged by our team for this booking": "Organizado por nuestro equipo para esta reserva", "Up to 7 large suitcases for 7–8 passengers; beyond that, on quote.": "Hasta 7 maletas grandes para 7–8 pasajeros; a partir de ahí, con presupuesto.", "Larger groups travel in several vehicles: the fare is on request.": "Los grupos más grandes viajan en varios vehículos: la tarifa es a consultar.", "For 7 or 8 passengers with 8 or more large suitcases, we prepare a tailored fare for you. Please contact us.": "Para 7 u 8 pasajeros con 8 o más maletas grandes, le preparamos una tarifa a medida. Contáctenos.", "For larger groups, your transfer is arranged with several vehicles and the fare is on request. Please contact us.": "Para grupos más grandes, su traslado se organiza con varios vehículos y la tarifa es a consultar. Contáctenos.", "For more than 8 large suitcases, we arrange a suitable vehicle solution and prepare a tailored fare for you. Please contact us.": "Para más de 8 maletas grandes, organizamos una solución de vehículo adecuada y le preparamos una tarifa a medida. Contáctenos.", "Please indicate the number of adults.": "Indique el número de adultos.", "Please enter whole numbers for passengers and suitcases.": "Introduzca números enteros para los pasajeros y las maletas.", "Please enter a custom price greater than 0 for this group or luggage count.": "Introduzca un precio personalizado superior a 0 para este grupo o número de maletas.", "Hello, I would like a quote for a private transfer.": "Hola, me gustaría recibir un presupuesto para un traslado privado.", "Route": "Trayecto", "Service": "Servicio", "Date": "Fecha", "Return": "Vuelta", "Passengers": "Pasajeros", "Large suitcases": "Maletas grandes", "more than 8": "más de 8", "children included": "niños incluidos", "Please sign in as an administrator first.": "Inicie sesión primero como administrador.", "Entrez un prix valide supérieur à 0€": "Introduzca un precio válido superior a 0 €", "Prix manuel : {v}€ (pending server validation)": "Precio manual: {v} € (pendiente de validación del servidor)", "Enter a valid discount value": "Introduzca un descuento válido", "Percentage discount cannot exceed 100%.": "El descuento en porcentaje no puede superar el 100 %.", "Promotion applied: {v} (pending server validation)": "Promoción aplicada: {v} (pendiente de validación del servidor)", "No automatic fare — enter a custom price": "Sin tarifa automática — introduzca un precio personalizado", "{n} passenger": "{n} pasajero", "{n} passengers": "{n} pasajeros", "Discount": "Descuento", "Custom price required": "Precio personalizado necesario", "Outbound {v}€ + Return {v}€": "Ida {v} € + Vuelta {v} €", "Please select the number of suitcases.": "Seleccione el número de maletas.", "The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability.": "El sedán admite hasta 3 maletas grandes. Seleccione una van y compruebe que se adapta a los pasajeros, las sillas infantiles y el equipaje.", "The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability.": "El sedán admite hasta 2 pasajeros. Seleccione una van y compruebe que se adapta al equipaje y a las sillas infantiles.", "Your private vehicle": "Su vehículo privado", "Add your passengers and suitcases to see your vehicle.": "Indique sus pasajeros y maletas para ver su vehículo.", "A tailored transfer for your group": "Un traslado a medida para su grupo", "Please contact us for a quote.": "Contáctenos para obtener un presupuesto.", "Private Sedan": "Sedán privado", "Private Van": "Van privada", "1–2 passengers · Up to 3 large suitcases": "1–2 pasajeros · Hasta 3 maletas grandes", "Ideal for families and groups · Configuration to confirm": "Ideal para familias y grupos · Configuración por confirmar", "Please enter and apply a custom price greater than 0 for Other.": "Introduzca y aplique un precio personalizado superior a 0 para Otro.", "La date doit être dans le futur": "La fecha debe ser futura", "Sign out could not be completed. Please try again.": "No se pudo cerrar la sesión. Inténtelo de nuevo.", "⏳ Sending...": "⏳ Enviando...", "Unable to verify administrator access. Please sign in again.": "No se puede verificar el acceso de administrador. Inicie sesión de nuevo.", "Your admin session has expired. Please sign in again.": "Su sesión de administrador ha caducado. Inicie sesión de nuevo.", "Server error": "Error del servidor", "Error while sending the booking.": "Error al enviar la reserva.", "Send Booking Request": "Enviar la solicitud de reserva", "Charles de Gaulle Airport (CDG)": "Aeropuerto Charles de Gaulle (CDG)", "Paris Orly Airport (ORY)": "Aeropuerto París-Orly (ORY)", "Beauvais Airport (BVA)": "Aeropuerto de Beauvais (BVA)"},
-    it: {"Fare on request": "Tariffa su richiesta", "Several vehicles": "Più veicoli", "Arranged by our team for this booking": "Organizzato dal nostro team per questa prenotazione", "Up to 7 large suitcases for 7–8 passengers; beyond that, on quote.": "Fino a 7 valigie grandi per 7–8 passeggeri; oltre, su preventivo.", "Larger groups travel in several vehicles: the fare is on request.": "I gruppi più numerosi viaggiano in più veicoli: la tariffa è su richiesta.", "For 7 or 8 passengers with 8 or more large suitcases, we prepare a tailored fare for you. Please contact us.": "Per 7 o 8 passeggeri con 8 o più valigie grandi, Le prepariamo una tariffa su misura. Ci contatti.", "For larger groups, your transfer is arranged with several vehicles and the fare is on request. Please contact us.": "Per gruppi più numerosi, il transfer viene organizzato con più veicoli e la tariffa è su richiesta. Ci contatti.", "For more than 8 large suitcases, we arrange a suitable vehicle solution and prepare a tailored fare for you. Please contact us.": "Per più di 8 valigie grandi, organizziamo una soluzione di veicolo adatta e Le prepariamo una tariffa su misura. Ci contatti.", "Please indicate the number of adults.": "Indichi il numero di adulti.", "Please enter whole numbers for passengers and suitcases.": "Inserisca numeri interi per passeggeri e valigie.", "Please enter a custom price greater than 0 for this group or luggage count.": "Inserisca un prezzo personalizzato superiore a 0 per questo gruppo o numero di valigie.", "Hello, I would like a quote for a private transfer.": "Buongiorno, vorrei un preventivo per un transfer privato.", "Route": "Tragitto", "Service": "Servizio", "Date": "Data", "Return": "Ritorno", "Passengers": "Passeggeri", "Large suitcases": "Valigie grandi", "more than 8": "più di 8", "children included": "bambini inclusi", "Please sign in as an administrator first.": "Acceda prima come amministratore.", "Entrez un prix valide supérieur à 0€": "Inserisca un prezzo valido superiore a 0 €", "Prix manuel : {v}€ (pending server validation)": "Prezzo manuale: {v} € (in attesa di convalida del server)", "Enter a valid discount value": "Inserisca uno sconto valido", "Percentage discount cannot exceed 100%.": "Lo sconto percentuale non può superare il 100 %.", "Promotion applied: {v} (pending server validation)": "Promozione applicata: {v} (in attesa di convalida del server)", "No automatic fare — enter a custom price": "Nessuna tariffa automatica — inserisca un prezzo personalizzato", "{n} passenger": "{n} passeggero", "{n} passengers": "{n} passeggeri", "Discount": "Sconto", "Custom price required": "Prezzo personalizzato necessario", "Outbound {v}€ + Return {v}€": "Andata {v} € + Ritorno {v} €", "Please select the number of suitcases.": "Selezioni il numero di valigie.", "The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability.": "La berlina accoglie fino a 3 valigie grandi. Selezioni un van e verifichi che sia adatto a passeggeri, seggiolini per bambini e bagagli.", "The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability.": "La berlina accoglie fino a 2 passeggeri. Selezioni un van e verifichi che sia adatto a bagagli e seggiolini per bambini.", "Your private vehicle": "Il Suo veicolo privato", "Add your passengers and suitcases to see your vehicle.": "Indichi passeggeri e valigie per vedere il Suo veicolo.", "A tailored transfer for your group": "Un transfer su misura per il Suo gruppo", "Please contact us for a quote.": "Ci contatti per un preventivo.", "Private Sedan": "Berlina privata", "Private Van": "Van privato", "1–2 passengers · Up to 3 large suitcases": "1–2 passeggeri · Fino a 3 valigie grandi", "Ideal for families and groups · Configuration to confirm": "Ideale per famiglie e gruppi · Configurazione da confermare", "Please enter and apply a custom price greater than 0 for Other.": "Inserisca e applichi un prezzo personalizzato superiore a 0 per Altro.", "La date doit être dans le futur": "La data deve essere futura", "Sign out could not be completed. Please try again.": "Non è stato possibile uscire. Riprovi.", "⏳ Sending...": "⏳ Invio in corso...", "Unable to verify administrator access. Please sign in again.": "Impossibile verificare l’accesso amministratore. Acceda di nuovo.", "Your admin session has expired. Please sign in again.": "La sessione amministratore è scaduta. Acceda di nuovo.", "Server error": "Errore del server", "Error while sending the booking.": "Errore durante l’invio della prenotazione.", "Send Booking Request": "Invia la richiesta di prenotazione", "Charles de Gaulle Airport (CDG)": "Aeroporto Charles de Gaulle (CDG)", "Paris Orly Airport (ORY)": "Aeroporto Parigi Orly (ORY)", "Beauvais Airport (BVA)": "Aeroporto di Beauvais (BVA)"}
+    es: {"Promo code {v}": "Código promocional {v}", "Promo code applied.": "Código promocional aplicado.", "Please enter a promo code.": "Introduzca un código promocional.", "Checking the promo code...": "Comprobando el código promocional...", "This promo code is not valid.": "Este código promocional no es válido.", "This promo code has expired.": "Este código promocional ha caducado.", "This promo code has reached its maximum number of uses.": "Este código promocional ha alcanzado su número máximo de usos.", "This promo code has already been used with this email address.": "Este código promocional ya se ha utilizado con este correo electrónico.", "This promo code cannot be applied to this fare.": "Este código promocional no se puede aplicar a esta tarifa.", "Too many attempts. Please try again in a few minutes.": "Demasiados intentos. Inténtelo de nuevo en unos minutos.", "The promo code could not be checked. Please try again, or remove it to continue.": "No se ha podido comprobar el código promocional. Inténtelo de nuevo o bórrelo para continuar.", "Fare on request": "Tarifa a consultar", "Several vehicles": "Varios vehículos", "Arranged by our team for this booking": "Organizado por nuestro equipo para esta reserva", "Up to 7 large suitcases for 7–8 passengers; beyond that, on quote.": "Hasta 7 maletas grandes para 7–8 pasajeros; a partir de ahí, con presupuesto.", "Larger groups travel in several vehicles: the fare is on request.": "Los grupos más grandes viajan en varios vehículos: la tarifa es a consultar.", "For 7 or 8 passengers with 8 or more large suitcases, we prepare a tailored fare for you. Please contact us.": "Para 7 u 8 pasajeros con 8 o más maletas grandes, le preparamos una tarifa a medida. Contáctenos.", "For larger groups, your transfer is arranged with several vehicles and the fare is on request. Please contact us.": "Para grupos más grandes, su traslado se organiza con varios vehículos y la tarifa es a consultar. Contáctenos.", "For more than 8 large suitcases, we arrange a suitable vehicle solution and prepare a tailored fare for you. Please contact us.": "Para más de 8 maletas grandes, organizamos una solución de vehículo adecuada y le preparamos una tarifa a medida. Contáctenos.", "Please indicate the number of adults.": "Indique el número de adultos.", "Please enter whole numbers for passengers and suitcases.": "Introduzca números enteros para los pasajeros y las maletas.", "Please enter a custom price greater than 0 for this group or luggage count.": "Introduzca un precio personalizado superior a 0 para este grupo o número de maletas.", "Hello, I would like a quote for a private transfer.": "Hola, me gustaría recibir un presupuesto para un traslado privado.", "Route": "Trayecto", "Service": "Servicio", "Date": "Fecha", "Return": "Vuelta", "Passengers": "Pasajeros", "Large suitcases": "Maletas grandes", "more than 8": "más de 8", "children included": "niños incluidos", "Please sign in as an administrator first.": "Inicie sesión primero como administrador.", "Entrez un prix valide supérieur à 0€": "Introduzca un precio válido superior a 0 €", "Prix manuel : {v}€ (pending server validation)": "Precio manual: {v} € (pendiente de validación del servidor)", "Enter a valid discount value": "Introduzca un descuento válido", "Percentage discount cannot exceed 100%.": "El descuento en porcentaje no puede superar el 100 %.", "Promotion applied: {v} (pending server validation)": "Promoción aplicada: {v} (pendiente de validación del servidor)", "No automatic fare — enter a custom price": "Sin tarifa automática — introduzca un precio personalizado", "{n} passenger": "{n} pasajero", "{n} passengers": "{n} pasajeros", "Discount": "Descuento", "Custom price required": "Precio personalizado necesario", "Outbound {v}€ + Return {v}€": "Ida {v} € + Vuelta {v} €", "Please select the number of suitcases.": "Seleccione el número de maletas.", "The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability.": "El sedán admite hasta 3 maletas grandes. Seleccione una van y compruebe que se adapta a los pasajeros, las sillas infantiles y el equipaje.", "The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability.": "El sedán admite hasta 2 pasajeros. Seleccione una van y compruebe que se adapta al equipaje y a las sillas infantiles.", "Your private vehicle": "Su vehículo privado", "Add your passengers and suitcases to see your vehicle.": "Indique sus pasajeros y maletas para ver su vehículo.", "A tailored transfer for your group": "Un traslado a medida para su grupo", "Please contact us for a quote.": "Contáctenos para obtener un presupuesto.", "Private Sedan": "Sedán privado", "Private Van": "Van privada", "1–2 passengers · Up to 3 large suitcases": "1–2 pasajeros · Hasta 3 maletas grandes", "Ideal for families and groups · Configuration to confirm": "Ideal para familias y grupos · Configuración por confirmar", "Please enter and apply a custom price greater than 0 for Other.": "Introduzca y aplique un precio personalizado superior a 0 para Otro.", "La date doit être dans le futur": "La fecha debe ser futura", "Sign out could not be completed. Please try again.": "No se pudo cerrar la sesión. Inténtelo de nuevo.", "⏳ Sending...": "⏳ Enviando...", "Unable to verify administrator access. Please sign in again.": "No se puede verificar el acceso de administrador. Inicie sesión de nuevo.", "Your admin session has expired. Please sign in again.": "Su sesión de administrador ha caducado. Inicie sesión de nuevo.", "Server error": "Error del servidor", "Error while sending the booking.": "Error al enviar la reserva.", "Send Booking Request": "Enviar la solicitud de reserva", "Charles de Gaulle Airport (CDG)": "Aeropuerto Charles de Gaulle (CDG)", "Paris Orly Airport (ORY)": "Aeropuerto París-Orly (ORY)", "Beauvais Airport (BVA)": "Aeropuerto de Beauvais (BVA)"},
+    it: {"Promo code {v}": "Codice promozionale {v}", "Promo code applied.": "Codice promozionale applicato.", "Please enter a promo code.": "Inserisca un codice promozionale.", "Checking the promo code...": "Verifica del codice promozionale...", "This promo code is not valid.": "Questo codice promozionale non è valido.", "This promo code has expired.": "Questo codice promozionale è scaduto.", "This promo code has reached its maximum number of uses.": "Questo codice promozionale ha raggiunto il numero massimo di utilizzi.", "This promo code has already been used with this email address.": "Questo codice promozionale è già stato utilizzato con questo indirizzo e-mail.", "This promo code cannot be applied to this fare.": "Questo codice promozionale non può essere applicato a questa tariffa.", "Too many attempts. Please try again in a few minutes.": "Troppi tentativi. Riprovi tra qualche minuto.", "The promo code could not be checked. Please try again, or remove it to continue.": "Non è stato possibile verificare il codice promozionale. Riprovi oppure lo cancelli per continuare.", "Fare on request": "Tariffa su richiesta", "Several vehicles": "Più veicoli", "Arranged by our team for this booking": "Organizzato dal nostro team per questa prenotazione", "Up to 7 large suitcases for 7–8 passengers; beyond that, on quote.": "Fino a 7 valigie grandi per 7–8 passeggeri; oltre, su preventivo.", "Larger groups travel in several vehicles: the fare is on request.": "I gruppi più numerosi viaggiano in più veicoli: la tariffa è su richiesta.", "For 7 or 8 passengers with 8 or more large suitcases, we prepare a tailored fare for you. Please contact us.": "Per 7 o 8 passeggeri con 8 o più valigie grandi, Le prepariamo una tariffa su misura. Ci contatti.", "For larger groups, your transfer is arranged with several vehicles and the fare is on request. Please contact us.": "Per gruppi più numerosi, il transfer viene organizzato con più veicoli e la tariffa è su richiesta. Ci contatti.", "For more than 8 large suitcases, we arrange a suitable vehicle solution and prepare a tailored fare for you. Please contact us.": "Per più di 8 valigie grandi, organizziamo una soluzione di veicolo adatta e Le prepariamo una tariffa su misura. Ci contatti.", "Please indicate the number of adults.": "Indichi il numero di adulti.", "Please enter whole numbers for passengers and suitcases.": "Inserisca numeri interi per passeggeri e valigie.", "Please enter a custom price greater than 0 for this group or luggage count.": "Inserisca un prezzo personalizzato superiore a 0 per questo gruppo o numero di valigie.", "Hello, I would like a quote for a private transfer.": "Buongiorno, vorrei un preventivo per un transfer privato.", "Route": "Tragitto", "Service": "Servizio", "Date": "Data", "Return": "Ritorno", "Passengers": "Passeggeri", "Large suitcases": "Valigie grandi", "more than 8": "più di 8", "children included": "bambini inclusi", "Please sign in as an administrator first.": "Acceda prima come amministratore.", "Entrez un prix valide supérieur à 0€": "Inserisca un prezzo valido superiore a 0 €", "Prix manuel : {v}€ (pending server validation)": "Prezzo manuale: {v} € (in attesa di convalida del server)", "Enter a valid discount value": "Inserisca uno sconto valido", "Percentage discount cannot exceed 100%.": "Lo sconto percentuale non può superare il 100 %.", "Promotion applied: {v} (pending server validation)": "Promozione applicata: {v} (in attesa di convalida del server)", "No automatic fare — enter a custom price": "Nessuna tariffa automatica — inserisca un prezzo personalizzato", "{n} passenger": "{n} passeggero", "{n} passengers": "{n} passeggeri", "Discount": "Sconto", "Custom price required": "Prezzo personalizzato necessario", "Outbound {v}€ + Return {v}€": "Andata {v} € + Ritorno {v} €", "Please select the number of suitcases.": "Selezioni il numero di valigie.", "The sedan accommodates up to 3 large suitcases. Please select a van and check passenger, child-seat and luggage suitability.": "La berlina accoglie fino a 3 valigie grandi. Selezioni un van e verifichi che sia adatto a passeggeri, seggiolini per bambini e bagagli.", "The sedan accommodates up to 2 passengers. Please select a van and check luggage and child-seat suitability.": "La berlina accoglie fino a 2 passeggeri. Selezioni un van e verifichi che sia adatto a bagagli e seggiolini per bambini.", "Your private vehicle": "Il Suo veicolo privato", "Add your passengers and suitcases to see your vehicle.": "Indichi passeggeri e valigie per vedere il Suo veicolo.", "A tailored transfer for your group": "Un transfer su misura per il Suo gruppo", "Please contact us for a quote.": "Ci contatti per un preventivo.", "Private Sedan": "Berlina privata", "Private Van": "Van privato", "1–2 passengers · Up to 3 large suitcases": "1–2 passeggeri · Fino a 3 valigie grandi", "Ideal for families and groups · Configuration to confirm": "Ideale per famiglie e gruppi · Configurazione da confermare", "Please enter and apply a custom price greater than 0 for Other.": "Inserisca e applichi un prezzo personalizzato superiore a 0 per Altro.", "La date doit être dans le futur": "La data deve essere futura", "Sign out could not be completed. Please try again.": "Non è stato possibile uscire. Riprovi.", "⏳ Sending...": "⏳ Invio in corso...", "Unable to verify administrator access. Please sign in again.": "Impossibile verificare l’accesso amministratore. Acceda di nuovo.", "Your admin session has expired. Please sign in again.": "La sessione amministratore è scaduta. Acceda di nuovo.", "Server error": "Errore del server", "Error while sending the booking.": "Errore durante l’invio della prenotazione.", "Send Booking Request": "Invia la richiesta di prenotazione", "Charles de Gaulle Airport (CDG)": "Aeroporto Charles de Gaulle (CDG)", "Paris Orly Airport (ORY)": "Aeroporto Parigi Orly (ORY)", "Beauvais Airport (BVA)": "Aeroporto di Beauvais (BVA)"}
 };
 const RES_CONTACT_PATH = { en: '/contact', es: '/es/contacto', it: '/it/contatti' }[RES_LANG];
 function resT(text, vars = {}) {
@@ -32,6 +32,7 @@ let state = {
     promoAmount : 0,
     promoType   : 'fixed',
     promoLabel  : '',
+    promoCode   : null,
 };
 
 function trackAnalyticsEvent(name, params = {}) {
@@ -286,6 +287,100 @@ function applyPromo() {
     state.promoLabel  = label || (type === 'percent' ? `Discount ${amount}%` : `Discount ${amount}€`);
     showAdminNotice(resT('Promotion applied: {v} (pending server validation)', { v: state.promoLabel }));
     updatePriceSummary();
+}
+
+const PROMO_ERRORS = {
+    PROMO_INVALID: () => resT('This promo code is not valid.'),
+    PROMO_EXPIRED: () => resT('This promo code has expired.'),
+    PROMO_EXHAUSTED: () => resT('This promo code has reached its maximum number of uses.'),
+    PROMO_ALREADY_USED: () => resT('This promo code has already been used with this email address.'),
+    PROMO_NOT_APPLICABLE: () => resT('This promo code cannot be applied to this fare.')
+};
+let promoCheckPending = null;
+
+function showPromoStatus(text, isError = false) {
+    const status = document.getElementById('promoStatus');
+    if (!status) return;
+    status.textContent = text;
+    status.classList.toggle('error', isError);
+}
+
+// Administrators set their own discount, so the customer field is hidden for them.
+function refreshPromoField() {
+    const applied = Boolean(state.promoCode);
+    const field = document.getElementById('promoField');
+    if (field) field.hidden = state.adminMode;
+    const input = document.getElementById('promoCode');
+    if (input) input.readOnly = applied;
+    const apply = document.getElementById('promoApplyBtn');
+    if (apply) apply.hidden = applied;
+    const remove = document.getElementById('promoRemoveBtn');
+    if (remove) remove.hidden = !applied;
+}
+
+function clearPromoCode({ keepText = false } = {}) {
+    if (state.promoCode) {
+        state.promoCode = null;
+        state.promoAmount = 0;
+        state.promoType = 'fixed';
+        state.promoLabel = '';
+    }
+    const input = document.getElementById('promoCode');
+    if (input && !keepText) input.value = '';
+    showPromoStatus('');
+    refreshPromoField();
+    updatePriceSummary();
+}
+
+// The website only previews the discount: the server checks the code again and
+// calculates the price when the booking is sent.
+function applyPromoCode() {
+    promoCheckPending ||= checkPromoCode().finally(() => { promoCheckPending = null; });
+    return promoCheckPending;
+}
+
+async function checkPromoCode() {
+    if (state.adminMode) return false;
+    if (state.promoCode) return true;
+    const code = (document.getElementById('promoCode')?.value || '').trim();
+    if (!code) {
+        showPromoStatus(resT('Please enter a promo code.'), true);
+        return false;
+    }
+    const button = document.getElementById('promoApplyBtn');
+    if (button) button.disabled = true;
+    showPromoStatus(resT('Checking the promo code...'));
+    try {
+        const response = await fetch(`${API_URL}/api/promo/check`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code }),
+            signal: AbortSignal.timeout(60000) // The server can be slow to wake up.
+        });
+        const data = await response.json().catch(() => ({}));
+        if (state.adminMode) return false;
+        if (!response.ok || !data.success) {
+            showPromoStatus(PROMO_ERRORS[data.code]?.() || resT(response.status === 429
+                ? 'Too many attempts. Please try again in a few minutes.'
+                : 'The promo code could not be checked. Please try again, or remove it to continue.'), true);
+            return false;
+        }
+        state.promoCode = data.code;
+        state.promoType = data.type;
+        state.promoAmount = data.value;
+        state.promoLabel = resT('Promo code {v}', { v: data.code });
+        const input = document.getElementById('promoCode');
+        if (input) input.value = data.code;
+        showPromoStatus(resT('Promo code applied.'));
+        refreshPromoField();
+        updatePriceSummary();
+        return true;
+    } catch {
+        showPromoStatus(resT('The promo code could not be checked. Please try again, or remove it to continue.'), true);
+        return false;
+    } finally {
+        if (button) button.disabled = false;
+    }
 }
 
 function showAdminNotice(text) {
@@ -742,6 +837,7 @@ let adminInitialization = Promise.resolve();
 
 function setAdminUi(enabled) {
     state.adminMode = enabled;
+    if (enabled) clearPromoCode();
     const other = document.getElementById('adminOtherService');
     if (other) { other.hidden = !enabled; other.disabled = !enabled; }
     if (!enabled && document.getElementById('service')?.value === 'other') {
@@ -768,7 +864,9 @@ function setAdminUi(enabled) {
         const type = document.getElementById('adminPromoType');
         if (type) type.value = 'fixed';
         document.getElementById('adminOverrideNotice')?.classList.remove('show');
+        state.promoCode = null;
     }
+    refreshPromoField();
     autoSelectVehicle();
 }
 
@@ -862,6 +960,14 @@ async function handleFormSubmit(e) {
         if (btn) btn.innerHTML = originalButtonHtml;
         return;
     }
+    // A typed code is never ignored: check it even if Apply was not pressed.
+    if (!state.adminMode && document.getElementById('promoCode')?.value.trim() && !await applyPromoCode()) {
+        bookingSubmissionPending = false;
+        updateCapacityState();
+        if (btn) btn.innerHTML = originalButtonHtml;
+        document.getElementById('promoCode')?.focus();
+        return;
+    }
     const submittingAsAdmin = state.adminMode;
     const bookingData = {
         pricing_version: 'van-luggage-v1',
@@ -900,6 +1006,8 @@ async function handleFormSubmit(e) {
         trip_type: state.isRoundTrip ? "round_trip" : "one_way",
 
     };
+
+    if (!submittingAsAdmin && state.promoCode) bookingData.promo_code = state.promoCode;
 
     if (!state.adminMode) {
         const marketingAttribution = window.PPATMarketing?.getAttribution?.();
@@ -955,6 +1063,13 @@ async function handleFormSubmit(e) {
             throw new Error(raw || resT("Server error"));
         }
 
+        if (PROMO_ERRORS[data.code]) {
+            const reason = PROMO_ERRORS[data.code]();
+            clearPromoCode({ keepText: true });
+            showPromoStatus(reason, true);
+            document.getElementById('promoCode')?.focus();
+            throw new Error(reason);
+        }
         if (!res.ok || !data.success) {
             throw new Error(data.message || resT("Server error"));
         }
@@ -978,8 +1093,11 @@ async function handleFormSubmit(e) {
             customPrice: null,
             promoAmount: 0,
             promoType: 'fixed',
-            promoLabel: ''
+            promoLabel: '',
+            promoCode: null
         };
+        showPromoStatus('');
+        refreshPromoField();
 
         setTripMode(false);
         autoSelectVehicle();
@@ -1087,6 +1205,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     ['calcOneWayBtn','calcRoundTripBtn','roundtrip'].forEach(id => {
         document.getElementById(id)?.addEventListener('click', updateQuoteLinks);
+    });
+
+    // Promo code.
+    document.getElementById('promoApplyBtn')?.addEventListener('click', applyPromoCode);
+    document.getElementById('promoRemoveBtn')?.addEventListener('click', () => clearPromoCode());
+    document.getElementById('promoCode')?.addEventListener('input', () => showPromoStatus(''));
+    document.getElementById('promoCode')?.addEventListener('keydown', event => {
+        if (event.key !== 'Enter') return;
+        event.preventDefault();
+        applyPromoCode();
     });
 
     // Booking form submission.

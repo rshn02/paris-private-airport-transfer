@@ -2,7 +2,7 @@ const ADMIN_API_URL = 'https://paris-private-backend.onrender.com';
 
 function safeReturnPath() {
     const value = new URLSearchParams(window.location.search).get('returnTo');
-    return ['/reservation', '/reservation.html'].includes(value) ? value : '/reservation';
+    return ['/reservation', '/reservation.html', '/admin-promo'].includes(value) ? value : '/reservation';
 }
 
 async function verifyAdmin(accessToken) {

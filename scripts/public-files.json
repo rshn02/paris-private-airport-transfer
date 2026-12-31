@@ -3,6 +3,7 @@
   "files": [
     "a0f215e57a36f12de631bb35c744ce0a.txt",
     "about.html",
+    "admin-promo.html",
     "admin.html",
     "airport-transfer.html",
     "assets/email/email.png",
@@ -420,6 +421,7 @@
     "it/transfer-parigi-normandia.html",
     "it/transfer-parigi-valle-della-loira.html",
     "js/admin-login.js",
+    "js/admin-promo.js",
     "js/consent.js",
     "js/contact-phone-v2.js",
     "js/contact.js",

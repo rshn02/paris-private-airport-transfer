@@ -124,7 +124,7 @@
     />
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/css/reservation.bundle.min.css?v=20261208-group-quote-1" />
+    <link rel="stylesheet" href="/css/reservation.bundle.min.css?v=20261231-promo-1" />
     <noscript>
       <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
@@ -1546,6 +1546,15 @@
               >
                 <span class="label"> <i class="fa-solid fa-tag" style="margin-right: 0.4rem"></i> <span id="summaryDiscountLabel">Descuento</span> </span> <span class="value" id="summaryDiscountVal">—</span>
               </div>
+              <div class="promo-field" id="promoField">
+                <label for="promoCode">Código promocional (opcional)</label>
+                <div class="promo-row">
+                  <input type="text" id="promoCode" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="promoStatus" />
+                  <button type="button" id="promoApplyBtn">Aplicar</button>
+                  <button type="button" id="promoRemoveBtn" hidden>Quitar</button>
+                </div>
+                <p id="promoStatus" role="status" aria-live="polite"></p>
+              </div>
               <div class="price-line total">
                 <span class="label">Total (IVA incl.)</span> <span class="value" id="summaryTotal">—</span>
               </div>
@@ -1853,7 +1862,7 @@
     <script src="/js/libphonenumber-max.js" defer></script>
     <script src="/js/phone-validation.js" defer></script>
     <script src="/js/phone-input.js?v=20261026-mobile-1" defer></script>
-    <script src="/js/reservation-phone-v2.js?v=20261231-open-groups-1" defer></script>
+    <script src="/js/reservation-phone-v2.js?v=20261231-promo-1" defer></script>
     <script src="/js/marketing-attribution.js"></script>
   </body>
 </html>

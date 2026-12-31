@@ -123,7 +123,7 @@
     />
 
     <!-- Styles -->
-    <link rel="stylesheet" href="css/reservation.bundle.min.css?v=20261208-group-quote-1" />
+    <link rel="stylesheet" href="css/reservation.bundle.min.css?v=20261231-promo-1" />
     <noscript>
       <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
@@ -904,6 +904,7 @@
               <h4><i class="fa-solid fa-shield-halved"></i> Admin Mode</h4>
               <div id="adminBar" class="admin-session-status">
                 <span>Connected as administrator</span>
+                <a class="admin-apply-btn" href="/admin-promo">Promo codes</a>
                 <button id="adminToggleBtn" type="button" class="admin-apply-btn reset">Sign out</button>
               </div>
               <p>Calculated price: <strong id="adminCalculatedPrice">0€</strong></p>
@@ -1592,6 +1593,15 @@
                 </span>
                 <span class="value" id="summaryDiscountVal">—</span>
               </div>
+              <div class="promo-field" id="promoField">
+                <label for="promoCode">Promo code (optional)</label>
+                <div class="promo-row">
+                  <input type="text" id="promoCode" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="promoStatus" />
+                  <button type="button" id="promoApplyBtn">Apply</button>
+                  <button type="button" id="promoRemoveBtn" hidden>Remove</button>
+                </div>
+                <p id="promoStatus" role="status" aria-live="polite"></p>
+              </div>
               <div class="price-line total">
                 <span class="label">Total (incl. VAT)</span>
                 <span class="value" id="summaryTotal">—</span>
@@ -1952,7 +1962,7 @@
     <script src="js/libphonenumber-max.js" defer></script>
     <script src="js/phone-validation.js" defer></script>
     <script src="js/phone-input.js?v=20261026-mobile-1" defer></script>
-    <script src="js/reservation-phone-v2.js?v=20261231-open-groups-1" defer></script>
+    <script src="js/reservation-phone-v2.js?v=20261231-promo-1" defer></script>
     <script src="js/marketing-attribution.js"></script>
   </body>
 </html>

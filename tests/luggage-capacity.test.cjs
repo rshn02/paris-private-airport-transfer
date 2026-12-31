@@ -56,8 +56,8 @@ test('both forms present 0–8 exact suitcase choices, contact sentinel and excl
 
 test('new suitcase controls load their matching cache-versioned scripts',()=>{
  const reservation=fs.readFileSync(path.join(root,'reservation.html'),'utf8');const manage=fs.readFileSync(path.join(root,'manage-booking.html'),'utf8');
- assert.match(reservation,/src="js\/reservation-phone-v2\.js\?v=20261231-open-groups-1"/);
- assert.match(manage,/src="js\/manage-booking\.js\?v=20261231-open-groups-1"/);
+ assert.match(reservation,/src="js\/reservation-phone-v2\.js\?v=20261231-promo-1"/);
+ assert.match(manage,/src="js\/manage-booking\.js\?v=20261231-promo-1"/);
 });
 
 for(const script of ['js/reservation-phone-v2.js','js/reservation.js']) {
